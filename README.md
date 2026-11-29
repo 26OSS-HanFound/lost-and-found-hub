@@ -345,4 +345,4 @@ Built with ❤️ for communities everywhere.
 
 </div>
 
-13주차 구현 vercel : https://lost-and-found-hub-gamma.vercel.app/explore
+13주차 구현 vercel : https://lost-and-found-hub-gamma.vercel.app/ 
