@@ -1,7 +1,7 @@
 import React from 'react';
 import { Search, X } from 'lucide-react';
 
-export const SearchBar = ({ value, onChange, placeholder = 'Search lost, found or spotted items by keyword, brand, city...', onClear }) => {
+export const SearchBar = ({ value, onChange, placeholder = '물건 이름, 브랜드, 장소로 검색...', onClear }) => {
   return (
     <div className="relative w-full">
       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">

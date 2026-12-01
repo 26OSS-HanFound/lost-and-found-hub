@@ -3,8 +3,8 @@ import { SearchX } from 'lucide-react';
 import { Button } from './Button';
 
 export const EmptyState = ({
-  title = 'No reports found',
-  description = 'Try adjusting your search query or clear existing filters.',
+  title = '찾는 글이 없어요',
+  description = '검색어를 바꾸거나 필터를 초기화해 보세요.',
   actionText,
   onAction,
   icon: Icon = SearchX

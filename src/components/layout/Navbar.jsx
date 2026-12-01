@@ -46,7 +46,7 @@ export const Navbar = () => {
                 LOST & FOUND <span className="text-brand-600 dark:text-brand-400">HUB</span>
               </span>
               <span className="hidden sm:block text-[10px] uppercase font-bold tracking-widest text-slate-500 dark:text-slate-400">
-                Recovery Network
+                한동대 분실물 센터
               </span>
             </div>
           </Link>
@@ -62,7 +62,7 @@ export const Navbar = () => {
               }`}
             >
               <Compass className="w-4 h-4" />
-              Explore
+              탐색
             </Link>
 
             <Link
@@ -74,7 +74,7 @@ export const Navbar = () => {
               }`}
             >
               <MapIcon className="w-4 h-4 text-brand-500" />
-              Map
+              캠퍼스 지도
             </Link>
 
             <Link
@@ -86,7 +86,7 @@ export const Navbar = () => {
               }`}
             >
               <HelpCircle className="w-4 h-4 text-brand-500" />
-              Mystery Items
+              정체불명 물건
             </Link>
 
             <Link
@@ -98,7 +98,7 @@ export const Navbar = () => {
               }`}
             >
               <Sparkles className="w-4 h-4 text-brand-500" />
-              How It Works
+              이용 방법
             </Link>
 
             <div className="h-4 w-[1px] bg-slate-200 dark:bg-slate-800 mx-1" />
@@ -109,7 +109,7 @@ export const Navbar = () => {
               className="px-3.5 py-1.5 rounded-lg bg-brand-700 hover:bg-brand-800 dark:bg-brand-200 dark:hover:bg-brand-100 text-white dark:text-brand-950 text-xs font-semibold flex items-center gap-1.5 transition-colors"
             >
               <PlusCircle className="w-4 h-4" />
-              Report Lost
+              분실 신고
             </Link>
 
             <Link
@@ -117,7 +117,7 @@ export const Navbar = () => {
               className="px-3.5 py-1.5 rounded-lg bg-white hover:bg-brand-50 dark:bg-transparent dark:hover:bg-brand-950/60 text-brand-700 dark:text-brand-200 border border-brand-200 dark:border-brand-700 text-xs font-semibold flex items-center gap-1.5 transition-colors"
             >
               <CheckCircle className="w-4 h-4" />
-              Report Found
+              습득물 등록
             </Link>
           </div>
 
@@ -129,7 +129,7 @@ export const Navbar = () => {
             <Link
               to="/notifications"
               className="relative p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border border-slate-200/80 dark:border-slate-800"
-              title="Notifications"
+              title="알림"
             >
               <Bell className="w-5 h-5" />
               {unreadCount > 0 && (
@@ -178,7 +178,7 @@ export const Navbar = () => {
                       className="px-4 py-2.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 flex items-center gap-2"
                     >
                       <LayoutDashboard className="w-4 h-4 text-brand-500" />
-                      Dashboard
+                      대시보드
                     </Link>
 
                     <Link
@@ -186,7 +186,7 @@ export const Navbar = () => {
                       className="px-4 py-2.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 flex items-center gap-2"
                     >
                       <Search className="w-4 h-4 text-brand-500" />
-                      My Reports
+                      내 신고
                     </Link>
 
                     {isAdmin && (
@@ -195,7 +195,7 @@ export const Navbar = () => {
                         className="px-4 py-2.5 text-xs font-medium text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-950/50 flex items-center gap-2"
                       >
                         <Shield className="w-4 h-4" />
-                        Admin Panel
+                        관리자
                       </Link>
                     )}
 
@@ -209,7 +209,7 @@ export const Navbar = () => {
                       className="w-full text-left px-4 py-2.5 text-xs font-medium text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-950/50 flex items-center gap-2"
                     >
                       <LogOut className="w-4 h-4" />
-                      Sign Out
+                      로그아웃
                     </button>
                   </div>
                 )}
@@ -220,13 +220,13 @@ export const Navbar = () => {
                   to="/login"
                   className="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                 >
-                  Log In
+                  로그인
                 </Link>
                 <Link
                   to="/register"
                   className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-md transition-all"
                 >
-                  Sign Up
+                  회원가입
                 </Link>
               </div>
             )}
@@ -251,14 +251,14 @@ export const Navbar = () => {
               onClick={() => setMobileMenuOpen(false)}
               className="px-4 py-2.5 rounded-lg bg-brand-700 dark:bg-brand-200 text-white dark:text-brand-950 font-bold text-center text-xs"
             >
-              Report Lost
+              분실 신고
             </Link>
             <Link
               to="/report-found"
               onClick={() => setMobileMenuOpen(false)}
               className="px-4 py-2.5 rounded-lg bg-white dark:bg-transparent text-brand-700 dark:text-brand-200 font-bold text-center text-xs border border-brand-200 dark:border-brand-700"
             >
-              Report Found
+              습득물 등록
             </Link>
           </div>
 
@@ -269,7 +269,7 @@ export const Navbar = () => {
               className="px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2"
             >
               <Compass className="w-4 h-4 text-brand-500" />
-              Explore Reports
+              분실물 탐색
             </Link>
 
             <Link
@@ -278,7 +278,7 @@ export const Navbar = () => {
               className="px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2"
             >
               <MapIcon className="w-4 h-4 text-brand-500" />
-              Campus Map
+              캠퍼스 지도
             </Link>
 
             <Link
@@ -287,7 +287,7 @@ export const Navbar = () => {
               className="px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2"
             >
               <HelpCircle className="w-4 h-4 text-brand-500" />
-              Mystery Items
+              정체불명 물건
             </Link>
 
             <Link
@@ -296,7 +296,7 @@ export const Navbar = () => {
               className="px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2"
             >
               <Sparkles className="w-4 h-4 text-brand-500" />
-              How It Works
+              이용 방법
             </Link>
 
             {isAuthenticated ? (
@@ -308,7 +308,7 @@ export const Navbar = () => {
                   className="px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2"
                 >
                   <LayoutDashboard className="w-4 h-4 text-brand-500" />
-                  My Dashboard
+                  대시보드
                 </Link>
                 <Link
                   to="/my-reports"
@@ -316,7 +316,7 @@ export const Navbar = () => {
                   className="px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2"
                 >
                   <Search className="w-4 h-4 text-brand-500" />
-                  My Reports
+                  내 신고
                 </Link>
                 {isAdmin && (
                   <Link
@@ -325,7 +325,7 @@ export const Navbar = () => {
                     className="px-3 py-2 rounded-xl text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-950/50 flex items-center gap-2"
                   >
                     <Shield className="w-4 h-4" />
-                    Admin Panel
+                    관리자
                   </Link>
                 )}
                 <button
@@ -337,7 +337,7 @@ export const Navbar = () => {
                   className="w-full text-left px-3 py-2 rounded-xl text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-950/50 flex items-center gap-2"
                 >
                   <LogOut className="w-4 h-4" />
-                  Sign Out
+                  로그아웃
                 </button>
               </>
             ) : (
@@ -347,14 +347,14 @@ export const Navbar = () => {
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-full py-2.5 text-center text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200"
                 >
-                  Log In
+                  로그인
                 </Link>
                 <Link
                   to="/register"
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-full py-2.5 text-center text-xs font-semibold rounded-xl bg-brand-600 text-white"
                 >
-                  Sign Up
+                  회원가입
                 </Link>
               </div>
             )}

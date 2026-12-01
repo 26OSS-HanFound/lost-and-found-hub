@@ -152,7 +152,7 @@ export const MapVisualizer = ({ reports = [], onOpenSighting }) => {
                 className="flex-1 py-1.5 text-center bg-brand-600 hover:bg-brand-500 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5"
               >
                 <GitCommit className="w-3.5 h-3.5" />
-                View Missing Trail
+                Missing Trail 보기
               </Link>
               {selectedReport.type === 'lost' && (
                 <button
@@ -163,7 +163,7 @@ export const MapVisualizer = ({ reports = [], onOpenSighting }) => {
                   className="py-1.5 px-3 bg-brand-500 hover:bg-brand-400 text-slate-950 rounded-xl text-xs font-bold flex items-center gap-1"
                 >
                   <Eye className="w-3.5 h-3.5" />
-                  Spot
+                  목격
                 </button>
               )}
             </div>

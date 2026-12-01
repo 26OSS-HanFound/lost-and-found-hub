@@ -9,7 +9,7 @@ export const MysteryItemCard = ({ item, onAddGuess, onVoteGuess }) => {
   const handleGuessSubmit = (e) => {
     e.preventDefault();
     if (!guessInput.trim()) return;
-    const username = currentUser ? currentUser.name : 'Community Member';
+    const username = currentUser ? currentUser.name : '커뮤니티 회원';
     onAddGuess(item.id, username, guessInput.trim());
     setGuessInput('');
   };
@@ -78,7 +78,7 @@ export const MysteryItemCard = ({ item, onAddGuess, onVoteGuess }) => {
             type="text"
             value={guessInput}
             onChange={(e) => setGuessInput(e.target.value)}
-            placeholder="Do you know what this item is? Submit identification..."
+            placeholder="이 물건이 무엇인지 아시나요? 추측을 남겨 주세요..."
             className="flex-1 px-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
           />
           <button
