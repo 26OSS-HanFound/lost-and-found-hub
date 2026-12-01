@@ -9,6 +9,7 @@ import { SightingModal } from '../components/forms/SightingModal';
 import { VerificationModal } from '../components/forms/VerificationModal';
 import { ClaimModal } from '../components/forms/ClaimModal';
 import { HandoverModal } from '../components/forms/HandoverModal';
+import { ShareTrailModal } from '../components/trail/ShareTrailModal';
 import { Button } from '../components/common/Button';
 import { getCategoryById } from '../constants/categories';
 import { formatDate, formatTimeAgo } from '../utils/dateFormatter';
@@ -59,6 +60,7 @@ export const ItemDetail = () => {
   const [verifyOpen, setVerifyOpen] = useState(false);
   const [claimOpen, setClaimOpen] = useState(false);
   const [handoverOpen, setHandoverOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
 
   // Chat message state in Handover
   const [chatMessage, setChatMessage] = useState('');
@@ -85,7 +87,7 @@ export const ItemDetail = () => {
   const isPet = report.category === 'pet';
 
   const handleShare = () => {
-    navigator.clipboard.writeText(window.location.href);
+    setShareOpen(true); navigator.clipboard.writeText(window.location.href);
     showToast('🔗 Missing Trail link copied to clipboard!');
   };
 
@@ -497,7 +499,8 @@ export const ItemDetail = () => {
         onSubmitClaim={submitClaim}
       />
 
-      <HandoverModal
+      <ShareTrailModal isOpen={shareOpen} onClose={() => setShareOpen(false)} report={report} currentUser={currentUser} showToast={showToast} shareUrl={window.location.href} />
+    <HandoverModal
         isOpen={handoverOpen}
         onClose={() => setHandoverOpen(false)}
         report={report}
