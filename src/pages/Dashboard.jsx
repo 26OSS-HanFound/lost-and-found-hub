@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth, DEFAULT_AVATAR } from '../context/AuthContext';
 import { useLostFound } from '../context/LostFoundContext';
 import { StatsOverview } from '../components/dashboard/StatsOverview';
 import { ReputationBadge } from '../components/dashboard/ReputationBadge';
@@ -52,9 +52,9 @@ export const Dashboard = () => {
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           <img
-            src={currentUser?.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'}
+            src={currentUser?.avatar || DEFAULT_AVATAR}
             alt={currentUser?.name}
-            className="w-16 h-16 rounded-lg object-cover ring-4 ring-brand-500/20"
+            className="w-16 h-16 rounded-full bg-white object-contain ring-1 ring-brand-200 dark:ring-brand-800"
           />
           <div>
             <div className="flex items-center gap-2">

@@ -3,12 +3,15 @@ import { getStorageItem, setStorageItem } from '../utils/storage';
 
 const AuthContext = createContext();
 
+// 기본 프로필 사진: 한동대학교 로고 (public/hgu-logo.png)
+export const DEFAULT_AVATAR = '/hgu-logo.png';
+
 const DEMO_USER = {
   id: 'usr-101',
   name: 'OSS',
   email: 'OSS@example.com',
   phone: '+91 98765 43210',
-  avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+  avatar: DEFAULT_AVATAR,
   isAdmin: true,
   reputation: {
     sightingsSubmitted: 4,
@@ -18,7 +21,11 @@ const DEMO_USER = {
 };
 
 export const AuthProvider = ({ children }) => {
-  const [currentUser, setCurrentUser] = useState(() => getStorageItem('laf_user', DEMO_USER));
+  const [currentUser, setCurrentUser] = useState(() => {
+    const saved = getStorageItem('laf_user', DEMO_USER);
+    // 예전에 저장된 사용자도 기본 프로필 사진을 한동대 로고로 맞춤
+    return saved ? { ...saved, avatar: DEFAULT_AVATAR } : saved;
+  });
 
   useEffect(() => {
     setStorageItem('laf_user', currentUser);
@@ -31,7 +38,7 @@ export const AuthProvider = ({ children }) => {
       name: email.split('@')[0].replace('.', ' ').toUpperCase(),
       email,
       phone: '+91 98765 12345',
-      avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${email}`,
+      avatar: DEFAULT_AVATAR,
       isAdmin: email.includes('admin'),
       reputation: {
         sightingsSubmitted: 1,
@@ -49,7 +56,7 @@ export const AuthProvider = ({ children }) => {
       name: userData.name,
       email: userData.email,
       phone: userData.phone || '',
-      avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${userData.email}`,
+      avatar: DEFAULT_AVATAR,
       isAdmin: false,
       reputation: {
         sightingsSubmitted: 0,

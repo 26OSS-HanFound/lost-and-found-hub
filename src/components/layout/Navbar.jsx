@@ -149,7 +149,7 @@ export const Navbar = () => {
                   <img
                     src={currentUser.avatar}
                     alt={currentUser.name}
-                    className="w-8 h-8 rounded-lg object-cover ring-2 ring-brand-500/30"
+                    className="w-8 h-8 rounded-full bg-white object-contain ring-1 ring-brand-200 dark:ring-brand-800"
                   />
                   <span className="hidden md:block text-xs font-semibold text-slate-800 dark:text-slate-200 max-w-[100px] truncate">
                     {currentUser.name}
