@@ -46,7 +46,7 @@ export const MyReports = () => {
       r.reporter?.email === currentUser?.email ||
       r.reporter?.name === currentUser?.name ||
       // Also show demo reports if logged in as demo user
-      (currentUser?.email === 'rohan.sharma@example.com' && r.reporter?.name === 'Rohan Sharma')
+      (currentUser?.email === 'OSS@example.com' && r.reporter?.name === 'OSS')
   );
 
   const filteredReports = userReports.filter((r) => {

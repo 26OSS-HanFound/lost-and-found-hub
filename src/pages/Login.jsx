@@ -23,7 +23,7 @@ export const Login = () => {
   };
 
   const handleDemoUserLogin = () => {
-    login('rohan.sharma@example.com', 'demo123');
+    login('OSS@example.com', 'demo123');
     navigate(from, { replace: true });
   };
 

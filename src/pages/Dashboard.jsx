@@ -30,7 +30,7 @@ export const Dashboard = () => {
     (r) =>
       r.reporter?.email === currentUser?.email ||
       r.reporter?.name === currentUser?.name ||
-      (currentUser?.email === 'rohan.sharma@example.com' && r.reporter?.name === 'Rohan Sharma')
+      (currentUser?.email === 'OSS@example.com' && r.reporter?.name === 'OSS')
   );
 
   const userLostCount = myReports.filter((r) => r.type === 'lost').length;

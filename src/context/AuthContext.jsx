@@ -5,8 +5,8 @@ const AuthContext = createContext();
 
 const DEMO_USER = {
   id: 'usr-101',
-  name: 'Rohan Sharma',
-  email: 'rohan.sharma@example.com',
+  name: 'OSS',
+  email: 'OSS@example.com',
   phone: '+91 98765 43210',
   avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
   isAdmin: true,

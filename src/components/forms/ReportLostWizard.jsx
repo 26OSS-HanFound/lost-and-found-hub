@@ -509,7 +509,7 @@ export const ReportLostWizard = () => {
                       type="email"
                       value={reporterEmail}
                       onChange={(e) => setReporterEmail(e.target.value)}
-                      placeholder="rohan@example.com"
+                      placeholder="OSS@example.com"
                       className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white"
                     />
                   </div>

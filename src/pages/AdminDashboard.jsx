@@ -21,7 +21,7 @@ import {
 import { Link } from 'react-router-dom';
 
 const MOCK_COMMUNITY_USERS = [
-  { id: 'usr-101', name: 'Rohan Sharma', email: 'rohan.sharma@example.com', role: 'Helper', reputation: 'Sharp Eye', sightings: 4, returns: 2, status: 'active' },
+  { id: 'usr-101', name: 'OSS', email: 'OSS@example.com', role: 'Helper', reputation: 'Sharp Eye', sightings: 4, returns: 2, status: 'active' },
   { id: 'usr-102', name: 'Priya Sundaram', email: 'priya.s@example.com', role: 'Member', reputation: 'First Helper', sightings: 1, returns: 0, status: 'active' },
   { id: 'usr-103', name: 'Vikram Patel', email: 'vikram.p@example.com', role: 'Finder', reputation: 'Trusted Finder', sightings: 3, returns: 1, status: 'active' },
   { id: 'usr-104', name: 'Rahul Verma', email: 'rahul.verma@example.com', role: 'Member', reputation: '5 Items Returned', sightings: 8, returns: 5, status: 'active' },
