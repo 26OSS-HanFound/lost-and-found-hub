@@ -23,10 +23,10 @@ const getMapPinColor = (buildingReports) => {
   const hasFound = buildingReports.some((report) => report.type === 'found');
 
   // 배지와 같은 규칙: 분실 = 네이비로 채움, 습득 = 흰 핀 + 네이비 테두리, 둘 다 = 연한 네이비
-  if (hasLost && hasFound) return { fill: '#6886b8', stroke: '#ffffff', inner: '#ffffff', text: '#1f3b6e' };
+  if (hasLost && hasFound) return { fill: '#578cb4', stroke: '#ffffff', inner: '#ffffff', text: '#01518e' };
   return hasLost
-    ? { fill: '#1f3b6e', stroke: '#ffffff', inner: '#ffffff', text: '#1f3b6e' }
-    : { fill: '#ffffff', stroke: '#1f3b6e', inner: '#1f3b6e', text: '#ffffff' };
+    ? { fill: '#01518e', stroke: '#ffffff', inner: '#ffffff', text: '#01518e' }
+    : { fill: '#ffffff', stroke: '#01518e', inner: '#01518e', text: '#ffffff' };
 };
 
 export const CampusMap = () => {

@@ -1,10 +1,10 @@
 export const STATUSES = {
-  LOST: { id: 'lost', label: '분실', badgeClass: 'badge-lost', color: '#1f3b6e', icon: 'AlertCircle' },
-  SPOTTED: { id: 'spotted', label: '목격됨', badgeClass: 'badge-spotted', color: '#3f619c', icon: 'Eye' },
-  FOUND: { id: 'found', label: '습득', badgeClass: 'badge-found', color: '#3f619c', icon: 'CheckCircle2' },
-  MATCHED: { id: 'matched', label: '매칭됨', badgeClass: 'badge-matched', color: '#3f619c', icon: 'Sparkles' },
-  VERIFIED: { id: 'verified', label: '확인됨', badgeClass: 'badge-verified', color: '#3f619c', icon: 'ShieldCheck' },
-  HANDOVER: { id: 'handover', label: '인계 중', badgeClass: 'badge-handover', color: '#3f619c', icon: 'Handshake' },
+  LOST: { id: 'lost', label: '분실', badgeClass: 'badge-lost', color: '#01518e', icon: 'AlertCircle' },
+  SPOTTED: { id: 'spotted', label: '목격됨', badgeClass: 'badge-spotted', color: '#2c6fa1', icon: 'Eye' },
+  FOUND: { id: 'found', label: '습득', badgeClass: 'badge-found', color: '#2c6fa1', icon: 'CheckCircle2' },
+  MATCHED: { id: 'matched', label: '매칭됨', badgeClass: 'badge-matched', color: '#2c6fa1', icon: 'Sparkles' },
+  VERIFIED: { id: 'verified', label: '확인됨', badgeClass: 'badge-verified', color: '#2c6fa1', icon: 'ShieldCheck' },
+  HANDOVER: { id: 'handover', label: '인계 중', badgeClass: 'badge-handover', color: '#2c6fa1', icon: 'Handshake' },
   RETURNED: { id: 'returned', label: '반환 완료', badgeClass: 'badge-returned', color: '#64748b', icon: 'CheckCheck' }
 };
 
