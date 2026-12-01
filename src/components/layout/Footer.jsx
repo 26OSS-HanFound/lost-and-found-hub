@@ -35,27 +35,27 @@ export const Footer = () => {
             <ul className="space-y-2.5 text-xs">
               <li>
                 <Link to="/explore" className="hover:text-brand-400 transition-colors flex items-center gap-1.5">
-                  <Compass className="w-3.5 h-3.5" /> Explore All Reports
+                  <Compass className="w-3.5 h-3.5" /> 분실물 탐색
                 </Link>
               </li>
               <li>
                 <Link to="/map" className="hover:text-brand-400 transition-colors flex items-center gap-1.5">
-                  <MapIcon className="w-3.5 h-3.5 text-brand-400" /> Campus Map
+                  <MapIcon className="w-3.5 h-3.5 text-brand-400" /> 캠퍼스 지도
                 </Link>
               </li>
               <li>
                 <Link to="/mystery-items" className="hover:text-brand-400 transition-colors flex items-center gap-1.5">
-                  <HelpCircle className="w-3.5 h-3.5 text-brand-400" /> Mystery Items
+                  <HelpCircle className="w-3.5 h-3.5 text-brand-400" /> 정체불명 물건
                 </Link>
               </li>
               <li>
                 <Link to="/how-it-works" className="hover:text-brand-400 transition-colors flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-brand-400" /> How Missing Trail Works
+                  <Sparkles className="w-3.5 h-3.5 text-brand-400" /> 이용 방법
                 </Link>
               </li>
               <li>
                 <Link to="/about" className="hover:text-brand-400 transition-colors flex items-center gap-1.5">
-                  <Shield className="w-3.5 h-3.5 text-brand-400" /> About Our Platform
+                  <Shield className="w-3.5 h-3.5 text-brand-400" /> 서비스 소개
                 </Link>
               </li>
             </ul>

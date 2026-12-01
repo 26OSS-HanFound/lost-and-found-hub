@@ -34,23 +34,23 @@ export const MapVisualizer = ({ reports = [], onOpenSighting }) => {
         <div className="flex items-center gap-2">
           <Navigation className="w-5 h-5 text-brand-500 animate-pulse" />
           <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-            Community Pin Visualization ({filteredReports.length} Items)
+            지도 보기 ({filteredReports.length}개)
           </h3>
         </div>
 
         {/* Legend */}
         <div className="flex items-center gap-4 text-xs font-semibold">
           <span className="flex items-center gap-1.5 text-brand-600 dark:text-brand-400">
-            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> Lost
+            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> 분실
           </span>
           <span className="flex items-center gap-1.5 text-brand-600 dark:text-brand-400">
-            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> Spotted
+            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> 목격됨
           </span>
           <span className="flex items-center gap-1.5 text-brand-600 dark:text-brand-400">
-            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> Found
+            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> 습득
           </span>
           <span className="flex items-center gap-1.5 text-brand-600 dark:text-brand-400">
-            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> Returned
+            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> 반환 완료
           </span>
         </div>
       </div>

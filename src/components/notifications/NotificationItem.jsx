@@ -51,7 +51,7 @@ export const NotificationItem = ({ notification, onMarkRead, onClear }) => {
                 onClick={() => onMarkRead(notification.id)}
                 className="text-brand-600 dark:text-brand-400 font-bold hover:underline"
               >
-                View Details →
+                자세히 보기 →
               </Link>
             )}
           </div>
@@ -61,7 +61,7 @@ export const NotificationItem = ({ notification, onMarkRead, onClear }) => {
       <button
         onClick={() => onClear(notification.id)}
         className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1"
-        title="Remove"
+        title="삭제"
       >
         <X className="w-4 h-4" />
       </button>

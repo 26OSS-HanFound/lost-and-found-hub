@@ -18,10 +18,10 @@ export const TrailStatusTracker = ({ currentStatus }) => {
     <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm mb-6">
       <div className="flex items-center justify-between mb-4">
         <h4 className="text-xs font-extrabold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-          Missing Trail Lifecycle Progress
+          Missing Trail 진행 상황
         </h4>
         <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
-          Stage {currentIndex + 1} of {stages.length}
+          {currentIndex + 1} / {stages.length}단계
         </span>
       </div>
 

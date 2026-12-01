@@ -8,10 +8,10 @@ export const StatsOverview = ({ reports = [] }) => {
   const returnedCount = reports.filter((r) => r.status === 'returned').length;
 
   const stats = [
-    { label: 'Active Lost Reports', value: lostCount, icon: AlertCircle, color: 'text-brand-500 bg-brand-50 dark:bg-brand-950/60' },
-    { label: 'Active Found Items', value: foundCount, icon: CheckCircle2, color: 'text-brand-500 bg-brand-50 dark:bg-brand-950/60' },
-    { label: 'Community Sightings', value: sightingsCount, icon: Eye, color: 'text-brand-500 bg-brand-50 dark:bg-brand-950/60' },
-    { label: 'Items Recovered & Returned', value: returnedCount, icon: CheckCheck, color: 'text-brand-500 bg-brand-50 dark:bg-brand-950/60' },
+    { label: '찾는 중인 분실물', value: lostCount, icon: AlertCircle, color: 'text-brand-500 bg-brand-50 dark:bg-brand-950/60' },
+    { label: '보관 중인 습득물', value: foundCount, icon: CheckCircle2, color: 'text-brand-500 bg-brand-50 dark:bg-brand-950/60' },
+    { label: '목격 제보', value: sightingsCount, icon: Eye, color: 'text-brand-500 bg-brand-50 dark:bg-brand-950/60' },
+    { label: '반환 완료', value: returnedCount, icon: CheckCheck, color: 'text-brand-500 bg-brand-50 dark:bg-brand-950/60' },
   ];
 
   return (
