@@ -11,12 +11,12 @@ const MAP_BUILDING_IDS = new Set(MAP_BUILDINGS.map((building) => building.id));
 const CAMPUS_BUILDING_IDS = new Set(BUILDINGS.map((building) => building.id));
 
 const TYPE_FILTERS = [
-  { id: 'all', label: 'All reports' },
-  { id: 'lost', label: 'Lost' },
-  { id: 'found', label: 'Found' }
+  { id: 'all', label: '전체' },
+  { id: 'lost', label: '분실' },
+  { id: 'found', label: '습득' }
 ];
 
-const getBuildingName = (building) => building?.label || 'Campus building';
+const getBuildingName = (building) => building?.label || '캠퍼스 건물';
 
 const getMapPinColor = (buildingReports) => {
   const hasLost = buildingReports.some((report) => report.type === 'lost');
@@ -88,7 +88,7 @@ export const CampusMap = () => {
             {CAMPUS_NAME}
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Select a building pin to see lost and found reports from that location.
+            건물 핀을 누르면 그 건물의 분실물·습득물을 볼 수 있어요.
           </p>
         </div>
 
@@ -101,7 +101,7 @@ export const CampusMap = () => {
               {mapReportCount}
             </p>
             <p className="mt-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-              reports on this map
+              지도에 표시된 글
             </p>
           </div>
         </div>
@@ -113,15 +113,15 @@ export const CampusMap = () => {
             <Navigation className="h-5 w-5 text-brand-500" />
             <div>
               <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                Campus reports
+                캠퍼스 분실물
               </h2>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                {campusReports.length} campus report{campusReports.length === 1 ? '' : 's'} found
+                {campusReports.length}개의 글
               </p>
             </div>
           </div>
 
-          <div className="flex w-fit items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-900" aria-label="Filter reports by type">
+          <div className="flex w-fit items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-900" aria-label="유형별로 보기">
             {TYPE_FILTERS.map((filter) => (
               <button
                 key={filter.id}
@@ -143,13 +143,13 @@ export const CampusMap = () => {
         <div className="relative">
           <div className="absolute left-4 top-4 z-10 flex flex-wrap gap-2 rounded-lg border border-white/70 bg-white/90 p-2 shadow-sm backdrop-blur dark:border-slate-700/70 dark:bg-slate-950/80">
             <span className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-bold text-slate-600 dark:text-slate-300">
-              <span className="h-2.5 w-2.5 rounded-full bg-brand-700" /> Lost
+              <span className="h-2.5 w-2.5 rounded-full bg-brand-700" /> 분실
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-bold text-slate-600 dark:text-slate-300">
-              <span className="h-2.5 w-2.5 rounded-full bg-white border-2 border-brand-700" /> Found
+              <span className="h-2.5 w-2.5 rounded-full bg-white border-2 border-brand-700" /> 습득
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-bold text-slate-600 dark:text-slate-300">
-              <span className="h-2.5 w-2.5 rounded-full bg-brand-400" /> Both
+              <span className="h-2.5 w-2.5 rounded-full bg-brand-400" /> 분실·습득
             </span>
           </div>
 
@@ -158,9 +158,9 @@ export const CampusMap = () => {
               className="block h-auto min-h-[440px] w-full min-w-[760px]"
               viewBox="0 0 1920 1113"
               role="group"
-              aria-label="Handong Global University campus map with report pins"
+              aria-label="분실물 핀이 표시된 한동대학교 캠퍼스 지도"
             >
-              <title>Handong Global University campus map</title>
+              <title>한동대학교 캠퍼스 지도</title>
               <defs>
                 <filter id="campus-pin-shadow" x="-80%" y="-40%" width="260%" height="220%">
                   <feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="#0f172a" floodOpacity="0.28" />
@@ -188,7 +188,7 @@ export const CampusMap = () => {
                     key={building.id}
                     role="button"
                     tabIndex={0}
-                    aria-label={buildingReports.length + ' reports at ' + getBuildingName(building)}
+                    aria-label={getBuildingName(building) + ' 분실물 ' + buildingReports.length + '개'}
                     aria-pressed={selected}
                     className="cursor-pointer outline-none"
                     transform={'translate(' + building.mapX + ' ' + (building.mapY - 34) + ')'}
@@ -221,7 +221,7 @@ export const CampusMap = () => {
             </svg>
           </div>
           <div className="flex flex-col gap-2 border-t border-slate-200 bg-white px-4 py-3 text-[11px] text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <span>Campus map image · pins match the labeled campus areas</span>
+            <span>캠퍼스 지도 · 핀은 각 건물 위치에 표시돼요</span>
             {unplacedReportCount > 0 && (
               <span>{unplacedReportCount} report{unplacedReportCount === 1 ? '' : 's'} marked “Other” cannot be placed on a building pin.</span>
             )}
@@ -234,7 +234,7 @@ export const CampusMap = () => {
               <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
-                    Selected building
+                    선택한 건물
                   </p>
                   <h3 className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">
                     {getBuildingName(selectedBuilding)}
@@ -258,18 +258,18 @@ export const CampusMap = () => {
                             ? 'bg-brand-50 text-brand-700 dark:bg-brand-950/50 dark:text-brand-300'
                             : 'bg-brand-50 text-brand-700 dark:bg-brand-950/50 dark:text-brand-300'
                         }`}>
-                          {report.type === 'lost' ? 'Lost' : 'Found'}
+                          {report.type === 'lost' ? '분실' : '습득'}
                         </span>
                         <h4 className="mt-2 truncate text-sm font-bold text-slate-900 dark:text-white">
-                          {report.item?.name || 'Untitled item'}
+                          {report.item?.name || '이름 없는 물건'}
                         </h4>
                         <p className="mt-1 truncate text-xs text-slate-500 dark:text-slate-400">
-                          {report.location?.area || 'Specific spot not provided'}
+                          {report.location?.area || '상세 위치 미입력'}
                         </p>
                       </div>
                       <Link
                         to={`/item/${report.id}`}
-                        aria-label={`View ${report.item?.name || 'item report'}`}
+                        aria-label={`${report.item?.name || '물건'} 자세히 보기`}
                         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 transition-colors hover:bg-brand-100 dark:bg-brand-950/50 dark:text-brand-300 dark:hover:bg-brand-900"
                       >
                         <ArrowUpRight className="h-4 w-4" />
@@ -279,7 +279,7 @@ export const CampusMap = () => {
                 </div>
               ) : (
                 <p className="rounded-lg border border-dashed border-slate-300 bg-white px-4 py-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
-                  No {typeFilter === 'all' ? 'lost or found' : typeFilter} reports at this building yet.
+                  이 건물에는 아직 {typeFilter === 'all' ? '분실물·습득물' : typeFilter === 'lost' ? '분실물' : '습득물'}이 없어요.
                 </p>
               )}
             </div>
@@ -287,17 +287,17 @@ export const CampusMap = () => {
             <div className="flex items-center gap-3 rounded-lg border border-brand-100 bg-brand-50/70 p-4 dark:border-brand-900/50 dark:bg-brand-950/20">
               <MapPin className="h-5 w-5 shrink-0 text-brand-600 dark:text-brand-400" />
               <p className="text-sm text-slate-700 dark:text-slate-300">
-                Choose a building or a numbered pin to review its reports.
+                건물이나 숫자 핀을 눌러 글을 확인하세요.
               </p>
             </div>
           ) : (
             <div className="rounded-lg border border-dashed border-slate-300 bg-white px-4 py-8 text-center dark:border-slate-700 dark:bg-slate-900">
               <MapPin className="mx-auto h-7 w-7 text-slate-400" />
               <h3 className="mt-3 text-sm font-extrabold text-slate-800 dark:text-slate-100">
-                No campus reports on the map yet
+                아직 지도에 표시된 글이 없어요
               </h3>
               <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                Create a lost or found report and choose a campus building. Its pin will appear here.
+                분실 신고나 습득물 등록에서 건물을 선택하면 여기에 핀이 표시돼요.
               </p>
             </div>
           )}
