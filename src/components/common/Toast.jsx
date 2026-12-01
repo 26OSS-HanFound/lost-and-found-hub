@@ -12,21 +12,21 @@ export const ToastContainer = () => {
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className={`pointer-events-auto flex items-start justify-between gap-3 p-4 rounded-xl shadow-xl border backdrop-blur-md animate-slide-up transition-all ${
+          className={`pointer-events-auto flex items-start justify-between gap-3 p-4 rounded-xl shadow-md border backdrop-blur-md animate-slide-up transition-all ${
             toast.type === 'error'
               ? 'bg-red-50/95 dark:bg-red-950/95 border-red-200 dark:border-red-800 text-red-800 dark:text-red-200'
               : toast.type === 'info'
-              ? 'bg-blue-50/95 dark:bg-blue-950/95 border-blue-200 dark:border-blue-800 text-blue-800 dark:text-blue-200'
-              : 'bg-emerald-50/95 dark:bg-emerald-950/95 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200'
+              ? 'bg-brand-50/95 dark:bg-brand-950/95 border-brand-200 dark:border-brand-800 text-brand-800 dark:text-brand-200'
+              : 'bg-brand-50/95 dark:bg-brand-950/95 border-brand-200 dark:border-brand-800 text-brand-800 dark:text-brand-200'
           }`}
         >
           <div className="flex items-start gap-2.5">
             {toast.type === 'error' ? (
               <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
             ) : toast.type === 'info' ? (
-              <Info className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
+              <Info className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
             ) : (
-              <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
             )}
             <p className="text-sm font-medium leading-relaxed">{toast.message}</p>
           </div>

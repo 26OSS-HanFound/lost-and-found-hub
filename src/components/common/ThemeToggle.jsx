@@ -12,7 +12,7 @@ export const ThemeToggle = ({ className = '' }) => {
       className={`p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 border border-slate-200/80 dark:border-slate-800 shadow-sm ${className}`}
     >
       {theme === 'dark' ? (
-        <Sun className="w-5 h-5 text-amber-400 animate-fade-in" />
+        <Sun className="w-5 h-5 text-brand-400 animate-fade-in" />
       ) : (
         <Moon className="w-5 h-5 text-slate-700 animate-fade-in" />
       )}

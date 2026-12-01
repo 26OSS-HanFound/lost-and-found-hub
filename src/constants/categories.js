@@ -2,7 +2,6 @@ export const CATEGORIES = [
   { id: 'phone', label: 'Phones', icon: 'Smartphone', description: 'iPhones, Android, Foldables' },
   { id: 'document', label: 'Documents', icon: 'FileText', description: 'ID Cards, Passports, Driving Licenses' },
   { id: 'bag', label: 'Bags & Backpacks', icon: 'ShoppingBag', description: 'Handbags, Backpacks, Luggage' },
-  { id: 'pet', label: 'Pets', icon: 'Dog', description: 'Dogs, Cats, Birds, Exotic Pets' },
   { id: 'electronics', label: 'Electronics', icon: 'Laptop', description: 'Laptops, Tablets, Headphones, Cameras' },
   { id: 'keys', label: 'Keys', icon: 'Key', description: 'Car Keys, House Keys, Fobs' },
   { id: 'wallet', label: 'Wallets & Purses', icon: 'CreditCard', description: 'Wallets, Purses, Cardholders' },

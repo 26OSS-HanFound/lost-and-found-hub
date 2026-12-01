@@ -22,8 +22,11 @@ const getMapPinColor = (buildingReports) => {
   const hasLost = buildingReports.some((report) => report.type === 'lost');
   const hasFound = buildingReports.some((report) => report.type === 'found');
 
-  if (hasLost && hasFound) return '#7c3aed';
-  return hasLost ? '#ef4444' : '#10b981';
+  // 배지와 같은 규칙: 분실 = 네이비로 채움, 습득 = 흰 핀 + 네이비 테두리, 둘 다 = 연한 네이비
+  if (hasLost && hasFound) return { fill: '#6886b8', stroke: '#ffffff', inner: '#ffffff', text: '#1f3b6e' };
+  return hasLost
+    ? { fill: '#1f3b6e', stroke: '#ffffff', inner: '#ffffff', text: '#1f3b6e' }
+    : { fill: '#ffffff', stroke: '#1f3b6e', inner: '#1f3b6e', text: '#ffffff' };
 };
 
 export const CampusMap = () => {
@@ -89,7 +92,7 @@ export const CampusMap = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/50 dark:text-brand-300">
             <MapPin className="h-5 w-5" />
           </span>
@@ -104,7 +107,7 @@ export const CampusMap = () => {
         </div>
       </div>
 
-      <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900">
+      <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col gap-4 border-b border-slate-200 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-950/50 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex items-center gap-2">
             <Navigation className="h-5 w-5 text-brand-500" />
@@ -138,15 +141,15 @@ export const CampusMap = () => {
         </div>
 
         <div className="relative">
-          <div className="absolute left-4 top-4 z-10 flex flex-wrap gap-2 rounded-2xl border border-white/70 bg-white/90 p-2 shadow-lg backdrop-blur dark:border-slate-700/70 dark:bg-slate-950/80">
+          <div className="absolute left-4 top-4 z-10 flex flex-wrap gap-2 rounded-lg border border-white/70 bg-white/90 p-2 shadow-sm backdrop-blur dark:border-slate-700/70 dark:bg-slate-950/80">
             <span className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-bold text-slate-600 dark:text-slate-300">
-              <span className="h-2.5 w-2.5 rounded-full bg-red-500" /> Lost
+              <span className="h-2.5 w-2.5 rounded-full bg-brand-700" /> Lost
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-bold text-slate-600 dark:text-slate-300">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> Found
+              <span className="h-2.5 w-2.5 rounded-full bg-white border-2 border-brand-700" /> Found
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-bold text-slate-600 dark:text-slate-300">
-              <span className="h-2.5 w-2.5 rounded-full bg-violet-600" /> Both
+              <span className="h-2.5 w-2.5 rounded-full bg-brand-400" /> Both
             </span>
           </div>
 
@@ -196,16 +199,16 @@ export const CampusMap = () => {
                     {selected && <circle cx="0" cy="0" r="25" fill="#ffffff" opacity="0.9" />}
                     <path
                       d="M0 34C-3 29-17 13-17 0a17 17 0 1 1 34 0C17 13 3 29 0 34Z"
-                      fill={color}
-                      stroke="#ffffff"
-                      strokeWidth="2"
+                      fill={color.fill}
+                      stroke={color.stroke}
+                      strokeWidth="3"
                     />
-                    <circle cx="0" cy="0" r="10" fill="#ffffff" />
+                    <circle cx="0" cy="0" r="10" fill={color.inner} />
                     <text
                       x="0"
                       y="4"
                       textAnchor="middle"
-                      fill={color}
+                      fill={color.text}
                       fontSize={countLabel.length > 1 ? '9' : '11'}
                       fontWeight="900"
                     >
@@ -247,13 +250,13 @@ export const CampusMap = () => {
                   {selectedBuildingReports.map((report) => (
                     <article
                       key={report.id}
-                      className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                      className="flex items-center justify-between gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"
                     >
                       <div className="min-w-0">
                         <span className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase ${
                           report.type === 'lost'
-                            ? 'bg-red-50 text-red-700 dark:bg-red-950/50 dark:text-red-300'
-                            : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+                            ? 'bg-brand-50 text-brand-700 dark:bg-brand-950/50 dark:text-brand-300'
+                            : 'bg-brand-50 text-brand-700 dark:bg-brand-950/50 dark:text-brand-300'
                         }`}>
                           {report.type === 'lost' ? 'Lost' : 'Found'}
                         </span>
@@ -275,20 +278,20 @@ export const CampusMap = () => {
                   ))}
                 </div>
               ) : (
-                <p className="rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+                <p className="rounded-lg border border-dashed border-slate-300 bg-white px-4 py-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
                   No {typeFilter === 'all' ? 'lost or found' : typeFilter} reports at this building yet.
                 </p>
               )}
             </div>
           ) : mapReportCount ? (
-            <div className="flex items-center gap-3 rounded-2xl border border-brand-100 bg-brand-50/70 p-4 dark:border-brand-900/50 dark:bg-brand-950/20">
+            <div className="flex items-center gap-3 rounded-lg border border-brand-100 bg-brand-50/70 p-4 dark:border-brand-900/50 dark:bg-brand-950/20">
               <MapPin className="h-5 w-5 shrink-0 text-brand-600 dark:text-brand-400" />
               <p className="text-sm text-slate-700 dark:text-slate-300">
                 Choose a building or a numbered pin to review its reports.
               </p>
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-8 text-center dark:border-slate-700 dark:bg-slate-900">
+            <div className="rounded-lg border border-dashed border-slate-300 bg-white px-4 py-8 text-center dark:border-slate-700 dark:bg-slate-900">
               <MapPin className="mx-auto h-7 w-7 text-slate-400" />
               <h3 className="mt-3 text-sm font-extrabold text-slate-800 dark:text-slate-100">
                 No campus reports on the map yet

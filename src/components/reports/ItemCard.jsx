@@ -12,7 +12,7 @@ export const ItemCard = ({ report, onOpenSighting, matchScore }) => {
   const isLost = report.type === 'lost';
 
   return (
-    <div className="group bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-500/40 dark:hover:border-brand-500/40 transition-all duration-300 flex flex-col h-full relative">
+    <div className="group bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:border-brand-500/40 dark:hover:border-brand-500/40 transition-all duration-300 flex flex-col h-full relative">
       
       {/* Image Banner & Overlay Badges */}
       <div className="relative h-48 w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
@@ -27,15 +27,10 @@ export const ItemCard = ({ report, onOpenSighting, matchScore }) => {
         {/* Top Badges */}
         <div className="absolute top-3 left-3 flex items-center gap-2">
           <StatusBadge status={report.status} />
-          {report.category === 'pet' && (
-            <span className="bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
-              🐾 Pet Mode
-            </span>
-          )}
         </div>
 
         {matchScore && (
-          <div className="absolute top-3 right-3 bg-purple-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1 animate-pulse">
+          <div className="absolute top-3 right-3 bg-brand-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1 animate-pulse">
             <Sparkles className="w-3.5 h-3.5" />
             {matchScore}% Match
           </div>
@@ -83,8 +78,8 @@ export const ItemCard = ({ report, onOpenSighting, matchScore }) => {
           </span>
 
           {report.sightings?.length > 0 && (
-            <span className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-full border border-amber-200 dark:border-amber-800/60">
-              👀 {report.sightings.length} Sightings
+            <span className="text-[11px] font-semibold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/60 px-2 py-0.5 rounded-full border border-brand-200 dark:border-brand-800/60">
+              {report.sightings.length} Sightings
             </span>
           )}
         </div>
@@ -99,10 +94,10 @@ export const ItemCard = ({ report, onOpenSighting, matchScore }) => {
             View Trail
           </Link>
 
-          {isLost && report.status !== 'returned' && report.status !== 'reunited' && (
+          {isLost && report.status !== 'returned' && (
             <button
               onClick={() => onOpenSighting && onOpenSighting(report)}
-              className="py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 text-xs font-semibold transition-colors flex items-center justify-center gap-1 border border-amber-200 dark:border-amber-800/60"
+              className="py-2 px-3 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-950/60 dark:hover:bg-brand-900/60 text-brand-700 dark:text-brand-300 text-xs font-semibold transition-colors flex items-center justify-center gap-1 border border-brand-200 dark:border-brand-800/60"
               title="I Saw This Item"
             >
               <Eye className="w-3.5 h-3.5" />

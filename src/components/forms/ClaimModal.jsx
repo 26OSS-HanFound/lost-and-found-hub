@@ -33,7 +33,7 @@ export const ClaimModal = ({ isOpen, onClose, report, onSubmitClaim }) => {
       isOpen={isOpen}
       onClose={onClose}
       title={
-        <span className="flex items-center gap-2 text-purple-600 dark:text-purple-400">
+        <span className="flex items-center gap-2 text-brand-600 dark:text-brand-400">
           <Sparkles className="w-5 h-5" /> Submit Claim — "This Might Be Mine"
         </span>
       }
@@ -101,7 +101,7 @@ export const ClaimModal = ({ isOpen, onClose, report, onSubmitClaim }) => {
           <Button type="button" variant="ghost" onClick={onClose}>
             Cancel
           </Button>
-          <Button type="submit" variant="primary" className="bg-purple-600 hover:bg-purple-700 text-white">
+          <Button type="submit" variant="primary" className="bg-brand-600 hover:bg-brand-700 text-white">
             Send Claim to Finder
           </Button>
         </div>

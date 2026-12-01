@@ -34,9 +34,9 @@ export const Login = () => {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-xl space-y-6">
+      <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 shadow-md space-y-6">
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center mx-auto shadow-md shadow-brand-500/25">
+          <div className="w-12 h-12 rounded-lg bg-brand-600 text-white flex items-center justify-center mx-auto shadow-md">
             <LogIn className="w-6 h-6" />
           </div>
           <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
@@ -48,7 +48,7 @@ export const Login = () => {
         </div>
 
         {/* Demo Fast Login Buttons */}
-        <div className="p-3 bg-brand-50/70 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 rounded-2xl space-y-2">
+        <div className="p-3 bg-brand-50/70 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 rounded-lg space-y-2">
           <div className="text-[11px] font-bold text-brand-700 dark:text-brand-300 flex items-center gap-1">
             <Sparkles className="w-3.5 h-3.5" /> One-Click Quick Demo Login:
           </div>
@@ -63,9 +63,9 @@ export const Login = () => {
             <button
               type="button"
               onClick={handleDemoAdminLogin}
-              className="py-1.5 px-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-purple-600 dark:text-purple-400 hover:bg-slate-50 flex items-center justify-center gap-1 shadow-sm"
+              className="py-1.5 px-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-brand-600 dark:text-brand-400 hover:bg-slate-50 flex items-center justify-center gap-1 shadow-sm"
             >
-              <Shield className="w-3.5 h-3.5 text-purple-500" /> Demo Admin
+              <Shield className="w-3.5 h-3.5 text-brand-500" /> Demo Admin
             </button>
           </div>
         </div>

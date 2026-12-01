@@ -30,16 +30,16 @@ export const HandoverModal = ({ isOpen, onClose, report, onArrangeHandover }) =>
       isOpen={isOpen}
       onClose={onClose}
       title={
-        <span className="flex items-center gap-2 text-cyan-600 dark:text-cyan-400">
+        <span className="flex items-center gap-2 text-brand-600 dark:text-brand-400">
           <Handshake className="w-5 h-5" /> Arrange Safe Handover Meeting
         </span>
       }
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Safety Tip Banner */}
-        <div className="p-3 bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200 dark:border-cyan-800 rounded-xl text-xs text-cyan-900 dark:text-cyan-200 space-y-1">
+        <div className="p-3 bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 rounded-xl text-xs text-brand-900 dark:text-brand-200 space-y-1">
           <p className="font-bold flex items-center gap-1">
-            <ShieldCheck className="w-4 h-4 text-cyan-600" /> Safe Recovery Protocol
+            <ShieldCheck className="w-4 h-4 text-brand-600" /> Safe Recovery Protocol
           </p>
           <p className="text-slate-600 dark:text-slate-300">
             Always choose a well-lit, public location (e.g., airport help desk, police station front lobby, metro station customer care counter).
@@ -48,7 +48,7 @@ export const HandoverModal = ({ isOpen, onClose, report, onArrangeHandover }) =>
 
         <div>
           <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1">
-            <MapPin className="w-3.5 h-3.5 text-cyan-500" /> Public Meeting Point *
+            <MapPin className="w-3.5 h-3.5 text-brand-500" /> Public Meeting Point *
           </label>
           <input
             type="text"
@@ -56,14 +56,14 @@ export const HandoverModal = ({ isOpen, onClose, report, onArrangeHandover }) =>
             value={meetingLocation}
             onChange={(e) => setMeetingLocation(e.target.value)}
             placeholder="e.g. Metro Station Security Desk Gate 2"
-            className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500"
+            className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1">
-              <Calendar className="w-3.5 h-3.5 text-cyan-500" /> Meet Date *
+              <Calendar className="w-3.5 h-3.5 text-brand-500" /> Meet Date *
             </label>
             <input
               type="date"
@@ -76,7 +76,7 @@ export const HandoverModal = ({ isOpen, onClose, report, onArrangeHandover }) =>
 
           <div>
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5 text-cyan-500" /> Meet Time *
+              <Clock className="w-3.5 h-3.5 text-brand-500" /> Meet Time *
             </label>
             <input
               type="text"
@@ -106,7 +106,7 @@ export const HandoverModal = ({ isOpen, onClose, report, onArrangeHandover }) =>
           <Button type="button" variant="ghost" onClick={onClose}>
             Cancel
           </Button>
-          <Button type="submit" variant="primary" className="bg-cyan-600 hover:bg-cyan-700 text-white">
+          <Button type="submit" variant="primary" className="bg-brand-600 hover:bg-brand-700 text-white">
             Confirm Handover Schedule
           </Button>
         </div>

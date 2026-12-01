@@ -15,21 +15,20 @@ export const MapVisualizer = ({ reports = [], onOpenSighting }) => {
   const getPinColor = (status) => {
     switch (status?.toLowerCase()) {
       case 'lost':
-        return 'bg-red-500 text-white ring-red-300';
+        return 'bg-brand-500 text-white ring-brand-300';
       case 'spotted':
-        return 'bg-amber-500 text-white ring-amber-300';
+        return 'bg-brand-500 text-white ring-brand-300';
       case 'found':
-        return 'bg-emerald-500 text-white ring-emerald-300';
+        return 'bg-brand-500 text-white ring-brand-300';
       case 'returned':
-      case 'reunited':
-        return 'bg-blue-500 text-white ring-blue-300';
+        return 'bg-brand-500 text-white ring-brand-300';
       default:
         return 'bg-brand-500 text-white ring-brand-300';
     }
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-lg relative">
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm relative">
       {/* Map Control Header */}
       <div className="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/80 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
@@ -41,17 +40,17 @@ export const MapVisualizer = ({ reports = [], onOpenSighting }) => {
 
         {/* Legend */}
         <div className="flex items-center gap-4 text-xs font-semibold">
-          <span className="flex items-center gap-1.5 text-red-600 dark:text-red-400">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-500" /> Lost
+          <span className="flex items-center gap-1.5 text-brand-600 dark:text-brand-400">
+            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> Lost
           </span>
-          <span className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500" /> Spotted
+          <span className="flex items-center gap-1.5 text-brand-600 dark:text-brand-400">
+            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> Spotted
           </span>
-          <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Found
+          <span className="flex items-center gap-1.5 text-brand-600 dark:text-brand-400">
+            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> Found
           </span>
-          <span className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-500" /> Returned
+          <span className="flex items-center gap-1.5 text-brand-600 dark:text-brand-400">
+            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> Returned
           </span>
         </div>
       </div>
@@ -62,7 +61,7 @@ export const MapVisualizer = ({ reports = [], onOpenSighting }) => {
         <div
           className="absolute inset-0 opacity-20"
           style={{
-            backgroundImage: `radial-gradient(#818cf8 1px, transparent 1px)`,
+            backgroundImage: `radial-gradient(#9ab0d2 1px, transparent 1px)`,
             backgroundSize: '24px 24px'
           }}
         />
@@ -76,7 +75,7 @@ export const MapVisualizer = ({ reports = [], onOpenSighting }) => {
         </svg>
 
         {/* City Filter Pills */}
-        <div className="absolute top-4 left-4 z-10 flex gap-1.5 bg-slate-900/80 backdrop-blur-md p-1.5 rounded-2xl border border-slate-700">
+        <div className="absolute top-4 left-4 z-10 flex gap-1.5 bg-slate-900/80 backdrop-blur-md p-1.5 rounded-lg border border-slate-700">
           {['all', 'Chennai', 'Bengaluru', 'New Delhi', 'Mumbai'].map((city) => (
             <button
               key={city}
@@ -104,14 +103,14 @@ export const MapVisualizer = ({ reports = [], onOpenSighting }) => {
                 key={report.id}
                 onClick={() => setSelectedReport(report)}
                 style={{ top: `${topPercent}%`, left: `${leftPercent}%` }}
-                className={`absolute transform -translate-x-1/2 -translate-y-1/2 p-2 rounded-full shadow-lg ring-4 transition-all duration-300 hover:scale-125 z-20 group ${getPinColor(
+                className={`absolute transform -translate-x-1/2 -translate-y-1/2 p-2 rounded-full shadow-sm ring-4 transition-all duration-300 hover:scale-125 z-20 group ${getPinColor(
                   report.status
                 )}`}
                 title={`${report.item.name} (${report.location.area})`}
               >
                 <MapPin className="w-5 h-5 animate-bounce-slow" />
                 {/* Tooltip on hover */}
-                <span className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 hidden group-hover:block bg-slate-900 text-white text-[11px] font-bold py-1 px-2.5 rounded-lg whitespace-nowrap shadow-xl border border-slate-700 pointer-events-none">
+                <span className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 hidden group-hover:block bg-slate-900 text-white text-[11px] font-bold py-1 px-2.5 rounded-lg whitespace-nowrap shadow-md border border-slate-700 pointer-events-none">
                   {report.item.name}
                 </span>
               </button>
@@ -121,7 +120,7 @@ export const MapVisualizer = ({ reports = [], onOpenSighting }) => {
 
         {/* Selected Item Popup Modal Card */}
         {selectedReport && (
-          <div className="absolute bottom-6 left-6 right-6 max-w-md mx-auto bg-slate-900/95 backdrop-blur-md border border-slate-700 text-white rounded-2xl p-4 shadow-2xl z-30 animate-slide-up">
+          <div className="absolute bottom-6 left-6 right-6 max-w-md mx-auto bg-slate-900/95 backdrop-blur-md border border-slate-700 text-white rounded-lg p-4 shadow-md z-30 animate-slide-up">
             <div className="flex items-start justify-between gap-3">
               <div className="flex gap-3">
                 <img
@@ -161,7 +160,7 @@ export const MapVisualizer = ({ reports = [], onOpenSighting }) => {
                     if (onOpenSighting) onOpenSighting(selectedReport);
                     setSelectedReport(null);
                   }}
-                  className="py-1.5 px-3 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-bold flex items-center gap-1"
+                  className="py-1.5 px-3 bg-brand-500 hover:bg-brand-400 text-slate-950 rounded-xl text-xs font-bold flex items-center gap-1"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   Spot

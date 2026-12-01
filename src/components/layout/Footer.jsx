@@ -11,7 +11,7 @@ export const Footer = () => {
           {/* Brand Info */}
           <div className="space-y-4 md:col-span-1">
             <Link to="/" className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-brand-500/25">
+              <div className="w-9 h-9 rounded-xl bg-brand-700 flex items-center justify-center text-white">
                 <Search className="w-5 h-5" />
               </div>
               <span className="font-extrabold text-lg text-white tracking-tight">
@@ -22,8 +22,8 @@ export const Footer = () => {
               Don't just report what's missing. Help it find its way home. Driven by community sightings, Missing Trail timelines, smart matching, and secure ownership verification.
             </p>
             <div className="pt-2 flex items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-medium bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-800/60">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span className="inline-flex items-center gap-1.5 text-xs text-brand-400 font-medium bg-brand-950/60 px-2.5 py-1 rounded-full border border-brand-800/60">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-400 animate-pulse"></span>
                 Community Network Active
               </span>
             </div>
@@ -40,22 +40,22 @@ export const Footer = () => {
               </li>
               <li>
                 <Link to="/map" className="hover:text-brand-400 transition-colors flex items-center gap-1.5">
-                  <MapIcon className="w-3.5 h-3.5 text-emerald-400" /> Campus Map
+                  <MapIcon className="w-3.5 h-3.5 text-brand-400" /> Campus Map
                 </Link>
               </li>
               <li>
                 <Link to="/mystery-items" className="hover:text-brand-400 transition-colors flex items-center gap-1.5">
-                  <HelpCircle className="w-3.5 h-3.5 text-purple-400" /> Mystery Items
+                  <HelpCircle className="w-3.5 h-3.5 text-brand-400" /> Mystery Items
                 </Link>
               </li>
               <li>
                 <Link to="/how-it-works" className="hover:text-brand-400 transition-colors flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-indigo-400" /> How Missing Trail Works
+                  <Sparkles className="w-3.5 h-3.5 text-brand-400" /> How Missing Trail Works
                 </Link>
               </li>
               <li>
                 <Link to="/about" className="hover:text-brand-400 transition-colors flex items-center gap-1.5">
-                  <Shield className="w-3.5 h-3.5 text-blue-400" /> About Our Platform
+                  <Shield className="w-3.5 h-3.5 text-brand-400" /> About Our Platform
                 </Link>
               </li>
             </ul>
@@ -66,30 +66,30 @@ export const Footer = () => {
             <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-4">Community Actions</h4>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <Link to="/report-lost" className="hover:text-red-400 transition-colors flex items-center gap-1">
-                  🔴 Report a Lost Item
+                <Link to="/report-lost" className="hover:text-brand-400 transition-colors flex items-center gap-1">
+                  Report a Lost Item
                 </Link>
               </li>
               <li>
-                <Link to="/report-found" className="hover:text-emerald-400 transition-colors flex items-center gap-1">
-                  🟢 Report a Found Item
+                <Link to="/report-found" className="hover:text-brand-400 transition-colors flex items-center gap-1">
+                  Report a Found Item
                 </Link>
               </li>
               <li>
                 <Link to="/dashboard" className="hover:text-brand-400 transition-colors flex items-center gap-1">
-                  📊 User Dashboard & Claims
+                  User Dashboard & Claims
                 </Link>
               </li>
               <li>
                 <Link to="/notifications" className="hover:text-brand-400 transition-colors flex items-center gap-1">
-                  🔔 Activity Notifications
+                  Activity Notifications
                 </Link>
               </li>
             </ul>
           </div>
 
           {/* Core USP Missing Trail Banner */}
-          <div className="bg-slate-800/70 border border-slate-700/60 rounded-2xl p-4 space-y-2">
+          <div className="bg-slate-800/70 border border-slate-700/60 rounded-lg p-4 space-y-2">
             <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
               <Sparkles className="w-4 h-4 text-brand-400" /> The Missing Trail
             </h4>
@@ -107,7 +107,7 @@ export const Footer = () => {
           <p>© 2026 Lost & Found Hub. Autonomous Production Frontend Application.</p>
           <div className="flex items-center gap-1 text-slate-400">
             <span>Built with</span>
-            <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500 inline" />
+            <Heart className="w-3.5 h-3.5 text-brand-500 fill-brand-500 inline" />
             <span>for community recovery</span>
           </div>
         </div>

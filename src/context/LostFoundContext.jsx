@@ -11,7 +11,8 @@ export const LostFoundProvider = ({ children }) => {
     if (!saved || !Array.isArray(saved) || saved.length < INITIAL_REPORTS.length) {
       return INITIAL_REPORTS;
     }
-    return saved;
+    // 반려동물 카테고리 삭제 전에 브라우저에 저장된 반려동물 글은 불러오지 않음
+    return saved.filter((r) => r.category !== 'pet');
   });
 
   const [mysteryItems, setMysteryItems] = useState(() => {
@@ -76,7 +77,7 @@ export const LostFoundProvider = ({ children }) => {
     };
 
     setReports((prev) => [newReport, ...prev]);
-    showToast(`✅ ${reportData.type === 'lost' ? 'Lost' : 'Found'} Report published! ID: ${newId}`);
+    showToast(`${reportData.type === 'lost' ? 'Lost' : 'Found'} Report published! ID: ${newId}`);
     return newReport;
   };
 
@@ -118,7 +119,7 @@ export const LostFoundProvider = ({ children }) => {
         return r;
       })
     );
-    showToast('✏️ Report updated successfully!');
+    showToast('Report updated successfully!');
   };
 
   // Close / Archive Report
@@ -146,7 +147,7 @@ export const LostFoundProvider = ({ children }) => {
         return r;
       })
     );
-    showToast('🔒 Report has been closed.');
+    showToast('Report has been closed.');
   };
 
   // Get Report By ID
@@ -194,7 +195,7 @@ export const LostFoundProvider = ({ children }) => {
       })
     );
 
-    showToast('👀 Community sighting recorded on Missing Trail!');
+    showToast('Community sighting recorded on Missing Trail!');
     return true;
   };
 
@@ -234,10 +235,10 @@ export const LostFoundProvider = ({ children }) => {
           return r;
         })
       );
-      showToast('✅ Ownership verified successfully!');
+      showToast('Ownership verified successfully!');
       return true;
     } else {
-      showToast('❌ Private detail verification failed. Please check your answer.', 'error');
+      showToast('Private detail verification failed. Please check your answer.', 'error');
       return false;
     }
   };
@@ -264,7 +265,7 @@ export const LostFoundProvider = ({ children }) => {
       })
     );
 
-    showToast('✨ Claim submitted! The finder has been notified.');
+    showToast('Claim submitted! The finder has been notified.');
     return newClaim;
   };
 
@@ -297,7 +298,7 @@ export const LostFoundProvider = ({ children }) => {
         return r;
       })
     );
-    showToast('🤝 Claim approved! Safe handover can now be coordinated.');
+    showToast('Claim approved! Safe handover can now be coordinated.');
   };
 
   // Arrange Handover
@@ -338,7 +339,7 @@ export const LostFoundProvider = ({ children }) => {
       })
     );
 
-    showToast('🤝 Safe Handover scheduled!');
+    showToast('Safe Handover scheduled!');
   };
 
   // Add Message in simulated handover coordination chat
@@ -366,14 +367,13 @@ export const LostFoundProvider = ({ children }) => {
     );
   };
 
-  // Mark as Returned or Reunited
+  // Mark as Returned
   const markAsReturned = (reportId) => {
     const report = getReportById(reportId);
     if (!report) return;
 
-    const isPet = report.category === 'pet';
-    const finalStatus = isPet ? 'reunited' : 'returned';
-    const finalTitle = isPet ? 'Pet Reunited with Family! 🐾' : 'Item Safely Returned to Owner 🔵';
+    const finalStatus = 'returned';
+    const finalTitle = 'Item Safely Returned to Owner';
 
     const newTrailEvent = {
       id: 'tr-' + Date.now(),
@@ -381,11 +381,9 @@ export const LostFoundProvider = ({ children }) => {
       title: finalTitle,
       location: `${report.location.area}, ${report.location.city}`,
       timestamp: new Date().toISOString(),
-      description: isPet
-        ? `${report.item.name} has returned home safely with their family!`
-        : 'Item recovery journey completed successfully. Handover verified.',
+      description: 'Item recovery journey completed successfully. Handover verified.',
       contributor: report.reporter.name || 'Owner & Community',
-      icon: isPet ? 'Heart' : 'CheckCheck'
+      icon: 'CheckCheck'
     };
 
     setReports((prev) =>
@@ -402,13 +400,13 @@ export const LostFoundProvider = ({ children }) => {
       })
     );
 
-    showToast(isPet ? '🐾 Pet Reunited! Trail Completed!' : '🔵 Item marked Returned! Trail Completed!');
+    showToast('Item marked Returned! Trail Completed!');
   };
 
   // Delete / Remove Report (Admin or User)
   const deleteReport = (reportId) => {
     setReports((prev) => prev.filter((r) => r.id !== reportId));
-    showToast('🗑️ Report deleted.');
+    showToast('Report deleted.');
   };
 
   // Flag / Report Inappropriate Content (Admin Moderation)
@@ -426,7 +424,7 @@ export const LostFoundProvider = ({ children }) => {
         return r;
       })
     );
-    showToast('🚩 Report flagged for administrator review.');
+    showToast('Report flagged for administrator review.');
   };
 
   // Approve Report (Admin Moderation)
@@ -445,7 +443,7 @@ export const LostFoundProvider = ({ children }) => {
         return r;
       })
     );
-    showToast('✅ Report approved by administrator.');
+    showToast('Report approved by administrator.');
   };
 
   // Mystery Item Guesses
@@ -467,7 +465,7 @@ export const LostFoundProvider = ({ children }) => {
         return item;
       })
     );
-    showToast('💡 Your identification guess has been posted!');
+    showToast('Your identification guess has been posted!');
   };
 
   const voteMysteryGuess = (mysteryId, guessId) => {
@@ -484,7 +482,7 @@ export const LostFoundProvider = ({ children }) => {
         return item;
       })
     );
-    showToast('👍 Upvoted guess!');
+    showToast('Upvoted guess!');
   };
 
   // Calculate Matches for a Report
