@@ -33,19 +33,19 @@ export const ClaimModal = ({ isOpen, onClose, report, onSubmitClaim }) => {
       isOpen={isOpen}
       onClose={onClose}
       title={
-        <span className="flex items-center gap-2 text-purple-600 dark:text-purple-400">
-          <Sparkles className="w-5 h-5" /> Submit Claim — "This Might Be Mine"
+        <span className="flex items-center gap-2 text-brand-600 dark:text-brand-400">
+          <Sparkles className="w-5 h-5" /> 소유권 요청 — "제 물건 같아요"
         </span>
       }
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-          You are claiming item <strong>{report.item.name}</strong> ({report.id}). Provide contact details and notes to coordinate identity verification with the finder.
+          <strong>{report.item.name}</strong> ({report.id})의 소유권을 요청합니다. 습득자가 주인인지 확인할 수 있도록 연락처와 설명을 남겨 주세요.
         </p>
 
         <div>
           <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Full Name *
+            이름 *
           </label>
           <input
             type="text"
@@ -59,7 +59,7 @@ export const ClaimModal = ({ isOpen, onClose, report, onSubmitClaim }) => {
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Email *
+              이메일 *
             </label>
             <input
               type="email"
@@ -72,7 +72,7 @@ export const ClaimModal = ({ isOpen, onClose, report, onSubmitClaim }) => {
 
           <div>
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Phone
+              전화번호
             </label>
             <input
               type="tel"
@@ -85,24 +85,24 @@ export const ClaimModal = ({ isOpen, onClose, report, onSubmitClaim }) => {
 
         <div>
           <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-            Claim Notes & Identification Message *
+            내 물건이라고 생각하는 이유 *
           </label>
           <textarea
             rows={3}
             required
             value={claimNotes}
             onChange={(e) => setClaimNotes(e.target.value)}
-            placeholder="State why you believe this item belongs to you (e.g. date lost, specific accessories...)"
+            placeholder="내 물건이라고 생각하는 이유를 적어 주세요 (예: 잃어버린 날짜, 달려 있던 키링...)"
             className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white"
           />
         </div>
 
         <div className="pt-2 flex justify-end gap-2">
           <Button type="button" variant="ghost" onClick={onClose}>
-            Cancel
+            취소
           </Button>
-          <Button type="submit" variant="primary" className="bg-purple-600 hover:bg-purple-700 text-white">
-            Send Claim to Finder
+          <Button type="submit" variant="primary" className="bg-brand-600 hover:bg-brand-700 text-white">
+            습득자에게 요청 보내기
           </Button>
         </div>
       </form>

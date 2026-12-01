@@ -10,7 +10,6 @@ import {
   Smartphone,
   FileText,
   ShoppingBag,
-  Dog,
   Laptop,
   Key,
   CreditCard,
@@ -66,7 +65,6 @@ export const ReportLostWizard = () => {
     phone: Smartphone,
     document: FileText,
     bag: ShoppingBag,
-    pet: Dog,
     electronics: Laptop,
     keys: Key,
     wallet: CreditCard,
@@ -89,36 +87,36 @@ export const ReportLostWizard = () => {
 
     if (currentStep === 1) {
       if (!category) {
-        setValidationError('Please select an item category.');
+        setValidationError('카테고리를 선택해 주세요.');
         return false;
       }
     } else if (currentStep === 2) {
       if (!name.trim()) {
-        setValidationError('Item name is required.');
+        setValidationError('물건 이름을 입력해 주세요.');
         return false;
       }
       if (!description.trim()) {
-        setValidationError('Detailed description is required.');
+        setValidationError('물건 설명을 입력해 주세요.');
         return false;
       }
     } else if (currentStep === 3) {
       if (!building || !area.trim()) {
-        setValidationError('Building and specific spot are required.');
+        setValidationError('건물과 상세 위치를 입력해 주세요.');
         return false;
       }
     } else if (currentStep === 4) {
       if (!date) {
-        setValidationError('Date last seen is required.');
+        setValidationError('잃어버린 날짜를 입력해 주세요.');
         return false;
       }
     } else if (currentStep === 5) {
       if (!privateDetail.trim() || privateDetail.trim().length < 4) {
-        setValidationError('Private verification detail must be at least 4 characters long.');
+        setValidationError('비공개 정보는 4글자 이상 입력해 주세요.');
         return false;
       }
     } else if (currentStep === 6) {
       if (!anonymous && (!reporterName.trim() || !reporterEmail.trim())) {
-        setValidationError('Name and email are required unless kept anonymous.');
+        setValidationError('익명이 아니라면 이름과 이메일을 입력해 주세요.');
         return false;
       }
     }
@@ -161,7 +159,7 @@ export const ReportLostWizard = () => {
       time,
       privateVerificationDetail: privateDetail,
       reporter: {
-        name: anonymous ? 'Anonymous Reporter' : reporterName,
+        name: anonymous ? '익명 신고자' : reporterName,
         email: anonymous ? 'protected@lafhub.org' : reporterEmail,
         phone: anonymous ? '' : reporterPhone,
         anonymous
@@ -178,24 +176,24 @@ export const ReportLostWizard = () => {
       {/* Wizard Progress Bar */}
       <div className="mb-8">
         <div className="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
-          <span>Step {currentStep} of 7</span>
-          <span className="text-red-600 dark:text-red-400 font-extrabold uppercase tracking-wider">
-            🔴 Create Lost Item Report
+          <span>{currentStep} / 7단계</span>
+          <span className="text-brand-600 dark:text-brand-400 font-extrabold uppercase tracking-wider">
+            분실 신고
           </span>
         </div>
 
         <div className="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-red-500 to-amber-500 transition-all duration-300 rounded-full"
+            className="h-full bg-brand-700 dark:bg-brand-300 transition-all duration-300 rounded-full"
             style={{ width: `${(currentStep / 7) * 100}%` }}
           />
         </div>
       </div>
 
       {/* Main Wizard Form Card */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8 shadow-md">
         {validationError && (
-          <div className="mb-6 p-4 rounded-2xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs font-semibold flex items-center gap-2">
+          <div className="mb-6 p-4 rounded-lg bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs font-semibold flex items-center gap-2">
             <ShieldAlert className="w-5 h-5 shrink-0" />
             <span>{validationError}</span>
           </div>
@@ -206,10 +204,10 @@ export const ReportLostWizard = () => {
           <div className="space-y-6 animate-fade-in">
             <div>
               <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-                Select Item Category
+                카테고리 선택
               </h2>
               <p className="text-xs text-slate-500 mt-1">
-                Choose the category that best fits your missing item.
+                잃어버린 물건의 종류를 골라 주세요.
               </p>
             </div>
 
@@ -223,15 +221,15 @@ export const ReportLostWizard = () => {
                     key={cat.id}
                     type="button"
                     onClick={() => setCategory(cat.id)}
-                    className={`p-4 rounded-2xl border text-left transition-all flex flex-col justify-between space-y-3 ${
+                    className={`p-4 rounded-lg border text-left transition-all flex flex-col justify-between space-y-3 ${
                       isSelected
-                        ? 'bg-red-50 dark:bg-red-950/60 border-red-500 text-red-700 dark:text-red-300 ring-2 ring-red-500/20 shadow-md'
+                        ? 'bg-brand-50 dark:bg-brand-950/60 border-brand-500 text-brand-700 dark:text-brand-300 ring-2 ring-brand-500/20 shadow-md'
                         : 'bg-slate-50/50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
                   >
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center ${
-                        isSelected ? 'bg-red-500 text-white' : 'bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                        isSelected ? 'bg-brand-500 text-white' : 'bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                       }`}
                     >
                       <IconComp className="w-5 h-5" />
@@ -251,59 +249,59 @@ export const ReportLostWizard = () => {
         {currentStep === 2 && (
           <div className="space-y-4 animate-fade-in">
             <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-              Item Details & Description
+              물건 정보
             </h2>
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Item Title / Name *
+                물건 이름 *
               </label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. iPhone 15 Pro, Milo Golden Retriever, Leather Wallet"
-                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                placeholder="예: 에어팟 프로, 학생증, 검정 가죽 지갑"
+                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Brand / Make
+                  브랜드
                 </label>
                 <input
                   type="text"
                   value={brand}
                   onChange={(e) => setBrand(e.target.value)}
-                  placeholder="e.g. Apple, Samsonite"
+                  placeholder="예: Apple, 삼성"
                   className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Model / Variant
+                  모델
                 </label>
                 <input
                   type="text"
                   value={model}
                   onChange={(e) => setModel(e.target.value)}
-                  placeholder="e.g. 256GB, M3 Max"
+                  placeholder="예: 2세대, 256GB"
                   className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Color
+                  색상
                 </label>
                 <select
                   value={color}
                   onChange={(e) => setColor(e.target.value)}
                   className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                 >
-                  <option value="">Select a color</option>
+                  <option value="">색상 선택</option>
                   {COLORS.map((c) => (
                     <option key={c.id} value={c.label}>
                       {c.label}
@@ -315,30 +313,30 @@ export const ReportLostWizard = () => {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Detailed Public Description *
+                물건 설명 *
               </label>
               <textarea
                 rows={4}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Describe visible features, cover/case type, stickers, or condition..."
-                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                placeholder="케이스, 스티커, 상태 등 겉으로 보이는 특징을 적어 주세요..."
+                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1">
-                <Camera className="w-4 h-4 text-red-500" /> Item Photo (Upload or Preview)
+                <Camera className="w-4 h-4 text-brand-500" /> 물건 사진
               </label>
               <input
                 type="file"
                 accept="image/*"
                 onChange={handleImageChange}
-                className="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-red-50 file:text-red-700 dark:file:bg-red-950 dark:file:text-red-300 hover:file:bg-red-100"
+                className="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 dark:file:bg-brand-950 dark:file:text-brand-300 hover:file:bg-brand-100"
               />
               {image && (
-                <div className="mt-3 h-32 w-32 rounded-2xl overflow-hidden border-2 border-red-400">
-                  <img src={image} alt="Preview" className="w-full h-full object-cover" />
+                <div className="mt-3 h-32 w-32 rounded-lg overflow-hidden border-2 border-brand-400">
+                  <img src={image} alt="미리보기" className="w-full h-full object-cover" />
                 </div>
               )}
             </div>
@@ -349,23 +347,23 @@ export const ReportLostWizard = () => {
         {currentStep === 3 && (
           <div className="space-y-4 animate-fade-in">
             <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-              Last Known Location
+              마지막으로 본 장소
             </h2>
             <p className="text-xs text-slate-500">
-              Where did you last have or notice the item missing?
+              물건을 마지막으로 가지고 있던 곳이나 없어진 걸 알게 된 곳을 알려 주세요.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Building *
+                  건물 *
                 </label>
                 <select
                   value={building}
                   onChange={(e) => setBuilding(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
                 >
-                  <option value="">Select a building</option>
+                  <option value="">건물 선택</option>
                   {BUILDINGS.map((b) => (
                     <option key={b.id} value={b.id}>
                       {b.label}
@@ -376,25 +374,25 @@ export const ReportLostWizard = () => {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Specific Spot / Room *
+                  상세 위치 / 강의실 *
                 </label>
                 <input
                   type="text"
                   value={area}
                   onChange={(e) => setArea(e.target.value)}
-                  placeholder="e.g. 3F Lounge, Room 305"
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                  placeholder="예: 3층 라운지, 305호"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
                 />
               </div>
             </div>
 
             {/* Map Location Selector Mock */}
-            <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-2">
+            <div className="p-4 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-2">
               <div className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300">
-                <MapPin className="w-4 h-4 text-red-500" /> Map Location Visualizer Pin
+                <MapPin className="w-4 h-4 text-brand-500" /> 지도 위치
               </div>
               <p className="text-[11px] text-slate-500">
-                Coordinates auto-calibrated to {city || 'campus'} ({area || 'Central Area'}).
+                {city || '캠퍼스'} ({area || '상세 위치 미입력'}) 기준으로 위치가 표시됩니다.
               </p>
             </div>
           </div>
@@ -404,13 +402,13 @@ export const ReportLostWizard = () => {
         {currentStep === 4 && (
           <div className="space-y-4 animate-fade-in">
             <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-              Date & Approximate Time
+              잃어버린 날짜와 시간
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1">
-                  <Calendar className="w-4 h-4 text-red-500" /> Date Lost *
+                  <Calendar className="w-4 h-4 text-brand-500" /> 잃어버린 날짜 *
                 </label>
                 <input
                   type="date"
@@ -422,13 +420,13 @@ export const ReportLostWizard = () => {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1">
-                  <Clock className="w-4 h-4 text-red-500" /> Approx Time *
+                  <Clock className="w-4 h-4 text-brand-500" /> 대략적인 시간 *
                 </label>
                 <input
                   type="text"
                   value={time}
                   onChange={(e) => setTime(e.target.value)}
-                  placeholder="e.g. 10:20 AM"
+                  placeholder="예: 오전 10:20"
                   className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white"
                 />
               </div>
@@ -439,25 +437,25 @@ export const ReportLostWizard = () => {
         {/* STEP 5: PRIVATE VERIFICATION DETAIL */}
         {currentStep === 5 && (
           <div className="space-y-4 animate-fade-in">
-            <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 space-y-1">
+            <div className="p-4 rounded-lg bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800/60 text-brand-900 dark:text-brand-200 space-y-1">
               <h4 className="text-xs font-bold flex items-center gap-1.5">
-                <Lock className="w-4 h-4 text-amber-600" /> Signature Feature: Private Ownership Detail
+                <Lock className="w-4 h-4 text-brand-600" /> 주인 확인용 비공개 정보
               </h4>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                Add one secret detail that only you as the legitimate owner would know. This value is <strong>NEVER displayed publicly</strong> and will be required during ownership claim verification.
+                주인인 나만 알 수 있는 특징을 하나 적어 주세요. 이 정보는 <strong>다른 사람에게 절대 보이지 않고</strong>, 물건을 찾았을 때 주인인지 확인하는 데 쓰여요.
               </p>
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Private Verification Detail *
+                비공개 정보 *
               </label>
               <input
                 type="text"
                 value={privateDetail}
                 onChange={(e) => setPrivateDetail(e.target.value)}
-                placeholder="e.g. Tiny crack near back camera lens, specific lock screen wallpaper..."
-                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                placeholder="예: 뒷면 카메라 옆 작은 금, 잠금화면 배경 사진..."
+                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
               />
             </div>
           </div>
@@ -467,23 +465,23 @@ export const ReportLostWizard = () => {
         {currentStep === 6 && (
           <div className="space-y-4 animate-fade-in">
             <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-              Reporter Contact & Privacy
+              신고자 연락처
             </h2>
 
             <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-between">
               <div>
                 <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                  Keep Reporter Identity Anonymous
+                  익명으로 신고하기
                 </span>
                 <p className="text-[11px] text-slate-400">
-                  Hides personal name and phone from public listing
+                  이름과 전화번호를 다른 사람에게 보여주지 않아요
                 </p>
               </div>
               <input
                 type="checkbox"
                 checked={anonymous}
                 onChange={(e) => setAnonymous(e.target.checked)}
-                className="w-4 h-4 text-red-600 rounded focus:ring-red-500"
+                className="w-4 h-4 text-brand-600 rounded focus:ring-brand-500"
               />
             </div>
 
@@ -491,13 +489,13 @@ export const ReportLostWizard = () => {
               <div className="space-y-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Your Name *
+                    이름 *
                   </label>
                   <input
                     type="text"
                     value={reporterName}
                     onChange={(e) => setReporterName(e.target.value)}
-                    placeholder="e.g. Rohan Sharma"
+                    placeholder="예: 홍길동"
                     className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white"
                   />
                 </div>
@@ -505,20 +503,20 @@ export const ReportLostWizard = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                      Email *
+                      이메일 *
                     </label>
                     <input
                       type="email"
                       value={reporterEmail}
                       onChange={(e) => setReporterEmail(e.target.value)}
-                      placeholder="rohan@example.com"
+                      placeholder="OSS@example.com"
                       className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white"
                     />
                   </div>
 
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                      Phone Number
+                      전화번호
                     </label>
                     <input
                       type="tel"
@@ -539,42 +537,42 @@ export const ReportLostWizard = () => {
           <div className="space-y-6 animate-fade-in">
             <div>
               <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-                Review & Publish Lost Report
+                확인 후 신고
               </h2>
               <p className="text-xs text-slate-500">
-                Confirm your details before launching the Missing Trail timeline.
+                입력한 내용을 확인한 뒤 신고하면 Missing Trail이 시작돼요.
               </p>
             </div>
 
-            <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 space-y-3">
+            <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-lg p-5 space-y-3">
               <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
-                <span className="text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-wider">
-                  🔴 Lost Report Summary
+                <span className="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
+                  분실 신고 요약
                 </span>
                 <span className="text-xs font-mono text-slate-400">Category: {category}</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <span className="text-slate-400 block">Item Name:</span>
+                  <span className="text-slate-400 block">물건 이름:</span>
                   <strong className="text-slate-900 dark:text-white font-bold">{name}</strong>
                 </div>
                 <div>
-                  <span className="text-slate-400 block">Location:</span>
+                  <span className="text-slate-400 block">장소:</span>
                   <strong className="text-slate-900 dark:text-white font-bold">{area}, {city}</strong>
                 </div>
                 <div>
-                  <span className="text-slate-400 block">Date & Time:</span>
+                  <span className="text-slate-400 block">날짜·시간:</span>
                   <strong className="text-slate-900 dark:text-white font-bold">{date} ({time})</strong>
                 </div>
                 <div>
-                  <span className="text-slate-400 block">Private Secret Set:</span>
-                  <strong className="text-emerald-600 dark:text-emerald-400 font-bold">Encrypted / Saved</strong>
+                  <span className="text-slate-400 block">비공개 정보:</span>
+                  <strong className="text-brand-600 dark:text-brand-400 font-bold">저장됨</strong>
                 </div>
               </div>
 
               <div>
-                <span className="text-slate-400 text-xs block mb-1">Public Description:</span>
+                <span className="text-slate-400 text-xs block mb-1">물건 설명:</span>
                 <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
                   {description}
                 </p>
@@ -585,9 +583,9 @@ export const ReportLostWizard = () => {
               onClick={handleSubmit}
               variant="primary"
               size="lg"
-              className="w-full bg-red-600 hover:bg-red-700 text-white shadow-xl shadow-red-500/25"
+              className="w-full bg-brand-600 hover:bg-brand-700 text-white shadow-md"
             >
-              Publish Lost Report & Launch Missing Trail
+              분실 신고하기
             </Button>
           </div>
         )}
@@ -601,12 +599,12 @@ export const ReportLostWizard = () => {
             disabled={currentStep === 1}
             icon={ArrowLeft}
           >
-            Previous Step
+            이전
           </Button>
 
           {currentStep < 7 && (
-            <Button type="button" variant="primary" onClick={handleNext} className="bg-red-600 hover:bg-red-700">
-              Next Step
+            <Button type="button" variant="primary" onClick={handleNext} className="bg-brand-600 hover:bg-brand-700">
+              다음
             </Button>
           )}
         </div>

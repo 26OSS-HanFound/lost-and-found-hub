@@ -23,51 +23,51 @@ export const Register = () => {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-xl space-y-6">
+      <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 shadow-md space-y-6">
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center mx-auto shadow-md shadow-brand-500/25">
+          <div className="w-12 h-12 rounded-lg bg-brand-600 text-white flex items-center justify-center mx-auto shadow-md">
             <UserPlus className="w-6 h-6" />
           </div>
           <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
             Create an Account
           </h1>
           <p className="text-xs text-slate-500">
-            Join the community recovery network to post & spot lost items
+            가입하고 분실물을 신고하거나 목격 제보를 남겨 보세요
           </p>
         </div>
 
         <form onSubmit={handleRegister} className="space-y-4">
           <div>
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Full Name *
+              이름 *
             </label>
             <input
               type="text"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Rohan Sharma"
+              placeholder="홍길동"
               className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
             />
           </div>
 
           <div>
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Email Address *
+              이메일 *
             </label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="rohan@example.com"
+              placeholder="OSS@example.com"
               className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
             />
           </div>
 
           <div>
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Phone Number
+              전화번호
             </label>
             <input
               type="tel"
@@ -80,7 +80,7 @@ export const Register = () => {
 
           <div>
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              Password *
+              비밀번호 *
             </label>
             <input
               type="password"
@@ -93,14 +93,14 @@ export const Register = () => {
           </div>
 
           <Button type="submit" variant="primary" className="w-full" size="lg">
-            Create Free Account
+            가입하기
           </Button>
         </form>
 
         <p className="text-center text-xs text-slate-500">
-          Already have an account?{' '}
+          이미 계정이 있나요?{' '}
           <Link to="/login" className="text-brand-600 font-bold hover:underline">
-            Sign In
+            로그인
           </Link>
         </p>
       </div>

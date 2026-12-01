@@ -10,7 +10,6 @@ import {
   Smartphone,
   FileText,
   ShoppingBag,
-  Dog,
   Laptop,
   Key,
   CreditCard,
@@ -73,7 +72,6 @@ export const ReportFoundWizard = () => {
     phone: Smartphone,
     document: FileText,
     bag: ShoppingBag,
-    pet: Dog,
     electronics: Laptop,
     keys: Key,
     wallet: CreditCard,
@@ -94,7 +92,7 @@ export const ReportFoundWizard = () => {
   const handlePlaceSearch = async () => {
     const query = placeQuery.trim();
     if (!query) {
-      setPlaceSearchError('Enter a place name to search.');
+      setPlaceSearchError('검색할 장소 이름을 입력하세요.');
       setPlaceResults([]);
       return;
     }
@@ -103,12 +101,12 @@ export const ReportFoundWizard = () => {
     const cachedResults = placeSearchCache.get(cacheKey);
     if (cachedResults) {
       setPlaceResults(cachedResults);
-      setPlaceSearchError(cachedResults.length ? '' : 'No places were found. Try a longer search phrase.');
+      setPlaceSearchError(cachedResults.length ? '' : '검색 결과가 없어요. 더 자세히 입력해 보세요.');
       return;
     }
 
     if (Date.now() - lastPlaceRequestAt.current < 1000) {
-      setPlaceSearchError('Please wait a moment before searching again.');
+      setPlaceSearchError('잠시 후 다시 검색해 주세요.');
       return;
     }
 
@@ -143,17 +141,17 @@ export const ReportFoundWizard = () => {
       placeSearchCache.set(cacheKey, results);
       setPlaceResults(results);
       if (results.length === 0) {
-        setPlaceSearchError('No places were found. Try a longer search phrase.');
+        setPlaceSearchError('검색 결과가 없어요. 더 자세히 입력해 보세요.');
       }
     } catch {
-      setPlaceSearchError('Could not search places right now. You can retry or select a campus building manually.');
+      setPlaceSearchError('지금은 장소를 검색할 수 없어요. 다시 시도하거나 아래에서 건물을 직접 선택해 주세요.');
     } finally {
       setIsSearchingPlaces(false);
     }
   };
 
   const handleSelectPlace = (place) => {
-    const locationName = place.name || place.display_name?.split(',')[0] || 'Selected place';
+    const locationName = place.name || place.display_name?.split(',')[0] || '선택한 장소';
     setSelectedPlace({
       name: locationName,
       displayName: place.display_name || locationName,
@@ -171,26 +169,26 @@ export const ReportFoundWizard = () => {
 
     if (currentStep === 1) {
       if (!category) {
-        setValidationError('Please select a category.');
+        setValidationError('카테고리를 선택해 주세요.');
         return false;
       }
     } else if (currentStep === 2) {
       if (!name.trim()) {
-        setValidationError('Item name is required.');
+        setValidationError('물건 이름을 입력해 주세요.');
         return false;
       }
       if (!description.trim()) {
-        setValidationError('Found item description is required.');
+        setValidationError('물건 설명을 입력해 주세요.');
         return false;
       }
     } else if (currentStep === 3) {
       if (!building || !area.trim()) {
-        setValidationError('Building and specific spot are required.');
+        setValidationError('건물과 상세 위치를 입력해 주세요.');
         return false;
       }
     } else if (currentStep === 4) {
       if (!date) {
-        setValidationError('Date found is required.');
+        setValidationError('주운 날짜를 입력해 주세요.');
         return false;
       }
     }
@@ -236,9 +234,9 @@ export const ReportFoundWizard = () => {
       },
       date,
       time,
-      privateVerificationDetail: privateDetail || 'Verification detail provided by finder',
+      privateVerificationDetail: privateDetail || '습득자가 입력한 확인 정보',
       reporter: {
-        name: anonymous ? 'Anonymous Finder' : reporterName,
+        name: anonymous ? '익명 습득자' : reporterName,
         email: anonymous ? 'protected@lafhub.org' : reporterEmail,
         phone: anonymous ? '' : reporterPhone,
         anonymous
@@ -255,24 +253,24 @@ export const ReportFoundWizard = () => {
       {/* Wizard Progress Bar */}
       <div className="mb-8">
         <div className="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
-          <span>Step {currentStep} of 7</span>
-          <span className="text-emerald-600 dark:text-emerald-400 font-extrabold uppercase tracking-wider">
-            🟢 Create Found Item Report
+          <span>{currentStep} / 7단계</span>
+          <span className="text-brand-600 dark:text-brand-400 font-extrabold uppercase tracking-wider">
+            습득물 등록
           </span>
         </div>
 
         <div className="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-300 rounded-full"
+            className="h-full bg-brand-700 dark:bg-brand-300 transition-all duration-300 rounded-full"
             style={{ width: `${(currentStep / 7) * 100}%` }}
           />
         </div>
       </div>
 
       {/* Main Wizard Form Card */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8 shadow-md">
         {validationError && (
-          <div className="mb-6 p-4 rounded-2xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs font-semibold">
+          <div className="mb-6 p-4 rounded-lg bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs font-semibold">
             {validationError}
           </div>
         )}
@@ -282,10 +280,10 @@ export const ReportFoundWizard = () => {
           <div className="space-y-6 animate-fade-in">
             <div>
               <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-                Select Found Item Category
+                카테고리 선택
               </h2>
               <p className="text-xs text-slate-500 mt-1">
-                Help owners locate their missing item faster.
+                주운 물건의 종류를 골라 주세요.
               </p>
             </div>
 
@@ -299,15 +297,15 @@ export const ReportFoundWizard = () => {
                     key={cat.id}
                     type="button"
                     onClick={() => setCategory(cat.id)}
-                    className={`p-4 rounded-2xl border text-left transition-all flex flex-col justify-between space-y-3 ${
+                    className={`p-4 rounded-lg border text-left transition-all flex flex-col justify-between space-y-3 ${
                       isSelected
-                        ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 text-emerald-700 dark:text-emerald-300 ring-2 ring-emerald-500/20 shadow-md'
+                        ? 'bg-brand-50 dark:bg-brand-950/60 border-brand-500 text-brand-700 dark:text-brand-300 ring-2 ring-brand-500/20 shadow-md'
                         : 'bg-slate-50/50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
                   >
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center ${
-                        isSelected ? 'bg-emerald-500 text-white' : 'bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                        isSelected ? 'bg-brand-500 text-white' : 'bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                       }`}
                     >
                       <IconComp className="w-5 h-5" />
@@ -327,59 +325,59 @@ export const ReportFoundWizard = () => {
         {currentStep === 2 && (
           <div className="space-y-4 animate-fade-in">
             <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-              Found Item Description
+              물건 정보
             </h2>
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Found Item Title / Name *
+                물건 이름 *
               </label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Leather Wallet, Samsung Galaxy Phone, Key Ring"
-                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500"
+                placeholder="예: 검정 가죽 지갑, 갤럭시 휴대폰, 열쇠고리"
+                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Brand / Make
+                  브랜드
                 </label>
                 <input
                   type="text"
                   value={brand}
                   onChange={(e) => setBrand(e.target.value)}
-                  placeholder="e.g. Tommy Hilfiger"
+                  placeholder="예: 무인양품"
                   className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Model / Variant
+                  모델
                 </label>
                 <input
                   type="text"
                   value={model}
                   onChange={(e) => setModel(e.target.value)}
-                  placeholder="e.g. Bifold Classic"
+                  placeholder="예: 반지갑"
                   className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Color
+                  색상
                 </label>
                 <select
                   value={color}
                   onChange={(e) => setColor(e.target.value)}
                   className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                 >
-                  <option value="">Select a color</option>
+                  <option value="">색상 선택</option>
                   {COLORS.map((c) => (
                     <option key={c.id} value={c.label}>
                       {c.label}
@@ -391,30 +389,30 @@ export const ReportFoundWizard = () => {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Public Description *
+                물건 설명 *
               </label>
               <textarea
                 rows={4}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Describe where it was secured and public observable features..."
-                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500"
+                placeholder="어디에 보관 중인지, 겉으로 보이는 특징을 적어 주세요..."
+                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1">
-                <Camera className="w-4 h-4 text-emerald-500" /> Photo of Found Item
+                <Camera className="w-4 h-4 text-brand-500" /> 물건 사진
               </label>
               <input
                 type="file"
                 accept="image/*"
                 onChange={handleImageChange}
-                className="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 dark:file:bg-emerald-950 dark:file:text-emerald-300 hover:file:bg-emerald-100"
+                className="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 dark:file:bg-brand-950 dark:file:text-brand-300 hover:file:bg-brand-100"
               />
               {image && (
-                <div className="mt-3 h-32 w-32 rounded-2xl overflow-hidden border-2 border-emerald-400">
-                  <img src={image} alt="Preview" className="w-full h-full object-cover" />
+                <div className="mt-3 h-32 w-32 rounded-lg overflow-hidden border-2 border-brand-400">
+                  <img src={image} alt="미리보기" className="w-full h-full object-cover" />
                 </div>
               )}
             </div>
@@ -425,12 +423,12 @@ export const ReportFoundWizard = () => {
         {currentStep === 3 && (
           <div className="space-y-4 animate-fade-in">
             <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-              Where Was It Found?
+              어디서 주웠나요?
             </h2>
 
             <div className="space-y-2">
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Search a campus reference place with OpenStreetMap
+                OpenStreetMap으로 장소 검색
               </label>
               <div className="flex flex-col sm:flex-row gap-2">
                 <input
@@ -443,42 +441,42 @@ export const ReportFoundWizard = () => {
                     setPlaceSearchError('');
                   }}
                   placeholder="e.g. 한동대학교, 포항, 대한민국"
-                  className="flex-1 px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500"
+                  className="flex-1 px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
                 />
                 <button
                   type="button"
                   onClick={handlePlaceSearch}
                   disabled={isSearchingPlaces || !placeQuery.trim()}
-                  className="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold hover:bg-brand-500 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {isSearchingPlaces ? 'Searching…' : 'Search place'}
+                  {isSearchingPlaces ? '검색 중…' : '장소 검색'}
                 </button>
               </div>
               <p className="text-[11px] text-slate-500">
-                Select the campus reference result, then choose the exact building and spot below.
+                검색 결과에서 장소를 고른 뒤, 아래에서 정확한 건물과 위치를 선택하세요.
               </p>
               <p className="text-[11px] text-slate-500">
-                Place data ©{' '}
+                장소 데이터 ©{' '}
                 <a
                   href="https://www.openstreetmap.org/copyright"
                   target="_blank"
                   rel="noreferrer"
-                  className="underline hover:text-emerald-600"
+                  className="underline hover:text-brand-600"
                 >
                   OpenStreetMap contributors
                 </a>
               </p>
 
               {placeSearchError && (
-                <p role="status" className="text-xs text-amber-700 dark:text-amber-300">
+                <p role="status" className="text-xs text-brand-700 dark:text-brand-300">
                   {placeSearchError}
                 </p>
               )}
 
               {placeResults.length > 0 && (
-                <div className="space-y-2 rounded-xl border border-slate-200 dark:border-slate-700 p-2" aria-label="Place search results">
+                <div className="space-y-2 rounded-xl border border-slate-200 dark:border-slate-700 p-2" aria-label="장소 검색 결과">
                   {placeResults.map((place) => {
-                    const resultName = place.name || place.display_name?.split(',')[0] || 'Place result';
+                    const resultName = place.name || place.display_name?.split(',')[0] || '검색 결과';
                     return (
                       <button
                         key={`${place.osm_type || 'place'}-${place.osm_id || place.place_id}`}
@@ -495,8 +493,8 @@ export const ReportFoundWizard = () => {
               )}
 
               {selectedPlace && (
-                <p className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 p-2 text-[11px] text-emerald-800 dark:text-emerald-200">
-                  Selected campus reference: {selectedPlace.displayName} ({selectedPlace.latitude}, {selectedPlace.longitude})
+                <p className="rounded-lg bg-brand-50 dark:bg-brand-950/40 p-2 text-[11px] text-brand-800 dark:text-brand-200">
+                  선택한 장소: {selectedPlace.displayName} ({selectedPlace.latitude}, {selectedPlace.longitude})
                 </p>
               )}
             </div>
@@ -504,14 +502,14 @@ export const ReportFoundWizard = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Building *
+                  건물 *
                 </label>
                 <select
                   value={building}
                   onChange={(e) => setBuilding(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
                 >
-                  <option value="">Select a building</option>
+                  <option value="">건물 선택</option>
                   {BUILDINGS.map((b) => (
                     <option key={b.id} value={b.id}>
                       {b.label}
@@ -522,14 +520,14 @@ export const ReportFoundWizard = () => {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Specific Spot / Room *
+                  상세 위치 / 강의실 *
                 </label>
                 <input
                   type="text"
                   value={area}
                   onChange={(e) => setArea(e.target.value)}
-                  placeholder="e.g. 1F Entrance, Room 210"
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500"
+                  placeholder="예: 1층 입구, 210호"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
                 />
               </div>
             </div>
@@ -540,13 +538,13 @@ export const ReportFoundWizard = () => {
         {currentStep === 4 && (
           <div className="space-y-4 animate-fade-in">
             <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-              Date & Time Found
+              주운 날짜와 시간
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1">
-                  <Calendar className="w-4 h-4 text-emerald-500" /> Date Found *
+                  <Calendar className="w-4 h-4 text-brand-500" /> 주운 날짜 *
                 </label>
                 <input
                   type="date"
@@ -558,13 +556,13 @@ export const ReportFoundWizard = () => {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1">
-                  <Clock className="w-4 h-4 text-emerald-500" /> Time Found *
+                  <Clock className="w-4 h-4 text-brand-500" /> 주운 시간 *
                 </label>
                 <input
                   type="text"
                   value={time}
                   onChange={(e) => setTime(e.target.value)}
-                  placeholder="e.g. 09:10 AM"
+                  placeholder="예: 오전 9:10"
                   className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white"
                 />
               </div>
@@ -576,21 +574,21 @@ export const ReportFoundWizard = () => {
         {currentStep === 5 && (
           <div className="space-y-4 animate-fade-in">
             <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-              Private Detail Verification (Optional for Finder)
+              확인용 비공개 정보 (선택)
             </h2>
             <p className="text-xs text-slate-500">
-              If you noticed a hidden detail (e.g. card name inside wallet, custom sticker), enter it here so claimants can verify against it.
+              겉에서 안 보이는 특징(예: 지갑 안 카드 이름, 붙어 있는 스티커)이 있다면 적어 주세요. 주인인지 확인할 때 사용해요.
             </p>
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Private Verification Key
+                비공개 정보
               </label>
               <input
                 type="text"
                 value={privateDetail}
                 onChange={(e) => setPrivateDetail(e.target.value)}
-                placeholder="e.g. Library card named David Miller inside hidden flap"
+                placeholder="예: 안쪽 칸에 홍길동 이름의 학생증"
                 className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white"
               />
             </div>
@@ -601,23 +599,23 @@ export const ReportFoundWizard = () => {
         {currentStep === 6 && (
           <div className="space-y-4 animate-fade-in">
             <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-              Finder Contact & Privacy
+              습득자 연락처
             </h2>
 
             <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-between">
               <div>
                 <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                  Keep Finder Identity Private
+                  내 정보 숨기기
                 </span>
                 <p className="text-[11px] text-slate-400">
-                  Protects your contact details until an owner claim is verified.
+                  주인 확인이 끝날 때까지 연락처를 공개하지 않아요.
                 </p>
               </div>
               <input
                 type="checkbox"
                 checked={anonymous}
                 onChange={(e) => setAnonymous(e.target.checked)}
-                className="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500"
+                className="w-4 h-4 text-brand-600 rounded focus:ring-brand-500"
               />
             </div>
 
@@ -625,13 +623,13 @@ export const ReportFoundWizard = () => {
               <div className="space-y-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Finder Name *
+                    이름 *
                   </label>
                   <input
                     type="text"
                     value={reporterName}
                     onChange={(e) => setReporterName(e.target.value)}
-                    placeholder="e.g. Sneha Kapur"
+                    placeholder="예: 홍길동"
                     className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white"
                   />
                 </div>
@@ -639,7 +637,7 @@ export const ReportFoundWizard = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                      Email *
+                      이메일 *
                     </label>
                     <input
                       type="email"
@@ -652,7 +650,7 @@ export const ReportFoundWizard = () => {
 
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                      Phone Number
+                      전화번호
                     </label>
                     <input
                       type="tel"
@@ -673,32 +671,32 @@ export const ReportFoundWizard = () => {
           <div className="space-y-6 animate-fade-in">
             <div>
               <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-                Review & Publish Found Report
+                확인 후 등록
               </h2>
               <p className="text-xs text-slate-500">
-                Confirm your found item listing to enable community recovery.
+                입력한 내용을 확인하고 등록해 주세요.
               </p>
             </div>
 
-            <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 space-y-3">
+            <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-lg p-5 space-y-3">
               <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
-                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-                  🟢 Found Report Summary
+                <span className="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
+                  습득물 요약
                 </span>
                 <span className="text-xs font-mono text-slate-400">Category: {category}</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <span className="text-slate-400 block">Item Name:</span>
+                  <span className="text-slate-400 block">물건 이름:</span>
                   <strong className="text-slate-900 dark:text-white font-bold">{name}</strong>
                 </div>
                 <div>
-                  <span className="text-slate-400 block">Location Found:</span>
+                  <span className="text-slate-400 block">주운 장소:</span>
                   <strong className="text-slate-900 dark:text-white font-bold">{area}, {city}</strong>
                 </div>
                 <div>
-                  <span className="text-slate-400 block">Date Found:</span>
+                  <span className="text-slate-400 block">주운 날짜:</span>
                   <strong className="text-slate-900 dark:text-white font-bold">{date} ({time})</strong>
                 </div>
               </div>
@@ -708,9 +706,9 @@ export const ReportFoundWizard = () => {
               onClick={handleSubmit}
               variant="primary"
               size="lg"
-              className="w-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl shadow-emerald-500/25"
+              className="w-full bg-brand-600 hover:bg-brand-700 text-white shadow-md"
             >
-              Publish Found Report
+              습득물 등록하기
             </Button>
           </div>
         )}
@@ -724,12 +722,12 @@ export const ReportFoundWizard = () => {
             disabled={currentStep === 1}
             icon={ArrowLeft}
           >
-            Previous Step
+            이전
           </Button>
 
           {currentStep < 7 && (
-            <Button type="button" variant="primary" onClick={handleNext} className="bg-emerald-600 hover:bg-emerald-700">
-              Next Step
+            <Button type="button" variant="primary" onClick={handleNext} className="bg-brand-600 hover:bg-brand-700">
+              다음
             </Button>
           )}
         </div>

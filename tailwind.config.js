@@ -8,36 +8,37 @@ export default {
   theme: {
     extend: {
       colors: {
+        // 메인 색 #01518e (700)
         brand: {
-          50: '#eef2ff',
-          100: '#e0e7ff',
-          200: '#c7d2fe',
-          300: '#a5b4fc',
-          400: '#818cf8',
-          500: '#6366f1',
-          600: '#4f46e5',
-          700: '#4338ca',
-          800: '#3730a3',
-          900: '#312e81',
-          950: '#1e1b4b',
+          50: '#f2f6f9',
+          100: '#e3ecf3',
+          200: '#c2d5e4',
+          300: '#8fb2cd',
+          400: '#578cb4',
+          500: '#2c6fa1',
+          600: '#135d96',
+          700: '#01518e',
+          800: '#024072',
+          900: '#023157',
+          950: '#03223e',
         },
         status: {
-          lost: '#ef4444',
-          spotted: '#f59e0b',
-          found: '#10b981',
-          matched: '#8b5cf6',
-          verified: '#3b82f6',
-          handover: '#06b6d4',
-          returned: '#059669',
+          lost: '#01518e',
+          spotted: '#2c6fa1',
+          found: '#2c6fa1',
+          matched: '#2c6fa1',
+          verified: '#2c6fa1',
+          handover: '#2c6fa1',
+          returned: '#64748b',
         }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['Pretendard Variable', 'Pretendard', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       boxShadow: {
         'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.08)',
         'glass-dark': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
-        'glow': '0 0 20px rgba(99, 102, 241, 0.35)',
+        'glow': '0 0 0 3px rgba(1, 81, 142, 0.15)',
       },
       animation: {
         'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',

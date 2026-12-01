@@ -7,43 +7,43 @@ export const About = () => {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
       <div className="text-center space-y-3">
         <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 text-xs font-extrabold border border-brand-200 dark:border-brand-800">
-          <Shield className="w-4 h-4" /> About Lost & Found Hub
+          <Shield className="w-4 h-4" /> 서비스 소개
         </span>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
           Community-Powered Recovery Network
         </h1>
         <p className="text-sm text-slate-500 max-w-xl mx-auto leading-relaxed">
-          "Don't just report what's missing. Help it find its way home."
+          "잃어버린 물건이 주인에게 돌아갈 때까지 함께 찾습니다."
         </p>
       </div>
 
       <div className="prose dark:prose-invert max-w-none space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8 shadow-sm space-y-4">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-brand-500" /> Our Mission & Vision
+            <Sparkles className="w-5 h-5 text-brand-500" /> 만든 이유
           </h2>
           <p>
-            Traditional lost-and-found boards are static notice lists where items get forgotten. Lost & Found Hub replaces passive bulletin boards with an interactive, community-driven recovery ecosystem centered around the <strong>Missing Trail</strong>.
+            기존 분실물 게시판은 글이 쌓이기만 하고 금방 잊혀집니다. HanFound는 <strong>Missing Trail</strong>을 중심으로, 한동인이 함께 물건을 찾아 주는 분실물 센터를 만들고자 합니다.
           </p>
           <p>
-            By empowering commuters, neighbors, and airport travelers to submit timestamped sightings without needing to hold physical possession of an item, we dramatically increase recovery rates.
+            물건을 직접 줍지 않았더라도 본 장소와 시간을 제보할 수 있어서, 더 많은 물건이 주인에게 돌아갈 수 있습니다.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-2">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm space-y-2">
             <GitCommit className="w-8 h-8 text-brand-500 mb-2" />
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">1. Missing Trail Journey</h3>
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">1. Missing Trail</h3>
             <p className="text-xs text-slate-500">
-              Every missing item gets a dedicated timeline tracking its journey: Lost → Spotted → Found → Matched → Verified → Handover → Returned.
+              물건마다 진행 과정이 타임라인으로 기록됩니다: 분실 → 목격 → 습득 → 매칭 → 확인 → 인계 → 반환 완료.
             </p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-2">
-            <Lock className="w-8 h-8 text-blue-500 mb-2" />
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">2. Private Ownership Verification</h3>
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm space-y-2">
+            <Lock className="w-8 h-8 text-brand-500 mb-2" />
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">2. 비공개 정보로 주인 확인</h3>
             <p className="text-xs text-slate-500">
-              Protects item owners from fraudulent claims by enforcing secret identifying detail checks before safe handovers can be arranged.
+              주인만 아는 정보를 확인한 뒤에 인계 약속을 잡을 수 있어, 다른 사람이 물건을 가로채지 못하게 막아 줍니다.
             </p>
           </div>
         </div>
@@ -52,9 +52,9 @@ export const About = () => {
       <div className="text-center pt-4">
         <Link
           to="/explore"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-brand-600 text-white font-bold text-xs shadow-lg shadow-brand-500/20 hover:bg-brand-700 transition-colors"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-brand-600 text-white font-bold text-xs shadow-sm hover:bg-brand-700 transition-colors"
         >
-          <Compass className="w-4 h-4" /> Explore Recovery Network
+          <Compass className="w-4 h-4" /> 분실물 탐색하기
         </Link>
       </div>
     </div>

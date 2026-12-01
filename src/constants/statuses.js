@@ -1,12 +1,11 @@
 export const STATUSES = {
-  LOST: { id: 'lost', label: 'Lost', badgeClass: 'badge-lost', color: '#ef4444', icon: 'AlertCircle' },
-  SPOTTED: { id: 'spotted', label: 'Spotted', badgeClass: 'badge-spotted', color: '#f59e0b', icon: 'Eye' },
-  FOUND: { id: 'found', label: 'Found', badgeClass: 'badge-found', color: '#10b981', icon: 'CheckCircle2' },
-  MATCHED: { id: 'matched', label: 'Matched', badgeClass: 'badge-matched', color: '#8b5cf6', icon: 'Sparkles' },
-  VERIFIED: { id: 'verified', label: 'Verified', badgeClass: 'badge-verified', color: '#3b82f6', icon: 'ShieldCheck' },
-  HANDOVER: { id: 'handover', label: 'Handover', badgeClass: 'badge-handover', color: '#06b6d4', icon: 'Handshake' },
-  RETURNED: { id: 'returned', label: 'Returned', badgeClass: 'badge-returned', color: '#059669', icon: 'CheckCheck' },
-  REUNITED: { id: 'reunited', label: 'Reunited', badgeClass: 'badge-reunited', color: '#0d9488', icon: 'Heart' }
+  LOST: { id: 'lost', label: '분실', badgeClass: 'badge-lost', color: '#01518e', icon: 'AlertCircle' },
+  SPOTTED: { id: 'spotted', label: '목격됨', badgeClass: 'badge-spotted', color: '#2c6fa1', icon: 'Eye' },
+  FOUND: { id: 'found', label: '습득', badgeClass: 'badge-found', color: '#2c6fa1', icon: 'CheckCircle2' },
+  MATCHED: { id: 'matched', label: '매칭됨', badgeClass: 'badge-matched', color: '#2c6fa1', icon: 'Sparkles' },
+  VERIFIED: { id: 'verified', label: '확인됨', badgeClass: 'badge-verified', color: '#2c6fa1', icon: 'ShieldCheck' },
+  HANDOVER: { id: 'handover', label: '인계 중', badgeClass: 'badge-handover', color: '#2c6fa1', icon: 'Handshake' },
+  RETURNED: { id: 'returned', label: '반환 완료', badgeClass: 'badge-returned', color: '#64748b', icon: 'CheckCheck' }
 };
 
 // 탐색 필터용 단순화된 상태 그룹
@@ -14,13 +13,13 @@ export const STATUSES = {
 export const STATUS_FILTER_GROUPS = [
   {
     id: 'active',
-    label: 'Still Searching / In Custody',
+    label: '찾는 중 / 보관 중',
     statuses: ['lost', 'spotted', 'found', 'matched', 'verified', 'handover'],
   },
   {
     id: 'resolved',
-    label: 'Returned to Owner',
-    statuses: ['returned', 'reunited'],
+    label: '주인에게 반환됨',
+    statuses: ['returned'],
   },
 ];
 
@@ -31,19 +30,11 @@ export const matchesStatusGroup = (status, groupId) => {
 };
 
 export const TRAIL_STAGES = [
-  { key: 'lost', label: 'Lost', desc: 'Item reported missing by owner' },
-  { key: 'spotted', label: 'Spotted', desc: 'Sighting reported by community helper' },
-  { key: 'found', label: 'Found', desc: 'Item recovered & reported found' },
-  { key: 'matched', label: 'Matched', desc: 'Smart algorithm detected report match' },
-  { key: 'verified', label: 'Verified', desc: 'Private detail verification confirmed' },
-  { key: 'handover', label: 'Handover', desc: 'Safe meetup & handover arranged' },
-  { key: 'returned', label: 'Returned', desc: 'Item safely returned to owner' }
-];
-
-export const PET_TRAIL_STAGES = [
-  { key: 'lost', label: 'Lost', desc: 'Pet reported missing by owner' },
-  { key: 'spotted', label: 'Spotted', desc: 'Pet spotted in area by neighbor' },
-  { key: 'found', label: 'Sheltered', desc: 'Pet safely sheltered by finder' },
-  { key: 'verified', label: 'Verified', desc: 'Owner identity & tags verified' },
-  { key: 'reunited', label: 'Reunited', desc: 'Pet happily reunited with family' }
+  { key: 'lost', label: '분실', desc: '주인이 분실 신고' },
+  { key: 'spotted', label: '목격됨', desc: '다른 사용자가 목격 제보' },
+  { key: 'found', label: '습득', desc: '물건을 주워 습득 신고' },
+  { key: 'matched', label: '매칭됨', desc: '분실·습득 글이 자동으로 연결됨' },
+  { key: 'verified', label: '확인됨', desc: '비공개 정보로 주인 확인' },
+  { key: 'handover', label: '인계 중', desc: '만날 장소와 시간 약속' },
+  { key: 'returned', label: '반환 완료', desc: '주인에게 안전하게 전달' }
 ];

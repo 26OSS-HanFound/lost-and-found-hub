@@ -8,13 +8,13 @@ export const MysteryItems = () => {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <div className="bg-gradient-to-r from-purple-900 via-indigo-900 to-purple-950 rounded-3xl p-8 text-white space-y-3 shadow-xl">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-800/60 border border-purple-600 text-xs font-bold text-purple-200">
-          <HelpCircle className="w-4 h-4 text-purple-400" /> Community Crowd-sourcing
+      <div className="bg-brand-900 rounded-xl p-8 text-white space-y-3">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-800/60 border border-brand-600 text-xs font-bold text-brand-200">
+          <HelpCircle className="w-4 h-4 text-brand-400" /> 함께 알아내기
         </span>
-        <h1 className="text-3xl font-extrabold tracking-tight">🔎 Mystery Items Identification</h1>
-        <p className="text-xs text-purple-200 leading-relaxed max-w-2xl">
-          Found something unusual that you cannot identify? Ask the community to help identify the item, submit guesses, and vote on accurate suggestions.
+        <h1 className="text-3xl font-extrabold tracking-tight">Mystery Items Identification</h1>
+        <p className="text-xs text-brand-200 leading-relaxed max-w-2xl">
+          무엇인지 모르는 물건을 주웠나요? 사진을 올리면 다른 사용자들이 정체를 추측하고, 맞는 것 같은 답에 추천을 누를 수 있어요.
         </p>
       </div>
 

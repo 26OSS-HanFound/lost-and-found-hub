@@ -11,7 +11,8 @@ export const LostFoundProvider = ({ children }) => {
     if (!saved || !Array.isArray(saved) || saved.length < INITIAL_REPORTS.length) {
       return INITIAL_REPORTS;
     }
-    return saved;
+    // 반려동물 카테고리 삭제 전에 브라우저에 저장된 반려동물 글은 불러오지 않음
+    return saved.filter((r) => r.category !== 'pet');
   });
 
   const [mysteryItems, setMysteryItems] = useState(() => {
@@ -60,11 +61,11 @@ export const LostFoundProvider = ({ children }) => {
         {
           id: 'tr-' + Date.now(),
           status: reportData.type === 'lost' ? 'lost' : 'found',
-          title: reportData.type === 'lost' ? 'Reported Missing' : 'Reported Found',
+          title: reportData.type === 'lost' ? '분실 신고됨' : '습득 신고됨',
           location: `${reportData.location.area}, ${reportData.location.city}`,
           timestamp: new Date().toISOString(),
-          description: reportData.item.description || 'Report created.',
-          contributor: reportData.reporter.name || 'Anonymous Reporter',
+          description: reportData.item.description || '신고가 등록되었습니다.',
+          contributor: reportData.reporter.name || '익명 신고자',
           icon: reportData.type === 'lost' ? 'AlertCircle' : 'CheckCircle2'
         }
       ],
@@ -76,7 +77,7 @@ export const LostFoundProvider = ({ children }) => {
     };
 
     setReports((prev) => [newReport, ...prev]);
-    showToast(`✅ ${reportData.type === 'lost' ? 'Lost' : 'Found'} Report published! ID: ${newId}`);
+    showToast(`${reportData.type === 'lost' ? '분실' : '습득'} 신고가 등록되었어요. ID: ${newId}`);
     return newReport;
   };
 
@@ -104,11 +105,11 @@ export const LostFoundProvider = ({ children }) => {
           const updateEvent = {
             id: 'tr-' + Date.now(),
             status: r.status,
-            title: 'Report Details Updated',
+            title: '신고 내용 수정',
             location: `${updated.location.area}, ${updated.location.city}`,
             timestamp: new Date().toISOString(),
-            description: updatedFields.editSummary || 'Owner updated item listing details and location notes.',
-            contributor: r.reporter?.name || 'Reporter',
+            description: updatedFields.editSummary || '신고자가 물건 정보와 위치를 수정했습니다.',
+            contributor: r.reporter?.name || '신고자',
             icon: 'FileText'
           };
           updated.trail = [...r.trail, updateEvent];
@@ -118,7 +119,7 @@ export const LostFoundProvider = ({ children }) => {
         return r;
       })
     );
-    showToast('✏️ Report updated successfully!');
+    showToast('신고 내용을 수정했어요.');
   };
 
   // Close / Archive Report
@@ -129,11 +130,11 @@ export const LostFoundProvider = ({ children }) => {
           const closeEvent = {
             id: 'tr-' + Date.now(),
             status: 'closed',
-            title: 'Report Closed by Reporter',
+            title: '신고자가 신고를 종료함',
             location: `${r.location.area}, ${r.location.city}`,
             timestamp: new Date().toISOString(),
-            description: 'Report was closed by the user.',
-            contributor: r.reporter?.name || 'Reporter',
+            description: '사용자가 신고를 종료했습니다.',
+            contributor: r.reporter?.name || '신고자',
             icon: 'CheckCircle'
           };
           return {
@@ -146,7 +147,7 @@ export const LostFoundProvider = ({ children }) => {
         return r;
       })
     );
-    showToast('🔒 Report has been closed.');
+    showToast('신고를 종료했어요.');
   };
 
   // Get Report By ID
@@ -168,11 +169,11 @@ export const LostFoundProvider = ({ children }) => {
     const newTrailEvent = {
       id: 'tr-' + Date.now(),
       status: 'spotted',
-      title: `Spotted near ${sightingData.location}`,
+      title: `${sightingData.location} 근처에서 목격`,
       location: sightingData.location,
       timestamp: new Date().toISOString(),
       description: sightingData.notes,
-      contributor: `${sightingData.reporterName || 'Community Helper'} (Sighting)`,
+      contributor: `${sightingData.reporterName || '커뮤니티 회원'} (목격 제보)`,
       image: sightingData.image,
       icon: 'Eye'
     };
@@ -194,7 +195,7 @@ export const LostFoundProvider = ({ children }) => {
       })
     );
 
-    showToast('👀 Community sighting recorded on Missing Trail!');
+    showToast('목격 제보가 Missing Trail에 기록되었어요.');
     return true;
   };
 
@@ -213,11 +214,11 @@ export const LostFoundProvider = ({ children }) => {
       const newTrailEvent = {
         id: 'tr-' + Date.now(),
         status: 'verified',
-        title: 'Ownership Verified',
-        location: 'Secure System Check',
+        title: '소유권 확인 완료',
+        location: '시스템 확인',
         timestamp: new Date().toISOString(),
-        description: 'Private detail verification successful. Identity verified by owner challenge.',
-        contributor: 'System Secured',
+        description: '비공개 정보가 일치해 주인임이 확인되었습니다.',
+        contributor: '시스템',
         icon: 'ShieldCheck'
       };
 
@@ -234,10 +235,10 @@ export const LostFoundProvider = ({ children }) => {
           return r;
         })
       );
-      showToast('✅ Ownership verified successfully!');
+      showToast('소유권이 확인되었어요.');
       return true;
     } else {
-      showToast('❌ Private detail verification failed. Please check your answer.', 'error');
+      showToast('비공개 정보가 일치하지 않아요. 답을 다시 확인해 주세요.', 'error');
       return false;
     }
   };
@@ -264,7 +265,7 @@ export const LostFoundProvider = ({ children }) => {
       })
     );
 
-    showToast('✨ Claim submitted! The finder has been notified.');
+    showToast('소유권 요청을 보냈어요. 습득자에게 알림이 전송되었어요.');
     return newClaim;
   };
 
@@ -279,11 +280,11 @@ export const LostFoundProvider = ({ children }) => {
           const claimApprovedEvent = {
             id: 'tr-' + Date.now(),
             status: 'verified',
-            title: 'Owner Claim Approved by Finder',
+            title: '습득자가 소유권 요청을 승인함',
             location: `${r.location.area}, ${r.location.city}`,
             timestamp: new Date().toISOString(),
-            description: 'Finder verified claimant ownership details and accepted the claim.',
-            contributor: r.reporter?.name || 'Finder',
+            description: '습득자가 요청자의 정보를 확인하고 요청을 승인했습니다.',
+            contributor: r.reporter?.name || '습득자',
             icon: 'ShieldCheck'
           };
           return {
@@ -297,7 +298,7 @@ export const LostFoundProvider = ({ children }) => {
         return r;
       })
     );
-    showToast('🤝 Claim approved! Safe handover can now be coordinated.');
+    showToast('요청을 승인했어요. 이제 만날 약속을 잡을 수 있어요.');
   };
 
   // Arrange Handover
@@ -305,11 +306,11 @@ export const LostFoundProvider = ({ children }) => {
     const newTrailEvent = {
       id: 'tr-' + Date.now(),
       status: 'handover',
-      title: 'Handover Meeting Arranged',
+      title: '인계 약속 확정',
       location: handoverDetails.meetingLocation,
       timestamp: new Date().toISOString(),
-      description: `Meeting scheduled for ${handoverDetails.date} at ${handoverDetails.time}. Public meetup spot: ${handoverDetails.meetingLocation}`,
-      contributor: 'Finder & Owner Coordinated',
+      description: `${handoverDetails.date} ${handoverDetails.time}에 만나기로 했습니다. 장소: ${handoverDetails.meetingLocation}`,
+      contributor: '습득자·주인 약속',
       icon: 'Handshake'
     };
 
@@ -324,8 +325,8 @@ export const LostFoundProvider = ({ children }) => {
               messages: [
                 {
                   id: 'msg-1',
-                  sender: 'System Coordinator',
-                  text: `Meeting confirmed at ${handoverDetails.meetingLocation} on ${handoverDetails.date} at ${handoverDetails.time}.`,
+                  sender: '시스템',
+                  text: `${handoverDetails.date} ${handoverDetails.time}, ${handoverDetails.meetingLocation}에서 만나기로 확정되었습니다.`,
                   timestamp: new Date().toISOString()
                 }
               ]
@@ -338,7 +339,7 @@ export const LostFoundProvider = ({ children }) => {
       })
     );
 
-    showToast('🤝 Safe Handover scheduled!');
+    showToast('인계 약속이 잡혔어요.');
   };
 
   // Add Message in simulated handover coordination chat
@@ -348,7 +349,7 @@ export const LostFoundProvider = ({ children }) => {
         if (r.id === reportId && r.handover) {
           const newMessage = {
             id: 'msg-' + Date.now(),
-            sender: senderName || 'User',
+            sender: senderName || '사용자',
             text: messageText,
             timestamp: new Date().toISOString()
           };
@@ -366,14 +367,13 @@ export const LostFoundProvider = ({ children }) => {
     );
   };
 
-  // Mark as Returned or Reunited
+  // Mark as Returned
   const markAsReturned = (reportId) => {
     const report = getReportById(reportId);
     if (!report) return;
 
-    const isPet = report.category === 'pet';
-    const finalStatus = isPet ? 'reunited' : 'returned';
-    const finalTitle = isPet ? 'Pet Reunited with Family! 🐾' : 'Item Safely Returned to Owner 🔵';
+    const finalStatus = 'returned';
+    const finalTitle = '주인에게 반환 완료';
 
     const newTrailEvent = {
       id: 'tr-' + Date.now(),
@@ -381,11 +381,9 @@ export const LostFoundProvider = ({ children }) => {
       title: finalTitle,
       location: `${report.location.area}, ${report.location.city}`,
       timestamp: new Date().toISOString(),
-      description: isPet
-        ? `${report.item.name} has returned home safely with their family!`
-        : 'Item recovery journey completed successfully. Handover verified.',
-      contributor: report.reporter.name || 'Owner & Community',
-      icon: isPet ? 'Heart' : 'CheckCheck'
+      description: '물건이 주인에게 무사히 돌아갔습니다.',
+      contributor: report.reporter.name || '주인·커뮤니티',
+      icon: 'CheckCheck'
     };
 
     setReports((prev) =>
@@ -402,13 +400,13 @@ export const LostFoundProvider = ({ children }) => {
       })
     );
 
-    showToast(isPet ? '🐾 Pet Reunited! Trail Completed!' : '🔵 Item marked Returned! Trail Completed!');
+    showToast('반환 완료로 표시했어요.');
   };
 
   // Delete / Remove Report (Admin or User)
   const deleteReport = (reportId) => {
     setReports((prev) => prev.filter((r) => r.id !== reportId));
-    showToast('🗑️ Report deleted.');
+    showToast('신고를 삭제했어요.');
   };
 
   // Flag / Report Inappropriate Content (Admin Moderation)
@@ -419,14 +417,14 @@ export const LostFoundProvider = ({ children }) => {
           return {
             ...r,
             flagged: true,
-            flagReason: reason || 'Suspicious or duplicate listing under review',
+            flagReason: reason || '의심되거나 중복된 글로 검토 중',
             updatedAt: new Date().toISOString()
           };
         }
         return r;
       })
     );
-    showToast('🚩 Report flagged for administrator review.');
+    showToast('관리자 검토를 요청했어요.');
   };
 
   // Approve Report (Admin Moderation)
@@ -445,7 +443,7 @@ export const LostFoundProvider = ({ children }) => {
         return r;
       })
     );
-    showToast('✅ Report approved by administrator.');
+    showToast('관리자가 신고를 승인했어요.');
   };
 
   // Mystery Item Guesses
@@ -467,7 +465,7 @@ export const LostFoundProvider = ({ children }) => {
         return item;
       })
     );
-    showToast('💡 Your identification guess has been posted!');
+    showToast('추측을 등록했어요.');
   };
 
   const voteMysteryGuess = (mysteryId, guessId) => {
@@ -484,7 +482,7 @@ export const LostFoundProvider = ({ children }) => {
         return item;
       })
     );
-    showToast('👍 Upvoted guess!');
+    showToast('추천했어요.');
   };
 
   // Calculate Matches for a Report

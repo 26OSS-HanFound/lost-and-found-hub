@@ -17,37 +17,24 @@
   @apply bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200/70 dark:border-slate-800/70 shadow-sm hover:shadow-md transition-all duration-200;
 }
 
-/* Status Badge Gradients & Glowing Borders */
+/* Status Badges — 한동 네이비 한 가지 색: 분실은 채움, 습득은 테두리, 진행 중은 연한 네이비, 반환은 회색 */
 .badge-lost {
-  @apply bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300 border border-red-200 dark:border-red-800/60;
-}
-
-.badge-spotted {
-  @apply bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60;
+  @apply bg-brand-700 text-white border border-brand-700 dark:bg-brand-200 dark:text-brand-950 dark:border-brand-200;
 }
 
 .badge-found {
-  @apply bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60;
+  @apply bg-white text-brand-700 border border-brand-700 dark:bg-transparent dark:text-brand-200 dark:border-brand-300;
 }
 
-.badge-matched {
-  @apply bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60;
-}
-
-.badge-verified {
-  @apply bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60;
-}
-
+.badge-spotted,
+.badge-matched,
+.badge-verified,
 .badge-handover {
-  @apply bg-cyan-50 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800/60;
+  @apply bg-brand-50 text-brand-700 border border-brand-200 dark:bg-brand-950/60 dark:text-brand-200 dark:border-brand-800;
 }
 
 .badge-returned {
-  @apply bg-green-50 text-green-700 dark:bg-green-950/60 dark:text-green-300 border border-green-200 dark:border-green-800/60;
-}
-
-.badge-reunited {
-  @apply bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300 border border-teal-200 dark:border-teal-800/60;
+  @apply bg-white text-slate-500 border border-slate-300 dark:bg-transparent dark:text-slate-400 dark:border-slate-600;
 }
 
 /* Smooth Scrollbar */

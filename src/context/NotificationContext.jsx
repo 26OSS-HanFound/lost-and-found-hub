@@ -6,8 +6,8 @@ const NotificationContext = createContext();
 const MOCK_NOTIFICATIONS = [
   {
     id: 'nt-1',
-    title: 'New Sighting Reported',
-    message: 'Ananya Roy submitted a sighting for your Lost iPhone 15 Pro.',
+    title: '새 목격 제보',
+    message: 'Ananya Roy 님이 분실하신 iPhone 15 Pro의 목격 제보를 남겼어요.',
     type: 'sighting',
     link: '/item/LF-20260808-1001',
     read: false,
@@ -15,8 +15,8 @@ const MOCK_NOTIFICATIONS = [
   },
   {
     id: 'nt-2',
-    title: 'Smart Match Detected 92%',
-    message: 'Our system found a potential match for your lost iPhone 15 Pro.',
+    title: '자동 매칭 92%',
+    message: '분실하신 iPhone 15 Pro와 비슷한 습득물을 찾았어요.',
     type: 'match',
     link: '/trail/LF-20260808-1001',
     read: false,
@@ -24,8 +24,8 @@ const MOCK_NOTIFICATIONS = [
   },
   {
     id: 'nt-3',
-    title: 'Item Returned!',
-    message: 'Passport & License (LF-20260808-1003) was successfully marked Returned.',
+    title: '반환 완료',
+    message: '여권·면허증(LF-20260808-1003)이 반환 완료로 표시되었어요.',
     type: 'returned',
     link: '/item/LF-20260808-1003',
     read: true,

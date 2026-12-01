@@ -68,13 +68,13 @@ export const ItemDetail = () => {
   if (!report) {
     return (
       <div className="max-w-4xl mx-auto py-16 px-4 text-center space-y-4">
-        <AlertCircle className="w-12 h-12 text-red-500 mx-auto" />
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Report Not Found</h2>
+        <AlertCircle className="w-12 h-12 text-brand-500 mx-auto" />
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">글을 찾을 수 없어요</h2>
         <p className="text-xs text-slate-500">
-          The requested report ID <strong>{id}</strong> could not be found or may have been deleted.
+          <strong>{id}</strong> 글이 없거나 삭제되었어요.
         </p>
         <Button onClick={() => navigate('/explore')} variant="primary">
-          Return to Explore Reports
+          탐색으로 돌아가기
         </Button>
       </div>
     );
@@ -83,21 +83,25 @@ export const ItemDetail = () => {
   const category = getCategoryById(report.category);
   const matches = getMatches(report.id);
   const isLost = report.type === 'lost';
-  const isFinished = report.status === 'returned' || report.status === 'reunited';
-  const isPet = report.category === 'pet';
+  const isFinished = report.status === 'returned';
+const handleShare = async () => {
+  setShareOpen(true);
 
-  const handleShare = () => {
-    setShareOpen(true); navigator.clipboard.writeText(window.location.href);
-    showToast('🔗 Missing Trail link copied to clipboard!');
-  };
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    showToast('Missing Trail 링크를 복사했어요.');
+  } catch {
+    showToast('공유창에서 링크를 직접 복사해 주세요.');
+  }
+};
 
   const handleSendMessage = (e) => {
     e.preventDefault();
     if (!chatMessage.trim()) return;
-    const sender = currentUser ? currentUser.name : (isLost ? 'Owner' : 'Finder');
+    const sender = currentUser ? currentUser.name : (isLost ? '주인' : '습득자');
     addHandoverMessage(report.id, chatMessage.trim(), sender);
     setChatMessage('');
-    showToast('💬 Message sent in secure coordination chat!');
+    showToast('메시지를 보냈어요.');
   };
 
   return (
@@ -109,7 +113,7 @@ export const ItemDetail = () => {
           onClick={() => navigate(-1)}
           className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 flex items-center gap-1.5 transition-colors"
         >
-          <ArrowLeft className="w-4 h-4" /> Back to Search
+          <ArrowLeft className="w-4 h-4" /> 검색으로 돌아가기
         </button>
 
         <div className="flex items-center gap-2">
@@ -117,7 +121,7 @@ export const ItemDetail = () => {
             onClick={handleShare}
             className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 hover:bg-slate-200 transition-colors"
           >
-            <Share2 className="w-4 h-4" /> Share Trail
+            <Share2 className="w-4 h-4" /> 링크 복사
           </button>
         </div>
       </div>
@@ -127,7 +131,7 @@ export const ItemDetail = () => {
         
         {/* Left Column: Image Gallery */}
         <div className="lg:col-span-1 space-y-4">
-          <div className="w-full h-80 rounded-3xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 shadow-md relative">
+          <div className="w-full h-80 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 shadow-md relative">
             <img
               src={report.item.image}
               alt={report.item.name}
@@ -135,27 +139,22 @@ export const ItemDetail = () => {
             />
             <div className="absolute top-4 left-4 flex gap-2">
               <StatusBadge status={report.status} />
-              {isPet && (
-                <span className="bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
-                  🐾 Pet Mode
-                </span>
-              )}
             </div>
           </div>
 
           {/* Quick Reporter Info Card */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-3">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-              Reporter Identity
+              신고자
             </h4>
 
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-400 font-bold flex items-center justify-center">
+              <div className="w-10 h-10 rounded-lg bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-400 font-bold flex items-center justify-center">
                 <User className="w-5 h-5" />
               </div>
               <div>
                 <h5 className="text-sm font-bold text-slate-900 dark:text-white">
-                  {report.reporter?.anonymous ? 'Anonymous Member' : report.reporter?.name}
+                  {report.reporter?.anonymous ? '익명' : report.reporter?.name}
                 </h5>
                 <p className="text-[11px] text-slate-400">
                   {maskContactInfo(report.reporter?.email)}
@@ -185,32 +184,32 @@ export const ItemDetail = () => {
 
           {/* Key Attributes Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
-            <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-100 dark:border-slate-800">
-              <span className="text-[10px] text-slate-400 block font-semibold">Location</span>
+            <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-100 dark:border-slate-800">
+              <span className="text-[10px] text-slate-400 block font-semibold">장소</span>
               <strong className="text-xs text-slate-900 dark:text-white font-bold truncate block">
                 {report.location.area}, {report.location.city}
               </strong>
             </div>
 
-            <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-100 dark:border-slate-800">
-              <span className="text-[10px] text-slate-400 block font-semibold">Date Reported</span>
+            <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-100 dark:border-slate-800">
+              <span className="text-[10px] text-slate-400 block font-semibold">날짜</span>
               <strong className="text-xs text-slate-900 dark:text-white font-bold block">
                 {formatDate(report.date)}
               </strong>
             </div>
 
-            <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-100 dark:border-slate-800">
-              <span className="text-[10px] text-slate-400 block font-semibold">Brand / Model</span>
+            <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-100 dark:border-slate-800">
+              <span className="text-[10px] text-slate-400 block font-semibold">브랜드 / 모델</span>
               <strong className="text-xs text-slate-900 dark:text-white font-bold truncate block">
-                {report.item.brand || 'Standard'} {report.item.model || ''}
+                {report.item.brand || '-'} {report.item.model || ''}
               </strong>
             </div>
           </div>
 
           {/* Action Trigger Buttons Banner */}
-          <div className="p-5 rounded-3xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+          <div className="p-5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Community & Recovery Actions
+              할 수 있는 일
             </h4>
 
             <div className="flex flex-wrap gap-2">
@@ -218,10 +217,10 @@ export const ItemDetail = () => {
                 <Button
                   onClick={() => setSightingOpen(true)}
                   variant="primary"
-                  className="bg-amber-600 hover:bg-amber-700 text-white"
+                  className="bg-brand-600 hover:bg-brand-700 text-white"
                   icon={Eye}
                 >
-                  👀 I Saw This Item
+                  이 물건을 봤어요
                 </Button>
               )}
 
@@ -229,10 +228,10 @@ export const ItemDetail = () => {
                 <Button
                   onClick={() => setClaimOpen(true)}
                   variant="primary"
-                  className="bg-purple-600 hover:bg-purple-700 text-white"
+                  className="bg-brand-600 hover:bg-brand-700 text-white"
                   icon={Sparkles}
                 >
-                  ✨ This Might Be Mine
+                  제 물건 같아요
                 </Button>
               )}
 
@@ -242,7 +241,7 @@ export const ItemDetail = () => {
                   variant="secondary"
                   icon={ShieldCheck}
                 >
-                  🔐 Verify Ownership
+                  소유권 확인
                 </Button>
               )}
 
@@ -250,10 +249,10 @@ export const ItemDetail = () => {
                 <Button
                   onClick={() => setHandoverOpen(true)}
                   variant="primary"
-                  className="bg-cyan-600 hover:bg-cyan-700 text-white"
+                  className="bg-brand-600 hover:bg-brand-700 text-white"
                   icon={Handshake}
                 >
-                  🤝 Arrange Handover
+                  인계 약속 잡기
                 </Button>
               )}
 
@@ -263,7 +262,7 @@ export const ItemDetail = () => {
                   variant="success"
                   icon={CheckCheck}
                 >
-                  {isPet ? '🐾 Mark Reunited' : '🔵 Mark Returned'}
+                  반환 완료로 표시
                 </Button>
               )}
             </div>
@@ -272,28 +271,28 @@ export const ItemDetail = () => {
       </div>
 
       {/* MISSING TRAIL STATUS TRACKER */}
-      <TrailStatusTracker currentStatus={report.status} category={report.category} />
+      <TrailStatusTracker currentStatus={report.status} />
 
       {/* HANDOVER COORDINATION & RETURN CONFIRMATION SECTION */}
       {report.status === 'handover' && (
-        <div className="bg-cyan-50/60 dark:bg-cyan-950/40 border-2 border-cyan-300 dark:border-cyan-800 rounded-3xl p-6 space-y-6 animate-slide-up shadow-lg">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-cyan-200 dark:border-cyan-800/80 pb-4">
+        <div className="bg-brand-50/60 dark:bg-brand-950/40 border-2 border-brand-300 dark:border-brand-800 rounded-xl p-6 space-y-6 animate-slide-up shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-brand-200 dark:border-brand-800/80 pb-4">
             <div>
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-cyan-700 dark:text-cyan-300 flex items-center gap-1.5">
-                <Handshake className="w-4 h-4 text-cyan-600" /> Active Safe Handover Protocol
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-brand-700 dark:text-brand-300 flex items-center gap-1.5">
+                <Handshake className="w-4 h-4 text-brand-600" /> 인계 약속
               </span>
               <h3 className="text-lg font-black text-slate-900 dark:text-white mt-1">
-                Meetup Scheduled: {report.handover?.meetingLocation || report.location?.area}
+                만날 장소: {report.handover?.meetingLocation || report.location?.area}
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-300">
-                Date: <strong>{report.handover?.date || 'Today'}</strong> at <strong>{report.handover?.time || 'Scheduled Time'}</strong>
+                날짜: <strong>{report.handover?.date || '오늘'}</strong> <strong>{report.handover?.time || '시간 미정'}</strong>
               </p>
             </div>
 
             {/* Crucial Question: Did the owner receive the item? */}
-            <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-cyan-200 dark:border-cyan-800 space-y-2 text-center sm:text-right">
+            <div className="bg-white dark:bg-slate-900 p-4 rounded-lg border border-brand-200 dark:border-brand-800 space-y-2 text-center sm:text-right">
               <span className="text-xs font-bold text-slate-900 dark:text-white block">
-                Did the owner receive the item?
+                주인이 물건을 받았나요?
               </span>
               <div className="flex items-center justify-center sm:justify-end gap-2">
                 <Button
@@ -302,14 +301,14 @@ export const ItemDetail = () => {
                   size="sm"
                   icon={CheckCheck}
                 >
-                  {isPet ? 'Yes, Reunited 🐾' : 'Yes, Returned 🔵'}
+                  네, 받았어요
                 </Button>
                 <Button
-                  onClick={() => showToast('Handover still in progress. Coordinates kept open.', 'info')}
+                  onClick={() => showToast('아직 인계 중이에요.', 'info')}
                   variant="secondary"
                   size="sm"
                 >
-                  Not Yet
+                  아직이요
                 </Button>
               </div>
             </div>
@@ -318,13 +317,13 @@ export const ItemDetail = () => {
           {/* Simulated Secure Meetup Chat */}
           <div className="space-y-3">
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-              <MessageSquare className="w-4 h-4 text-cyan-600" />
-              Simulated Private Handover Messenger
+              <MessageSquare className="w-4 h-4 text-brand-600" />
+              인계 메시지
             </h4>
 
-            <div className="max-h-48 overflow-y-auto space-y-2 p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs">
+            <div className="max-h-48 overflow-y-auto space-y-2 p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 text-xs">
               {(report.handover?.messages || [
-                { id: 'm1', sender: 'System Coordinator', text: `Handover coordinates locked at ${report.handover?.meetingLocation || 'Public Desk'}. Meet in public and verify item condition.` }
+                { id: 'm1', sender: '시스템', text: `${report.handover?.meetingLocation || '약속 장소'}에서 만나기로 했어요. 사람이 많은 곳에서 만나 물건 상태를 확인하세요.` }
               ]).map((msg) => (
                 <div key={msg.id} className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700">
                   <span className="font-bold text-brand-600 dark:text-brand-400 block">{msg.sender}:</span>
@@ -338,10 +337,10 @@ export const ItemDetail = () => {
                 type="text"
                 value={chatMessage}
                 onChange={(e) => setChatMessage(e.target.value)}
-                placeholder="Coordinate safe arrival details (e.g., 'Wearing blue coat near entrance')..."
-                className="flex-1 px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                placeholder="만날 때 필요한 내용을 적어 주세요 (예: '입구 앞 파란 코트')..."
+                className="flex-1 px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
-              <Button type="submit" variant="primary" size="sm" className="bg-cyan-600 hover:bg-cyan-700">
+              <Button type="submit" variant="primary" size="sm" className="bg-brand-600 hover:bg-brand-700">
                 <Send className="w-3.5 h-3.5" />
               </Button>
             </form>
@@ -351,20 +350,20 @@ export const ItemDetail = () => {
 
       {/* CLAIMS REVIEW SECTION */}
       {report.claims && report.claims.length > 0 && (
-        <div className="bg-purple-50/50 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800 rounded-3xl p-6 space-y-4 shadow-sm">
-          <div className="flex items-center justify-between border-b border-purple-100 dark:border-purple-800 pb-3">
-            <h3 className="text-base font-bold text-purple-950 dark:text-purple-200 flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-purple-600" />
-              Ownership Claims Submitted ({report.claims.length})
+        <div className="bg-brand-50/50 dark:bg-brand-950/30 border border-brand-200 dark:border-brand-800 rounded-xl p-6 space-y-4 shadow-sm">
+          <div className="flex items-center justify-between border-b border-brand-100 dark:border-brand-800 pb-3">
+            <h3 className="text-base font-bold text-brand-950 dark:text-brand-200 flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-brand-600" />
+              소유권 요청 ({report.claims.length})
             </h3>
-            <span className="text-xs text-purple-600 font-semibold">Verification Required</span>
+            <span className="text-xs text-brand-600 font-semibold">확인 필요</span>
           </div>
 
           <div className="space-y-3">
             {report.claims.map((claim) => (
               <div
                 key={claim.id}
-                className="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs"
+                className="p-4 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
@@ -372,8 +371,8 @@ export const ItemDetail = () => {
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                         claim.status === 'approved'
-                          ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-                          : 'bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
+                          ? 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300'
+                          : 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300'
                       }`}
                     >
                       {claim.status}
@@ -390,10 +389,10 @@ export const ItemDetail = () => {
                     onClick={() => approveClaim(report.id, claim.id)}
                     variant="primary"
                     size="sm"
-                    className="bg-purple-600 hover:bg-purple-700"
+                    className="bg-brand-600 hover:bg-brand-700"
                     icon={ShieldCheck}
                   >
-                    Approve Claim
+                    요청 승인
                   </Button>
                 )}
               </div>
@@ -404,14 +403,14 @@ export const ItemDetail = () => {
 
       {/* SMART MATCHES SIMULATION SECTION */}
       {matches && matches.length > 0 && (
-        <div className="bg-purple-50/60 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800/60 rounded-3xl p-6 space-y-4">
+        <div className="bg-brand-50/60 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800/60 rounded-xl p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-extrabold text-purple-950 dark:text-purple-200 flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-purple-600 animate-pulse" />
-              Smart Match Detector ({matches.length} Potential Match{matches.length > 1 ? 'es' : ''})
+            <h3 className="text-base font-extrabold text-brand-950 dark:text-brand-200 flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-brand-600 animate-pulse" />
+              자동 매칭 후보 ({matches.length}개)
             </h3>
-            <span className="text-xs font-bold text-purple-700 dark:text-purple-300">
-              Frontend Algorithm Simulation
+            <span className="text-xs font-bold text-brand-700 dark:text-brand-300">
+              유사도 기준 자동 계산
             </span>
           </div>
 
@@ -419,12 +418,12 @@ export const ItemDetail = () => {
             {matches.map((m) => (
               <div
                 key={m.candidateId}
-                className="bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3"
+                className="bg-white dark:bg-slate-900 border border-brand-200 dark:border-brand-800 rounded-lg p-4 shadow-sm flex flex-col justify-between gap-3"
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="bg-purple-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                      {m.overallConfidence}% Match Confidence
+                    <span className="bg-brand-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                      {m.overallConfidence}% 일치
                     </span>
                     <span className="text-[10px] font-mono text-slate-400">{m.candidateItem.id}</span>
                   </div>
@@ -441,19 +440,19 @@ export const ItemDetail = () => {
                   {m.breakdown && (
                     <div className="pt-2 grid grid-cols-4 gap-1 text-[10px] text-center font-semibold">
                       <div className="bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
-                        <span className="text-slate-400 block">Item</span>
+                        <span className="text-slate-400 block">물건</span>
                         <span>{m.breakdown.item}%</span>
                       </div>
                       <div className="bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
-                        <span className="text-slate-400 block">Color</span>
+                        <span className="text-slate-400 block">색상</span>
                         <span>{m.breakdown.color}%</span>
                       </div>
                       <div className="bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
-                        <span className="text-slate-400 block">Location</span>
+                        <span className="text-slate-400 block">장소</span>
                         <span>{m.breakdown.location}%</span>
                       </div>
                       <div className="bg-slate-100 dark:bg-slate-800 p-1 rounded-lg">
-                        <span className="text-slate-400 block">Time</span>
+                        <span className="text-slate-400 block">시간</span>
                         <span>{m.breakdown.time}%</span>
                       </div>
                     </div>
@@ -463,9 +462,9 @@ export const ItemDetail = () => {
                 <div className="pt-2 flex gap-2">
                   <Link
                     to={`/item/${m.candidateId}`}
-                    className="flex-1 py-1.5 text-center rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold"
+                    className="flex-1 py-1.5 text-center rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold"
                   >
-                    View Match Report
+                    매칭된 글 보기
                   </Link>
                 </div>
               </div>
