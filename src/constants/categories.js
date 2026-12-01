@@ -6,7 +6,7 @@ export const CATEGORIES = [
   { id: 'keys', label: '열쇠', icon: 'Key', description: '기숙사 키, 자동차 키, 카드키' },
   { id: 'wallet', label: '지갑', icon: 'CreditCard', description: '지갑, 카드지갑, 동전지갑' },
   { id: 'accessories', label: '액세서리', icon: 'Watch', description: '시계, 안경, 주얼리' },
-  { id: 'mystery', label: '정체불명 물건', icon: 'HelpCircle', description: '용도를 알 수 없는 물건' },
+  { id: 'mystery', label: '미스터리 물건', icon: 'HelpCircle', description: '용도를 알 수 없는 물건' },
   { id: 'other', label: '기타', icon: 'Box', description: '그 밖의 분실물·습득물' },
 ];
 

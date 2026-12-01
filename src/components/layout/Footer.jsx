@@ -45,7 +45,7 @@ export const Footer = () => {
               </li>
               <li>
                 <Link to="/mystery-items" className="hover:text-brand-400 transition-colors flex items-center gap-1.5">
-                  <HelpCircle className="w-3.5 h-3.5 text-brand-400" /> 정체불명 물건
+                  <HelpCircle className="w-3.5 h-3.5 text-brand-400" /> 미스터리 물건
                 </Link>
               </li>
               <li>

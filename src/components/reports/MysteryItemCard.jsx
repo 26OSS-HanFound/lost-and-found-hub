@@ -28,7 +28,7 @@ export const MysteryItemCard = ({ item, onAddGuess, onVoteGuess }) => {
         <div className="flex-1 space-y-3">
           <div className="flex items-center gap-2">
             <span className="bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 text-xs font-bold px-2.5 py-1 rounded-full border border-brand-200 dark:border-brand-800/60 flex items-center gap-1">
-              <HelpCircle className="w-3.5 h-3.5" /> 정체불명 물건
+              <HelpCircle className="w-3.5 h-3.5" /> 미스터리 물건
             </span>
             <span className="text-xs text-slate-400">Found near {item.location}</span>
           </div>
