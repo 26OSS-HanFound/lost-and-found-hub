@@ -169,7 +169,7 @@ export const Navbar = () => {
                         {currentUser.email}
                       </p>
                       <span className="inline-block mt-1 text-[10px] px-2 py-0.5 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 font-bold border border-brand-200 dark:border-brand-800">
-                        {currentUser.reputation?.badgeTier || 'Community Helper'}
+                        {currentUser.reputation?.badgeTier || '커뮤니티 회원'}
                       </span>
                     </div>
 
