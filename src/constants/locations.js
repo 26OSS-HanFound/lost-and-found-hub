@@ -6,7 +6,7 @@ export const CAMPUS_NAME = 'Handong Global University';
 // Pin tip positions for the supplied campus map image (1920 x 1113 pixels).
 // Buildings without coordinates are not placed until their map location is confirmed.
 export const BUILDINGS = [
-  { id: 'newton', label: '뉴턴홀 (Newton Hall)', mapX: 830, mapY: 580 },
+  { id: 'newton', label: '뉴턴홀 (Newton Hall)', mapX: 830, mapY: 520 },
   { id: 'nehemiah', label: '느헤미야홀 (Nehemiah Hall)', mapX: 845, mapY: 407 },
   { id: 'hyundong', label: '현동홀 (Hyundong Hall)', mapX: 1152, mapY: 340 },
   { id: 'olnations', label: '올네이션스홀 (Olnations Hall)', mapX: 766, mapY: 600 },
