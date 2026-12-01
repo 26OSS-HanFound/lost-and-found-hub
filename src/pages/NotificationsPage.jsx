@@ -22,7 +22,7 @@ export const NotificationsPage = () => {
             )}
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Updates on your lost reports, community sightings, ownership verifications, and smart matches.
+            내 신고에 대한 목격 제보, 소유권 확인, 자동 매칭 소식을 알려 드려요.
           </p>
         </div>
 
@@ -33,15 +33,15 @@ export const NotificationsPage = () => {
             size="sm"
             icon={CheckCheck}
           >
-            Mark All as Read
+            모두 읽음
           </Button>
         )}
       </div>
 
       {notifications.length === 0 ? (
         <EmptyState
-          title="No Notifications"
-          description="You don't have any activity notifications right now."
+          title="알림이 없어요"
+          description="새 소식이 생기면 여기에 표시돼요."
           icon={Bell}
         />
       ) : (

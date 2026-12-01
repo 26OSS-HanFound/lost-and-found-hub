@@ -16,10 +16,10 @@ export const ReputationBadge = ({ userReputation }) => {
       <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
         <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
           <Award className="w-5 h-5 text-brand-500" />
-          Community Reputation & Badges
+          커뮤니티 활동 배지
         </h3>
         <span className="text-xs font-bold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950 px-3 py-1 rounded-full border border-brand-200 dark:border-brand-800">
-          Tier: {userReputation?.badgeTier || 'First Helper'}
+          등급: {userReputation?.badgeTier || 'First Helper'}
         </span>
       </div>
 

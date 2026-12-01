@@ -244,7 +244,7 @@ To experience the full capabilities of Lost & Found Hub, click any of the **One-
 
 | Role | Email | Password | Access Privileges |
 | :--- | :--- | :--- | :--- |
-| **Community User** | `rohan.sharma@example.com` | `demo123` | Dashboard, My Reports, Sighting Submissions, Ownership Verification, Handover Messenger |
+| **Community User** | `OSS@example.com` | `demo123` | Dashboard, My Reports, Sighting Submissions, Ownership Verification, Handover Messenger |
 | **Platform Admin** | `admin@lafhub.org` | `admin123` | Full Access + `/admin` Moderation Console, Flag Management, Report Editing/Removal |
 
 ---

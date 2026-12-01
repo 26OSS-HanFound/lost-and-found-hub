@@ -19,43 +19,43 @@ export const Footer = () => {
               </span>
             </Link>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Don't just report what's missing. Help it find its way home. Driven by community sightings, Missing Trail timelines, smart matching, and secure ownership verification.
+              잃어버린 물건을 신고하는 데서 끝나지 않고, 주인에게 돌아갈 때까지 함께 찾습니다. 목격 제보, Missing Trail 타임라인, 자동 매칭, 안전한 소유권 확인을 제공합니다.
             </p>
             <div className="pt-2 flex items-center gap-3">
               <span className="inline-flex items-center gap-1.5 text-xs text-brand-400 font-medium bg-brand-950/60 px-2.5 py-1 rounded-full border border-brand-800/60">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-400 animate-pulse"></span>
-                Community Network Active
+                한동대 커뮤니티 운영 중
               </span>
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-4">Quick Navigation</h4>
+            <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-4">바로가기</h4>
             <ul className="space-y-2.5 text-xs">
               <li>
                 <Link to="/explore" className="hover:text-brand-400 transition-colors flex items-center gap-1.5">
-                  <Compass className="w-3.5 h-3.5" /> Explore All Reports
+                  <Compass className="w-3.5 h-3.5" /> 분실물 탐색
                 </Link>
               </li>
               <li>
                 <Link to="/map" className="hover:text-brand-400 transition-colors flex items-center gap-1.5">
-                  <MapIcon className="w-3.5 h-3.5 text-brand-400" /> Campus Map
+                  <MapIcon className="w-3.5 h-3.5 text-brand-400" /> 캠퍼스 지도
                 </Link>
               </li>
               <li>
                 <Link to="/mystery-items" className="hover:text-brand-400 transition-colors flex items-center gap-1.5">
-                  <HelpCircle className="w-3.5 h-3.5 text-brand-400" /> Mystery Items
+                  <HelpCircle className="w-3.5 h-3.5 text-brand-400" /> 미스터리 물건
                 </Link>
               </li>
               <li>
                 <Link to="/how-it-works" className="hover:text-brand-400 transition-colors flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-brand-400" /> How Missing Trail Works
+                  <Sparkles className="w-3.5 h-3.5 text-brand-400" /> 이용 방법
                 </Link>
               </li>
               <li>
                 <Link to="/about" className="hover:text-brand-400 transition-colors flex items-center gap-1.5">
-                  <Shield className="w-3.5 h-3.5 text-brand-400" /> About Our Platform
+                  <Shield className="w-3.5 h-3.5 text-brand-400" /> 서비스 소개
                 </Link>
               </li>
             </ul>
@@ -63,26 +63,26 @@ export const Footer = () => {
 
           {/* Actions */}
           <div>
-            <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-4">Community Actions</h4>
+            <h4 className="text-white text-xs font-bold uppercase tracking-wider mb-4">신고하기</h4>
             <ul className="space-y-2.5 text-xs">
               <li>
                 <Link to="/report-lost" className="hover:text-brand-400 transition-colors flex items-center gap-1">
-                  Report a Lost Item
+                  분실 신고
                 </Link>
               </li>
               <li>
                 <Link to="/report-found" className="hover:text-brand-400 transition-colors flex items-center gap-1">
-                  Report a Found Item
+                  습득물 등록
                 </Link>
               </li>
               <li>
                 <Link to="/dashboard" className="hover:text-brand-400 transition-colors flex items-center gap-1">
-                  User Dashboard & Claims
+                  대시보드·소유권 요청
                 </Link>
               </li>
               <li>
                 <Link to="/notifications" className="hover:text-brand-400 transition-colors flex items-center gap-1">
-                  Activity Notifications
+                  알림
                 </Link>
               </li>
             </ul>
@@ -94,21 +94,21 @@ export const Footer = () => {
               <Sparkles className="w-4 h-4 text-brand-400" /> The Missing Trail
             </h4>
             <p className="text-[11px] text-slate-300 leading-normal">
-              Every missing item has a story. Every sighting can help. Every trail can lead home.
+              작은 목격 제보 하나가 물건을 주인에게 돌려보냅니다.
             </p>
             <div className="text-[10px] text-slate-400 font-mono pt-1">
-              LOST → SPOTTED → FOUND → MATCHED → VERIFIED → HANDOVER → RETURNED
+              분실 → 목격 → 습득 → 매칭 → 확인 → 인계 → 반환 완료
             </div>
           </div>
         </div>
 
         {/* Bottom copyright */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>© 2026 Lost & Found Hub. Autonomous Production Frontend Application.</p>
+          <p>© 2026 Lost & Found Hub. 한동대학교 분실물 찾기 서비스.</p>
           <div className="flex items-center gap-1 text-slate-400">
-            <span>Built with</span>
+            <span>한동인이 함께</span>
             <Heart className="w-3.5 h-3.5 text-brand-500 fill-brand-500 inline" />
-            <span>for community recovery</span>
+            <span>만들어 가는 분실물 센터</span>
           </div>
         </div>
       </div>

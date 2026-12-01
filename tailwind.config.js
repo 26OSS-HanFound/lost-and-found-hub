@@ -8,27 +8,27 @@ export default {
   theme: {
     extend: {
       colors: {
-        // 한동 네이비 (메인 색은 700)
+        // 메인 색 #01518e (700)
         brand: {
-          50: '#f2f5fa',
-          100: '#e3e9f3',
-          200: '#c5d2e6',
-          300: '#9ab0d2',
-          400: '#6886b8',
-          500: '#3f619c',
-          600: '#2b4c85',
-          700: '#1f3b6e',
-          800: '#172d55',
-          900: '#10203f',
-          950: '#0a1529',
+          50: '#f2f6f9',
+          100: '#e3ecf3',
+          200: '#c2d5e4',
+          300: '#8fb2cd',
+          400: '#578cb4',
+          500: '#2c6fa1',
+          600: '#135d96',
+          700: '#01518e',
+          800: '#024072',
+          900: '#023157',
+          950: '#03223e',
         },
         status: {
-          lost: '#1f3b6e',
-          spotted: '#3f619c',
-          found: '#3f619c',
-          matched: '#3f619c',
-          verified: '#3f619c',
-          handover: '#3f619c',
+          lost: '#01518e',
+          spotted: '#2c6fa1',
+          found: '#2c6fa1',
+          matched: '#2c6fa1',
+          verified: '#2c6fa1',
+          handover: '#2c6fa1',
           returned: '#64748b',
         }
       },
@@ -38,7 +38,7 @@ export default {
       boxShadow: {
         'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.08)',
         'glass-dark': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
-        'glow': '0 0 0 3px rgba(31, 59, 110, 0.15)',
+        'glow': '0 0 0 3px rgba(1, 81, 142, 0.15)',
       },
       animation: {
         'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',

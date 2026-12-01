@@ -20,8 +20,8 @@ export const INITIAL_REPORTS = [
     date: '2026-08-07',
     time: '10:20 AM',
     reporter: {
-      name: 'Rohan Sharma',
-      email: 'rohan.sharma@example.com',
+      name: 'OSS',
+      email: 'OSS@example.com',
       phone: '+91 98765 43210',
       anonymous: false
     },
@@ -35,7 +35,7 @@ export const INITIAL_REPORTS = [
         location: 'SRM Campus Food Court, Chennai',
         timestamp: '2026-08-07T10:20:00Z',
         description: 'Owner noticed phone missing after sitting at central dining table.',
-        contributor: 'Rohan Sharma (Owner)',
+        contributor: 'OSS (Owner)',
         icon: 'AlertCircle'
       },
       {
@@ -110,8 +110,8 @@ export const INITIAL_REPORTS = [
     claims: [
       {
         id: 'cl-101',
-        claimantName: 'Rohan Sharma',
-        claimantEmail: 'rohan.sharma@example.com',
+        claimantName: 'OSS',
+        claimantEmail: 'OSS@example.com',
         claimantPhone: '+91 98765 43210',
         claimNotes: 'This matches my lost phone from the SRM food court. I have the IMEI box and receipt.',
         status: 'approved',

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth, DEFAULT_AVATAR } from '../context/AuthContext';
 import { useLostFound } from '../context/LostFoundContext';
 import { StatsOverview } from '../components/dashboard/StatsOverview';
 import { ReputationBadge } from '../components/dashboard/ReputationBadge';
@@ -30,7 +30,7 @@ export const Dashboard = () => {
     (r) =>
       r.reporter?.email === currentUser?.email ||
       r.reporter?.name === currentUser?.name ||
-      (currentUser?.email === 'rohan.sharma@example.com' && r.reporter?.name === 'Rohan Sharma')
+      (currentUser?.email === 'OSS@example.com' && r.reporter?.name === 'OSS')
   );
 
   const userLostCount = myReports.filter((r) => r.type === 'lost').length;
@@ -52,9 +52,9 @@ export const Dashboard = () => {
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           <img
-            src={currentUser?.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'}
+            src={currentUser?.avatar || DEFAULT_AVATAR}
             alt={currentUser?.name}
-            className="w-16 h-16 rounded-lg object-cover ring-4 ring-brand-500/20"
+            className="w-16 h-16 rounded-full bg-white object-contain ring-1 ring-brand-200 dark:ring-brand-800"
           />
           <div>
             <div className="flex items-center gap-2">
@@ -63,7 +63,7 @@ export const Dashboard = () => {
               </h1>
             </div>
             <p className="text-xs text-slate-500 mt-0.5">
-              {currentUser?.email} • {currentUser?.reputation?.badgeTier || 'Community Helper'}
+              {currentUser?.email} • {currentUser?.reputation?.badgeTier || '커뮤니티 회원'}
             </p>
           </div>
         </div>
@@ -72,17 +72,17 @@ export const Dashboard = () => {
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <Link to="/report-lost">
             <Button variant="primary" className="bg-brand-600 hover:bg-brand-700" size="sm" icon={PlusCircle}>
-              Report Lost
+              분실 신고
             </Button>
           </Link>
           <Link to="/report-found">
             <Button variant="primary" className="bg-brand-600 hover:bg-brand-700" size="sm" icon={CheckCircle}>
-              Report Found
+              습득물 등록
             </Button>
           </Link>
           <Link to="/explore">
             <Button variant="secondary" size="sm" icon={Compass}>
-              Explore
+              탐색
             </Button>
           </Link>
         </div>
@@ -91,27 +91,27 @@ export const Dashboard = () => {
       {/* User Personal Metric Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <div className="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 text-center space-y-1">
-          <span className="text-[11px] font-bold text-brand-600 dark:text-brand-400 uppercase">Lost Reports</span>
+          <span className="text-[11px] font-bold text-brand-600 dark:text-brand-400 uppercase">분실 신고</span>
           <div className="text-xl font-black text-slate-900 dark:text-white">{userLostCount}</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 text-center space-y-1">
-          <span className="text-[11px] font-bold text-brand-600 dark:text-brand-400 uppercase">Found Reports</span>
+          <span className="text-[11px] font-bold text-brand-600 dark:text-brand-400 uppercase">습득물</span>
           <div className="text-xl font-black text-slate-900 dark:text-white">{userFoundCount}</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 text-center space-y-1">
-          <span className="text-[11px] font-bold text-brand-600 dark:text-brand-400 uppercase">Sightings</span>
+          <span className="text-[11px] font-bold text-brand-600 dark:text-brand-400 uppercase">목격 제보</span>
           <div className="text-xl font-black text-slate-900 dark:text-white">{userSightingsCount}</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 text-center space-y-1">
-          <span className="text-[11px] font-bold text-brand-600 dark:text-brand-400 uppercase">Claims</span>
+          <span className="text-[11px] font-bold text-brand-600 dark:text-brand-400 uppercase">소유권 요청</span>
           <div className="text-xl font-black text-slate-900 dark:text-white">{userClaimsCount}</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 text-center space-y-1 col-span-2 sm:col-span-1">
-          <span className="text-[11px] font-bold text-brand-600 dark:text-brand-400 uppercase">Returned</span>
+          <span className="text-[11px] font-bold text-brand-600 dark:text-brand-400 uppercase">반환 완료</span>
           <div className="text-xl font-black text-slate-900 dark:text-white">{userReturnedCount}</div>
         </div>
       </div>
@@ -128,7 +128,7 @@ export const Dashboard = () => {
           <div className="flex items-center justify-between">
             <h3 className="text-base font-extrabold text-brand-900 dark:text-brand-200 flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-brand-600 animate-pulse" />
-              Possible Smart Matches Detected For Your Reports
+              내 신고와 비슷한 습득물
             </h3>
             <span className="text-xs font-bold text-brand-600">{userMatches.length} Found Matches</span>
           </div>
@@ -149,7 +149,7 @@ export const Dashboard = () => {
                     </span>
                   </div>
                   <h4 className="text-xs font-bold text-slate-900 dark:text-white">
-                    Found Item: {m.candidateItem.item?.name} ({m.candidateItem.id})
+                    습득물: {m.candidateItem.item?.name} ({m.candidateItem.id})
                   </h4>
                   <p className="text-[11px] text-slate-400">
                     Location: {m.candidateItem.location?.area}, {m.candidateItem.location?.city}
@@ -160,7 +160,7 @@ export const Dashboard = () => {
                   to={`/item/${m.candidateId}`}
                   className="px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-bold hover:bg-brand-700 shrink-0"
                 >
-                  Verify Match
+                  확인하기
                 </Link>
               </div>
             ))}
@@ -173,7 +173,7 @@ export const Dashboard = () => {
         <div className="flex items-center justify-between">
           <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <GitCommit className="w-5 h-5 text-brand-500" />
-            My Active Recovery Trails ({myReports.length})
+            내 신고 ({myReports.length})
           </h3>
           <Link to="/my-reports" className="text-xs font-bold text-brand-600 hover:underline flex items-center gap-1">
             Manage All My Reports <ArrowRight className="w-4 h-4" />
@@ -183,10 +183,10 @@ export const Dashboard = () => {
         {myReports.length === 0 ? (
           <div className="p-8 text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl space-y-3">
             <Search className="w-8 h-8 text-slate-400 mx-auto" />
-            <p className="text-xs text-slate-500">You haven't created any reports yet.</p>
+            <p className="text-xs text-slate-500">아직 등록한 글이 없어요.</p>
             <div className="flex justify-center gap-2">
               <Link to="/report-lost">
-                <Button size="sm" variant="primary" className="bg-brand-600">Report Lost Item</Button>
+                <Button size="sm" variant="primary" className="bg-brand-600">분실 신고하기</Button>
               </Link>
             </div>
           </div>

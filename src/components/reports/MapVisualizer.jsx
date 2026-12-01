@@ -34,23 +34,23 @@ export const MapVisualizer = ({ reports = [], onOpenSighting }) => {
         <div className="flex items-center gap-2">
           <Navigation className="w-5 h-5 text-brand-500 animate-pulse" />
           <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-            Community Pin Visualization ({filteredReports.length} Items)
+            지도 보기 ({filteredReports.length}개)
           </h3>
         </div>
 
         {/* Legend */}
         <div className="flex items-center gap-4 text-xs font-semibold">
           <span className="flex items-center gap-1.5 text-brand-600 dark:text-brand-400">
-            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> Lost
+            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> 분실
           </span>
           <span className="flex items-center gap-1.5 text-brand-600 dark:text-brand-400">
-            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> Spotted
+            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> 목격됨
           </span>
           <span className="flex items-center gap-1.5 text-brand-600 dark:text-brand-400">
-            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> Found
+            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> 습득
           </span>
           <span className="flex items-center gap-1.5 text-brand-600 dark:text-brand-400">
-            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> Returned
+            <span className="w-2.5 h-2.5 rounded-full bg-brand-500" /> 반환 완료
           </span>
         </div>
       </div>
@@ -61,7 +61,7 @@ export const MapVisualizer = ({ reports = [], onOpenSighting }) => {
         <div
           className="absolute inset-0 opacity-20"
           style={{
-            backgroundImage: `radial-gradient(#9ab0d2 1px, transparent 1px)`,
+            backgroundImage: `radial-gradient(#8fb2cd 1px, transparent 1px)`,
             backgroundSize: '24px 24px'
           }}
         />
@@ -152,7 +152,7 @@ export const MapVisualizer = ({ reports = [], onOpenSighting }) => {
                 className="flex-1 py-1.5 text-center bg-brand-600 hover:bg-brand-500 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5"
               >
                 <GitCommit className="w-3.5 h-3.5" />
-                View Missing Trail
+                Missing Trail 보기
               </Link>
               {selectedReport.type === 'lost' && (
                 <button
@@ -163,7 +163,7 @@ export const MapVisualizer = ({ reports = [], onOpenSighting }) => {
                   className="py-1.5 px-3 bg-brand-500 hover:bg-brand-400 text-slate-950 rounded-xl text-xs font-bold flex items-center gap-1"
                 >
                   <Eye className="w-3.5 h-3.5" />
-                  Spot
+                  목격
                 </button>
               )}
             </div>

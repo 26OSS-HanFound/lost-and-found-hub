@@ -46,7 +46,7 @@ export const MyReports = () => {
       r.reporter?.email === currentUser?.email ||
       r.reporter?.name === currentUser?.name ||
       // Also show demo reports if logged in as demo user
-      (currentUser?.email === 'rohan.sharma@example.com' && r.reporter?.name === 'Rohan Sharma')
+      (currentUser?.email === 'OSS@example.com' && r.reporter?.name === 'OSS')
   );
 
   const filteredReports = userReports.filter((r) => {
@@ -87,7 +87,7 @@ export const MyReports = () => {
         building: editBuilding,
         city: buildingLabel
       },
-      editSummary: `Updated description and location details to: ${editArea}, ${buildingLabel}.`
+      editSummary: `물건 정보와 위치를 수정했습니다: ${editArea}, ${buildingLabel}`
     });
 
     setEditingReport(null);
@@ -101,19 +101,19 @@ export const MyReports = () => {
             My Recovery Reports ({userReports.length})
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Manage your submitted Lost & Found listings, view sightings, edit details, and track Missing Trails.
+            내가 올린 분실물·습득물을 관리하고, 목격 제보와 Missing Trail을 확인하세요.
           </p>
         </div>
 
         <div className="flex gap-2">
           <Link to="/report-lost">
             <Button size="sm" variant="primary" className="bg-brand-600 hover:bg-brand-700" icon={PlusCircle}>
-              Report Lost
+              분실 신고
             </Button>
           </Link>
           <Link to="/report-found">
             <Button size="sm" variant="primary" className="bg-brand-600 hover:bg-brand-700" icon={CheckCircle}>
-              Report Found
+              습득물 등록
             </Button>
           </Link>
         </div>
@@ -122,11 +122,11 @@ export const MyReports = () => {
       {/* 5 Required Tabs: All, Lost, Found, Spotted, Returned */}
       <div className="flex gap-2 border-b border-slate-200 dark:border-slate-800 pb-2 overflow-x-auto">
         {[
-          { key: 'all', label: 'All Reports' },
-          { key: 'lost', label: 'Lost' },
-          { key: 'found', label: 'Found' },
-          { key: 'spotted', label: 'Spotted' },
-          { key: 'returned', label: 'Returned' }
+          { key: 'all', label: '전체' },
+          { key: 'lost', label: '분실' },
+          { key: 'found', label: '습득' },
+          { key: 'spotted', label: '목격됨' },
+          { key: 'returned', label: '반환 완료' }
         ].map((tab) => (
           <button
             key={tab.key}
@@ -145,8 +145,8 @@ export const MyReports = () => {
       {/* Reports Grid */}
       {filteredReports.length === 0 ? (
         <EmptyState
-          title="No Reports Found in this View"
-          description="You don't have any reports matching the selected category tab."
+          title="해당하는 글이 없어요"
+          description="다른 탭을 선택해 보세요."
         />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -163,15 +163,15 @@ export const MyReports = () => {
                   <Link
                     to={`/item/${report.id}`}
                     className="p-1.5 rounded-lg bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:text-brand-600 font-semibold flex items-center gap-1 border border-slate-200 dark:border-slate-600 shadow-sm"
-                    title="View Item"
+                    title="물건 보기"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" /> View
+                    <ExternalLink className="w-3.5 h-3.5" /> 보기
                   </Link>
 
                   <Link
                     to={`/trail/${report.id}`}
                     className="p-1.5 rounded-lg bg-white dark:bg-slate-700 text-brand-600 dark:text-brand-400 hover:underline font-semibold flex items-center gap-1 border border-slate-200 dark:border-slate-600 shadow-sm"
-                    title="View Missing Trail"
+                    title="Missing Trail 보기"
                   >
                     <GitCommit className="w-3.5 h-3.5" /> Trail
                   </Link>
@@ -179,9 +179,9 @@ export const MyReports = () => {
                   <button
                     onClick={() => handleOpenEdit(report)}
                     className="p-1.5 rounded-lg bg-white dark:bg-slate-700 text-brand-600 dark:text-brand-400 hover:bg-brand-50 font-semibold flex items-center gap-1 border border-slate-200 dark:border-slate-600 shadow-sm"
-                    title="Edit Report"
+                    title="수정"
                   >
-                    <Edit3 className="w-3.5 h-3.5" /> Edit
+                    <Edit3 className="w-3.5 h-3.5" /> 수정
                   </button>
                 </div>
 
@@ -191,17 +191,17 @@ export const MyReports = () => {
                       <button
                         onClick={() => markAsReturned(report.id)}
                         className="p-1.5 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 hover:bg-brand-100 font-semibold flex items-center gap-1 border border-brand-200 dark:border-brand-800"
-                        title="Mark Returned"
+                        title="반환 완료로 표시"
                       >
-                        <CheckCheck className="w-3.5 h-3.5" /> Returned
+                        <CheckCheck className="w-3.5 h-3.5" /> 반환 완료
                       </button>
 
                       <button
                         onClick={() => closeReport(report.id)}
                         className="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-300 font-semibold flex items-center gap-1"
-                        title="Close Report"
+                        title="신고 종료"
                       >
-                        <XCircle className="w-3.5 h-3.5" /> Close
+                        <XCircle className="w-3.5 h-3.5" /> 종료
                       </button>
                     </>
                   )}
@@ -209,7 +209,7 @@ export const MyReports = () => {
                   <button
                     onClick={() => deleteReport(report.id)}
                     className="p-1.5 rounded-lg bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-300 hover:bg-red-100 font-semibold flex items-center gap-1 border border-red-200 dark:border-red-800"
-                    title="Delete Report"
+                    title="삭제"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -225,12 +225,12 @@ export const MyReports = () => {
         <Modal
           isOpen={!!editingReport}
           onClose={() => setEditingReport(null)}
-          title={`Edit Report: ${editingReport.id}`}
+          title={`신고 수정: ${editingReport.id}`}
         >
           <form onSubmit={handleSaveEdit} className="space-y-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Item Name / Title *
+                물건 이름 *
               </label>
               <input
                 type="text"
@@ -244,7 +244,7 @@ export const MyReports = () => {
             <div className="grid grid-cols-3 gap-2">
               <div>
                 <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
-                  Brand
+                  브랜드
                 </label>
                 <input
                   type="text"
@@ -255,7 +255,7 @@ export const MyReports = () => {
               </div>
               <div>
                 <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
-                  Model
+                  모델
                 </label>
                 <input
                   type="text"
@@ -266,14 +266,14 @@ export const MyReports = () => {
               </div>
               <div>
                 <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
-                  Color
+                  색상
                 </label>
                 <select
                   value={editColor}
                   onChange={(e) => setEditColor(e.target.value)}
                   className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                 >
-                  <option value="">Select a color</option>
+                  <option value="">색상 선택</option>
                   {/* 목록에 없는 기존 자유 입력 값은 그대로 보존 */}
                   {editColor && !COLORS.some((c) => c.label === editColor) && (
                     <option value={editColor}>{editColor}</option>
@@ -290,7 +290,7 @@ export const MyReports = () => {
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Building *
+                  건물 *
                 </label>
                 <select
                   required
@@ -298,7 +298,7 @@ export const MyReports = () => {
                   onChange={(e) => setEditBuilding(e.target.value)}
                   className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                 >
-                  <option value="">Select a building</option>
+                  <option value="">건물 선택</option>
                   {BUILDINGS.map((b) => (
                     <option key={b.id} value={b.id}>
                       {b.label}
@@ -308,7 +308,7 @@ export const MyReports = () => {
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Specific Spot / Room *
+                  상세 위치 / 강의실 *
                 </label>
                 <input
                   type="text"
@@ -322,7 +322,7 @@ export const MyReports = () => {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                Description *
+                물건 설명 *
               </label>
               <textarea
                 rows={3}
@@ -335,10 +335,10 @@ export const MyReports = () => {
 
             <div className="pt-2 flex justify-end gap-2">
               <Button type="button" variant="ghost" onClick={() => setEditingReport(null)}>
-                Cancel
+                취소
               </Button>
               <Button type="submit" variant="primary">
-                Save Changes
+                저장
               </Button>
             </div>
           </form>

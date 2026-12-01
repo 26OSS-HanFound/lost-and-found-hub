@@ -91,17 +91,17 @@ export const ItemCard = ({ report, onOpenSighting, matchScore }) => {
             className="flex-1 text-center py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold transition-colors flex items-center justify-center gap-1"
           >
             <GitCommit className="w-3.5 h-3.5 text-brand-500" />
-            View Trail
+            자세히 보기
           </Link>
 
           {isLost && report.status !== 'returned' && (
             <button
               onClick={() => onOpenSighting && onOpenSighting(report)}
               className="py-2 px-3 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-950/60 dark:hover:bg-brand-900/60 text-brand-700 dark:text-brand-300 text-xs font-semibold transition-colors flex items-center justify-center gap-1 border border-brand-200 dark:border-brand-800/60"
-              title="I Saw This Item"
+              title="이 물건을 봤어요"
             >
               <Eye className="w-3.5 h-3.5" />
-              I Saw This
+              봤어요
             </button>
           )}
         </div>

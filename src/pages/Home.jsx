@@ -47,7 +47,7 @@ export const Home = () => {
             {/* Top Tagline pill */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-100/80 dark:bg-brand-950/80 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs font-bold shadow-sm animate-pulse-subtle">
               <Sparkles className="w-4 h-4 text-brand-500" />
-              Community-Powered Recovery Network
+              한동대 분실물 센터
             </div>
 
             {/* Main Headline */}
@@ -59,7 +59,7 @@ export const Home = () => {
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-              Don't just report what's missing. Trace every step with the <strong>Missing Trail</strong>, submit community sightings, smart match reports, and verify ownership securely.
+              잃어버린 물건을 신고하고, <strong>Missing Trail</strong>로 찾는 과정을 따라가 보세요. 목격 제보, 자동 매칭, 안전한 소유권 확인까지 한 곳에서 할 수 있어요.
             </p>
 
             {/* Search Input Bar */}
@@ -70,14 +70,14 @@ export const Home = () => {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search lost, found or spotted items (e.g. iPhone, Passport, Milo, Keys)..."
+                  placeholder="물건 이름으로 검색 (예: 에어팟, 학생증, 지갑, 열쇠)..."
                   className="w-full px-4 py-4 text-sm font-medium bg-transparent text-slate-900 dark:text-white focus:outline-none placeholder-slate-400"
                 />
                 <button
                   type="submit"
                   className="px-6 py-4 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold tracking-wide uppercase flex items-center gap-1.5 shrink-0 transition-colors"
                 >
-                  Search
+                  검색
                 </button>
               </div>
             </form>
@@ -89,14 +89,14 @@ export const Home = () => {
                 className="w-full sm:w-auto px-8 py-4 rounded-lg bg-brand-700 hover:bg-brand-800 dark:bg-brand-200 dark:hover:bg-brand-100 text-white dark:text-brand-950 font-bold text-sm flex items-center justify-center gap-2 transition-colors"
               >
                 <PlusCircle className="w-5 h-5" />
-                I Lost Something
+                물건을 잃어버렸어요
               </Link>
               <Link
                 to="/report-found"
                 className="w-full sm:w-auto px-8 py-4 rounded-lg bg-white hover:bg-brand-50 dark:bg-transparent dark:hover:bg-brand-950/60 text-brand-700 dark:text-brand-200 border border-brand-300 dark:border-brand-700 font-bold text-sm flex items-center justify-center gap-2 transition-colors"
               >
                 <CheckCircle className="w-5 h-5" />
-                I Found Something
+                물건을 주웠어요
               </Link>
             </div>
           </div>
@@ -105,7 +105,7 @@ export const Home = () => {
           <div className="mt-14 max-w-4xl mx-auto bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 rounded-xl p-6 shadow-md space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <span className="text-xs font-extrabold uppercase tracking-widest text-brand-600 dark:text-brand-400 flex items-center gap-1.5">
-                <GitCommit className="w-4 h-4" /> Signature Feature — The Missing Trail Timeline
+                <GitCommit className="w-4 h-4" /> Missing Trail — 물건이 돌아가는 과정
               </span>
               <span className="text-xs text-slate-500 font-mono">LF-20260808-1001</span>
             </div>
@@ -113,25 +113,25 @@ export const Home = () => {
             {/* Simulated Live Trail Nodes */}
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 pt-2 text-center text-xs">
               <div className="p-3 rounded-lg bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 font-bold">
-                LOST
+                분실
               </div>
               <div className="p-3 rounded-lg bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 font-bold">
-                SPOTTED
+                목격
               </div>
               <div className="p-3 rounded-lg bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 font-bold">
-                FOUND
+                습득
               </div>
               <div className="p-3 rounded-lg bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 font-bold">
-                MATCHED 92%
+                매칭 92%
               </div>
               <div className="p-3 rounded-lg bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 font-bold">
-                VERIFIED
+                확인
               </div>
               <div className="p-3 rounded-lg bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 font-bold">
-                HANDOVER
+                인계
               </div>
               <div className="p-3 rounded-lg bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 font-bold">
-                RETURNED
+                반환 완료
               </div>
             </div>
           </div>
@@ -143,10 +143,10 @@ export const Home = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8">
           <div>
             <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Explore Item Categories
+              카테고리별로 보기
             </h2>
             <p className="text-xs text-slate-500 mt-1">
-              Browse lost and found reports grouped by item classification
+              물건 종류별로 분실물·습득물을 찾아보세요
             </p>
           </div>
           <Link
@@ -183,10 +183,10 @@ export const Home = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8">
           <div>
             <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Recent Missing & Found Reports
+              최근 등록된 글
             </h2>
             <p className="text-xs text-slate-500 mt-1">
-              Active recovery trails requiring community sightings or ownership claims
+              목격 제보나 주인을 기다리는 물건들이에요
             </p>
           </div>
           <Link
@@ -213,29 +213,29 @@ export const Home = () => {
         <div className="bg-brand-900 border border-brand-800 rounded-xl p-8 sm:p-12 text-white">
           <div className="text-center max-w-xl mx-auto mb-10 space-y-2">
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Community Recovery Impact
+              지금까지의 기록
             </h2>
             <p className="text-xs text-slate-400">
-              Real-time platform statistics driving lost item recoveries
+              HanFound에 등록된 분실물 현황
             </p>
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             <div className="p-4 rounded-lg bg-white/5 border border-white/10 backdrop-blur-sm space-y-1">
               <div className="text-3xl sm:text-4xl font-black text-brand-400">1,245</div>
-              <div className="text-xs font-semibold text-slate-300">Total Reports</div>
+              <div className="text-xs font-semibold text-slate-300">전체 글</div>
             </div>
             <div className="p-4 rounded-lg bg-white/5 border border-white/10 backdrop-blur-sm space-y-1">
               <div className="text-3xl sm:text-4xl font-black text-brand-400">842</div>
-              <div className="text-xs font-semibold text-slate-300">Found Items</div>
+              <div className="text-xs font-semibold text-slate-300">습득물</div>
             </div>
             <div className="p-4 rounded-lg bg-white/5 border border-white/10 backdrop-blur-sm space-y-1">
               <div className="text-3xl sm:text-4xl font-black text-brand-400">531</div>
-              <div className="text-xs font-semibold text-slate-300">Returned to Owner</div>
+              <div className="text-xs font-semibold text-slate-300">반환 완료</div>
             </div>
             <div className="p-4 rounded-lg bg-white/5 border border-white/10 backdrop-blur-sm space-y-1">
               <div className="text-3xl sm:text-4xl font-black text-brand-400">3,400+</div>
-              <div className="text-xs font-semibold text-slate-300">Community Sightings</div>
+              <div className="text-xs font-semibold text-slate-300">목격 제보</div>
             </div>
           </div>
         </div>
@@ -245,21 +245,21 @@ export const Home = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-xl mx-auto mb-12 space-y-2">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            How The Recovery Network Works
+            이용 방법
           </h2>
           <p className="text-xs text-slate-500">
-            6 seamless steps from lost report to safe home return
+            신고부터 반환까지 6단계
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
           {[
-            { step: '01', title: 'Report', desc: 'Create Lost or Found listing', icon: PlusCircle },
-            { step: '02', title: 'Spot', desc: 'Community posts sightings', icon: Eye },
-            { step: '03', title: 'Match', desc: 'Algorithm calculates score', icon: Sparkles },
-            { step: '04', title: 'Verify', desc: 'Owner proves secret detail', icon: ShieldCheck },
-            { step: '05', title: 'Handover', desc: 'Coordinate safe meetup', icon: GitCommit },
-            { step: '06', title: 'Return', desc: 'Item safely returned', icon: CheckCheck }
+            { step: '01', title: '신고', desc: '분실·습득 글 등록', icon: PlusCircle },
+            { step: '02', title: '목격', desc: '다른 사용자가 목격 제보', icon: Eye },
+            { step: '03', title: '매칭', desc: '비슷한 글 자동 연결', icon: Sparkles },
+            { step: '04', title: '확인', desc: '비공개 정보로 주인 확인', icon: ShieldCheck },
+            { step: '05', title: '인계', desc: '만날 약속 잡기', icon: GitCommit },
+            { step: '06', title: '반환', desc: '주인에게 전달 완료', icon: CheckCheck }
           ].map((st, i) => {
             const IconComp = st.icon;
             return (

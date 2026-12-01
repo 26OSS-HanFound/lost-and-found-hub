@@ -108,7 +108,7 @@ export const Explore = () => {
               Explore Community Recovery Network
             </h1>
             <p className="text-xs text-slate-500 mt-1">
-              Search {reports.length} active lost, found, and spotted items across regions
+              분실물·습득물 {reports.length}개를 검색해 보세요
             </p>
           </div>
 
@@ -122,7 +122,7 @@ export const Explore = () => {
                   : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <LayoutGrid className="w-4 h-4" /> Grid
+              <LayoutGrid className="w-4 h-4" /> 카드
             </button>
             <button
               onClick={() => setViewMode('list')}
@@ -132,7 +132,7 @@ export const Explore = () => {
                   : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <List className="w-4 h-4" /> List
+              <List className="w-4 h-4" /> 목록
             </button>
             <button
               onClick={() => setViewMode('map')}
@@ -142,7 +142,7 @@ export const Explore = () => {
                   : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <MapPin className="w-4 h-4" /> Map Pin View
+              <MapPin className="w-4 h-4" /> 지도
             </button>
           </div>
         </div>
@@ -187,9 +187,9 @@ export const Explore = () => {
             />
           ) : filteredReports.length === 0 ? (
             <EmptyState
-              title="No reports match your filters"
-              description="We couldn't find any lost or found reports matching your current search parameters."
-              actionText="Reset Filters"
+              title="조건에 맞는 글이 없어요"
+              description="검색어나 필터를 바꿔 보세요."
+              actionText="필터 초기화"
               onAction={handleResetFilters}
             />
           ) : viewMode === 'grid' ? (

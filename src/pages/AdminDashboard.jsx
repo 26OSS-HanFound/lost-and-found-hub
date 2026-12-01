@@ -21,7 +21,7 @@ import {
 import { Link } from 'react-router-dom';
 
 const MOCK_COMMUNITY_USERS = [
-  { id: 'usr-101', name: 'Rohan Sharma', email: 'rohan.sharma@example.com', role: 'Helper', reputation: 'Sharp Eye', sightings: 4, returns: 2, status: 'active' },
+  { id: 'usr-101', name: 'OSS', email: 'OSS@example.com', role: 'Helper', reputation: 'Sharp Eye', sightings: 4, returns: 2, status: 'active' },
   { id: 'usr-102', name: 'Priya Sundaram', email: 'priya.s@example.com', role: 'Member', reputation: 'First Helper', sightings: 1, returns: 0, status: 'active' },
   { id: 'usr-103', name: 'Vikram Patel', email: 'vikram.p@example.com', role: 'Finder', reputation: 'Trusted Finder', sightings: 3, returns: 1, status: 'active' },
   { id: 'usr-104', name: 'Rahul Verma', email: 'rahul.verma@example.com', role: 'Member', reputation: '5 Items Returned', sightings: 8, returns: 5, status: 'active' },
@@ -67,7 +67,7 @@ export const AdminDashboard = () => {
       prev.map((u) => {
         if (u.id === userId) {
           const next = u.status === 'active' ? 'suspended' : 'active';
-          showToast(`User ${u.name} status updated to: ${next.toUpperCase()}`, next === 'active' ? 'success' : 'info');
+          showToast(`${u.name} 님의 상태를 ${next === 'active' ? '활성' : '정지'}(으)로 바꿨어요.`, next === 'active' ? 'success' : 'info');
           return { ...u, status: next };
         }
         return u;
@@ -81,43 +81,43 @@ export const AdminDashboard = () => {
       {/* Admin Header */}
       <div className="bg-brand-900 border border-brand-800 rounded-xl p-8 text-white space-y-3">
         <div className="flex items-center gap-2 text-brand-300 font-bold text-xs uppercase tracking-wider">
-          <Shield className="w-5 h-5 text-brand-400" /> Administrative Moderation Portal
+          <Shield className="w-5 h-5 text-brand-400" /> 관리자 페이지
         </div>
         <h1 className="text-3xl font-extrabold tracking-tight">Platform Admin & Content Governance</h1>
         <p className="text-xs text-brand-200 max-w-2xl leading-relaxed">
-          Review community reports, verify ownership integrity, moderate flagged submissions, and manage platform contributors.
+          등록된 글을 검토하고, 신고된 글을 처리하고, 사용자를 관리합니다.
         </p>
       </div>
 
       {/* 6 Required Admin Stats: Total, Lost, Found, Spotted, Returned, Pending */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-lg">
-          <span className="text-[11px] text-slate-500 font-semibold block">Total Reports</span>
+          <span className="text-[11px] text-slate-500 font-semibold block">전체 글</span>
           <div className="text-2xl font-black text-slate-900 dark:text-white mt-1">{totalCount}</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-lg">
-          <span className="text-[11px] text-brand-500 font-semibold block">Lost Listings</span>
+          <span className="text-[11px] text-brand-500 font-semibold block">분실</span>
           <div className="text-2xl font-black text-brand-600 mt-1">{lostCount}</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-lg">
-          <span className="text-[11px] text-brand-500 font-semibold block">Found Items</span>
+          <span className="text-[11px] text-brand-500 font-semibold block">습득</span>
           <div className="text-2xl font-black text-brand-600 mt-1">{foundCount}</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-lg">
-          <span className="text-[11px] text-brand-500 font-semibold block">Spotted</span>
+          <span className="text-[11px] text-brand-500 font-semibold block">목격됨</span>
           <div className="text-2xl font-black text-brand-600 mt-1">{spottedCount}</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-lg">
-          <span className="text-[11px] text-brand-500 font-semibold block">Returned</span>
+          <span className="text-[11px] text-brand-500 font-semibold block">반환 완료</span>
           <div className="text-2xl font-black text-brand-600 mt-1">{returnedCount}</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-lg">
-          <span className="text-[11px] text-brand-500 font-semibold block">Pending / Under Review</span>
+          <span className="text-[11px] text-brand-500 font-semibold block">검토 중</span>
           <div className="text-2xl font-black text-brand-600 mt-1">{pendingCount}</div>
         </div>
       </div>
@@ -164,7 +164,7 @@ export const AdminDashboard = () => {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <FileText className="w-5 h-5 text-brand-500" />
-              Report Moderation Queue ({filteredReports.length})
+              글 관리 ({filteredReports.length})
             </h3>
 
             <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -172,7 +172,7 @@ export const AdminDashboard = () => {
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search by ID, item name, reporter..."
+                placeholder="ID, 물건 이름, 신고자로 검색..."
                 className="px-3 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none"
               />
               <select
@@ -180,9 +180,9 @@ export const AdminDashboard = () => {
                 onChange={(e) => setFilterType(e.target.value)}
                 className="px-3 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
               >
-                <option value="all">All Types</option>
-                <option value="lost">Lost Only</option>
-                <option value="found">Found Only</option>
+                <option value="all">전체 유형</option>
+                <option value="lost">분실만</option>
+                <option value="found">습득만</option>
               </select>
             </div>
           </div>
@@ -191,13 +191,13 @@ export const AdminDashboard = () => {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-slate-100 dark:border-slate-800 text-[11px] font-extrabold uppercase text-slate-400">
-                  <th className="py-3 px-3">Report ID</th>
-                  <th className="py-3 px-3">Item Details</th>
-                  <th className="py-3 px-3">Type</th>
-                  <th className="py-3 px-3">Status</th>
-                  <th className="py-3 px-3">Reporter</th>
-                  <th className="py-3 px-3">Location</th>
-                  <th className="py-3 px-3 text-right">Moderation Actions</th>
+                  <th className="py-3 px-3">ID</th>
+                  <th className="py-3 px-3">물건</th>
+                  <th className="py-3 px-3">유형</th>
+                  <th className="py-3 px-3">상태</th>
+                  <th className="py-3 px-3">신고자</th>
+                  <th className="py-3 px-3">장소</th>
+                  <th className="py-3 px-3 text-right">관리</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
@@ -214,7 +214,7 @@ export const AdminDashboard = () => {
                       <span className="text-[10px] text-slate-400 capitalize">{report.category}</span>
                     </td>
                     <td className="py-3 px-3 capitalize font-semibold">
-                      {report.type === 'lost' ? 'Lost' : 'Found'}
+                      {report.type === 'lost' ? '분실' : '습득'}
                     </td>
                     <td className="py-3 px-3">
                       <StatusBadge status={report.status} />
@@ -230,15 +230,15 @@ export const AdminDashboard = () => {
                       <button
                         onClick={() => approveReport(report.id)}
                         className="p-1.5 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-300 hover:bg-brand-100 font-bold text-xs"
-                        title="Approve Report"
+                        title="승인"
                       >
                         <CheckCircle className="w-4 h-4 inline" />
                       </button>
 
                       <button
-                        onClick={() => flagReport(report.id, 'Flagged by Admin for Review')}
+                        onClick={() => flagReport(report.id, '관리자가 검토 요청')}
                         className="p-1.5 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-300 hover:bg-brand-100 font-bold text-xs"
-                        title="Flag Suspicious"
+                        title="검토 요청"
                       >
                         <Flag className="w-4 h-4 inline" />
                       </button>
@@ -246,7 +246,7 @@ export const AdminDashboard = () => {
                       <button
                         onClick={() => deleteReport(report.id)}
                         className="p-1.5 rounded-lg bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-300 hover:bg-red-100 font-bold text-xs"
-                        title="Remove Inappropriate Report"
+                        title="부적절한 글 삭제"
                       >
                         <Trash2 className="w-4 h-4 inline" />
                       </button>
@@ -266,10 +266,10 @@ export const AdminDashboard = () => {
             <div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5 text-brand-500" />
-                Review Suspicious & Community Flagged Reports
+                검토 요청된 글
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
-                Investigate reports with anomalous activity or community reports of fraud.
+                의심되거나 신고된 글을 확인하세요.
               </p>
             </div>
           </div>
@@ -287,7 +287,7 @@ export const AdminDashboard = () => {
                   </div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">{report.item.name}</h4>
                   <p className="text-xs text-slate-600 dark:text-slate-400">
-                    Flag Reason: <strong>{report.flagReason || 'Requires verification check before claims approval'}</strong>
+                    검토 이유: <strong>{report.flagReason || '소유권 요청 승인 전 확인 필요'}</strong>
                   </p>
                   <p className="text-[11px] text-slate-500">
                     Reporter: {report.reporter?.name} • Location: {report.location?.area}, {report.location?.city}
@@ -299,21 +299,21 @@ export const AdminDashboard = () => {
                     to={`/item/${report.id}`}
                     className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-50 flex items-center gap-1"
                   >
-                    <Eye className="w-3.5 h-3.5" /> Inspect
+                    <Eye className="w-3.5 h-3.5" /> 보기
                   </Link>
 
                   <button
                     onClick={() => approveReport(report.id)}
                     className="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center gap-1"
                   >
-                    <CheckCircle className="w-3.5 h-3.5" /> Approve
+                    <CheckCircle className="w-3.5 h-3.5" /> 승인
                   </button>
 
                   <button
                     onClick={() => deleteReport(report.id)}
                     className="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1"
                   >
-                    <Trash2 className="w-3.5 h-3.5" /> Remove
+                    <Trash2 className="w-3.5 h-3.5" /> 삭제
                   </button>
                 </div>
               </div>
@@ -329,10 +329,10 @@ export const AdminDashboard = () => {
             <div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Users className="w-5 h-5 text-brand-500" />
-                Community User Management
+                사용자 관리
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
-                Manage registered users, review reputation badges, and maintain community trust.
+                가입한 사용자와 활동 배지를 관리합니다.
               </p>
             </div>
           </div>
@@ -341,13 +341,13 @@ export const AdminDashboard = () => {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-slate-100 dark:border-slate-800 text-[11px] font-extrabold uppercase text-slate-400">
-                  <th className="py-3 px-3">User</th>
-                  <th className="py-3 px-3">Role</th>
-                  <th className="py-3 px-3">Reputation Tier</th>
-                  <th className="py-3 px-3">Sightings Contributed</th>
-                  <th className="py-3 px-3">Items Returned</th>
-                  <th className="py-3 px-3">Status</th>
-                  <th className="py-3 px-3 text-right">Account Actions</th>
+                  <th className="py-3 px-3">사용자</th>
+                  <th className="py-3 px-3">역할</th>
+                  <th className="py-3 px-3">활동 등급</th>
+                  <th className="py-3 px-3">목격 제보</th>
+                  <th className="py-3 px-3">반환</th>
+                  <th className="py-3 px-3">상태</th>
+                  <th className="py-3 px-3 text-right">관리</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
@@ -391,7 +391,7 @@ export const AdminDashboard = () => {
                             : 'bg-brand-50 text-brand-600 hover:bg-brand-100 dark:bg-brand-950 dark:text-brand-300'
                         }`}
                       >
-                        {user.status === 'active' ? 'Suspend' : 'Activate'}
+                        {user.status === 'active' ? '정지' : '활성화'}
                       </button>
                     </td>
                   </tr>

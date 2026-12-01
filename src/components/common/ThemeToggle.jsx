@@ -8,7 +8,7 @@ export const ThemeToggle = ({ className = '' }) => {
   return (
     <button
       onClick={toggleTheme}
-      aria-label="Toggle Theme"
+      aria-label="다크 모드 전환"
       className={`p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 border border-slate-200/80 dark:border-slate-800 shadow-sm ${className}`}
     >
       {theme === 'dark' ? (
