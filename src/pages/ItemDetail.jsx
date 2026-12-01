@@ -66,7 +66,7 @@ export const ItemDetail = () => {
   if (!report) {
     return (
       <div className="max-w-4xl mx-auto py-16 px-4 text-center space-y-4">
-        <AlertCircle className="w-12 h-12 text-red-500 mx-auto" />
+        <AlertCircle className="w-12 h-12 text-brand-500 mx-auto" />
         <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Report Not Found</h2>
         <p className="text-xs text-slate-500">
           The requested report ID <strong>{id}</strong> could not be found or may have been deleted.
@@ -81,12 +81,11 @@ export const ItemDetail = () => {
   const category = getCategoryById(report.category);
   const matches = getMatches(report.id);
   const isLost = report.type === 'lost';
-  const isFinished = report.status === 'returned' || report.status === 'reunited';
-  const isPet = report.category === 'pet';
+  const isFinished = report.status === 'returned';
 
   const handleShare = () => {
     navigator.clipboard.writeText(window.location.href);
-    showToast('🔗 Missing Trail link copied to clipboard!');
+    showToast('Missing Trail link copied to clipboard!');
   };
 
   const handleSendMessage = (e) => {
@@ -95,7 +94,7 @@ export const ItemDetail = () => {
     const sender = currentUser ? currentUser.name : (isLost ? 'Owner' : 'Finder');
     addHandoverMessage(report.id, chatMessage.trim(), sender);
     setChatMessage('');
-    showToast('💬 Message sent in secure coordination chat!');
+    showToast('Message sent in secure coordination chat!');
   };
 
   return (
@@ -125,7 +124,7 @@ export const ItemDetail = () => {
         
         {/* Left Column: Image Gallery */}
         <div className="lg:col-span-1 space-y-4">
-          <div className="w-full h-80 rounded-3xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 shadow-md relative">
+          <div className="w-full h-80 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 shadow-md relative">
             <img
               src={report.item.image}
               alt={report.item.name}
@@ -133,22 +132,17 @@ export const ItemDetail = () => {
             />
             <div className="absolute top-4 left-4 flex gap-2">
               <StatusBadge status={report.status} />
-              {isPet && (
-                <span className="bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
-                  🐾 Pet Mode
-                </span>
-              )}
             </div>
           </div>
 
           {/* Quick Reporter Info Card */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-3">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
               Reporter Identity
             </h4>
 
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-400 font-bold flex items-center justify-center">
+              <div className="w-10 h-10 rounded-lg bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-400 font-bold flex items-center justify-center">
                 <User className="w-5 h-5" />
               </div>
               <div>
@@ -183,21 +177,21 @@ export const ItemDetail = () => {
 
           {/* Key Attributes Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
-            <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-100 dark:border-slate-800">
+            <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-100 dark:border-slate-800">
               <span className="text-[10px] text-slate-400 block font-semibold">Location</span>
               <strong className="text-xs text-slate-900 dark:text-white font-bold truncate block">
                 {report.location.area}, {report.location.city}
               </strong>
             </div>
 
-            <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-100 dark:border-slate-800">
+            <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-100 dark:border-slate-800">
               <span className="text-[10px] text-slate-400 block font-semibold">Date Reported</span>
               <strong className="text-xs text-slate-900 dark:text-white font-bold block">
                 {formatDate(report.date)}
               </strong>
             </div>
 
-            <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-100 dark:border-slate-800">
+            <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-100 dark:border-slate-800">
               <span className="text-[10px] text-slate-400 block font-semibold">Brand / Model</span>
               <strong className="text-xs text-slate-900 dark:text-white font-bold truncate block">
                 {report.item.brand || 'Standard'} {report.item.model || ''}
@@ -206,7 +200,7 @@ export const ItemDetail = () => {
           </div>
 
           {/* Action Trigger Buttons Banner */}
-          <div className="p-5 rounded-3xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+          <div className="p-5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Community & Recovery Actions
             </h4>
@@ -216,10 +210,10 @@ export const ItemDetail = () => {
                 <Button
                   onClick={() => setSightingOpen(true)}
                   variant="primary"
-                  className="bg-amber-600 hover:bg-amber-700 text-white"
+                  className="bg-brand-600 hover:bg-brand-700 text-white"
                   icon={Eye}
                 >
-                  👀 I Saw This Item
+                  I Saw This Item
                 </Button>
               )}
 
@@ -227,10 +221,10 @@ export const ItemDetail = () => {
                 <Button
                   onClick={() => setClaimOpen(true)}
                   variant="primary"
-                  className="bg-purple-600 hover:bg-purple-700 text-white"
+                  className="bg-brand-600 hover:bg-brand-700 text-white"
                   icon={Sparkles}
                 >
-                  ✨ This Might Be Mine
+                  This Might Be Mine
                 </Button>
               )}
 
@@ -240,7 +234,7 @@ export const ItemDetail = () => {
                   variant="secondary"
                   icon={ShieldCheck}
                 >
-                  🔐 Verify Ownership
+                  Verify Ownership
                 </Button>
               )}
 
@@ -248,10 +242,10 @@ export const ItemDetail = () => {
                 <Button
                   onClick={() => setHandoverOpen(true)}
                   variant="primary"
-                  className="bg-cyan-600 hover:bg-cyan-700 text-white"
+                  className="bg-brand-600 hover:bg-brand-700 text-white"
                   icon={Handshake}
                 >
-                  🤝 Arrange Handover
+                  Arrange Handover
                 </Button>
               )}
 
@@ -261,7 +255,7 @@ export const ItemDetail = () => {
                   variant="success"
                   icon={CheckCheck}
                 >
-                  {isPet ? '🐾 Mark Reunited' : '🔵 Mark Returned'}
+                  Mark Returned
                 </Button>
               )}
             </div>
@@ -270,15 +264,15 @@ export const ItemDetail = () => {
       </div>
 
       {/* MISSING TRAIL STATUS TRACKER */}
-      <TrailStatusTracker currentStatus={report.status} category={report.category} />
+      <TrailStatusTracker currentStatus={report.status} />
 
       {/* HANDOVER COORDINATION & RETURN CONFIRMATION SECTION */}
       {report.status === 'handover' && (
-        <div className="bg-cyan-50/60 dark:bg-cyan-950/40 border-2 border-cyan-300 dark:border-cyan-800 rounded-3xl p-6 space-y-6 animate-slide-up shadow-lg">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-cyan-200 dark:border-cyan-800/80 pb-4">
+        <div className="bg-brand-50/60 dark:bg-brand-950/40 border-2 border-brand-300 dark:border-brand-800 rounded-xl p-6 space-y-6 animate-slide-up shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-brand-200 dark:border-brand-800/80 pb-4">
             <div>
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-cyan-700 dark:text-cyan-300 flex items-center gap-1.5">
-                <Handshake className="w-4 h-4 text-cyan-600" /> Active Safe Handover Protocol
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-brand-700 dark:text-brand-300 flex items-center gap-1.5">
+                <Handshake className="w-4 h-4 text-brand-600" /> Active Safe Handover Protocol
               </span>
               <h3 className="text-lg font-black text-slate-900 dark:text-white mt-1">
                 Meetup Scheduled: {report.handover?.meetingLocation || report.location?.area}
@@ -289,7 +283,7 @@ export const ItemDetail = () => {
             </div>
 
             {/* Crucial Question: Did the owner receive the item? */}
-            <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-cyan-200 dark:border-cyan-800 space-y-2 text-center sm:text-right">
+            <div className="bg-white dark:bg-slate-900 p-4 rounded-lg border border-brand-200 dark:border-brand-800 space-y-2 text-center sm:text-right">
               <span className="text-xs font-bold text-slate-900 dark:text-white block">
                 Did the owner receive the item?
               </span>
@@ -300,7 +294,7 @@ export const ItemDetail = () => {
                   size="sm"
                   icon={CheckCheck}
                 >
-                  {isPet ? 'Yes, Reunited 🐾' : 'Yes, Returned 🔵'}
+                  Yes, Returned
                 </Button>
                 <Button
                   onClick={() => showToast('Handover still in progress. Coordinates kept open.', 'info')}
@@ -316,11 +310,11 @@ export const ItemDetail = () => {
           {/* Simulated Secure Meetup Chat */}
           <div className="space-y-3">
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-              <MessageSquare className="w-4 h-4 text-cyan-600" />
+              <MessageSquare className="w-4 h-4 text-brand-600" />
               Simulated Private Handover Messenger
             </h4>
 
-            <div className="max-h-48 overflow-y-auto space-y-2 p-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-xs">
+            <div className="max-h-48 overflow-y-auto space-y-2 p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 text-xs">
               {(report.handover?.messages || [
                 { id: 'm1', sender: 'System Coordinator', text: `Handover coordinates locked at ${report.handover?.meetingLocation || 'Public Desk'}. Meet in public and verify item condition.` }
               ]).map((msg) => (
@@ -337,9 +331,9 @@ export const ItemDetail = () => {
                 value={chatMessage}
                 onChange={(e) => setChatMessage(e.target.value)}
                 placeholder="Coordinate safe arrival details (e.g., 'Wearing blue coat near entrance')..."
-                className="flex-1 px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                className="flex-1 px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
-              <Button type="submit" variant="primary" size="sm" className="bg-cyan-600 hover:bg-cyan-700">
+              <Button type="submit" variant="primary" size="sm" className="bg-brand-600 hover:bg-brand-700">
                 <Send className="w-3.5 h-3.5" />
               </Button>
             </form>
@@ -349,20 +343,20 @@ export const ItemDetail = () => {
 
       {/* CLAIMS REVIEW SECTION */}
       {report.claims && report.claims.length > 0 && (
-        <div className="bg-purple-50/50 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800 rounded-3xl p-6 space-y-4 shadow-sm">
-          <div className="flex items-center justify-between border-b border-purple-100 dark:border-purple-800 pb-3">
-            <h3 className="text-base font-bold text-purple-950 dark:text-purple-200 flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-purple-600" />
+        <div className="bg-brand-50/50 dark:bg-brand-950/30 border border-brand-200 dark:border-brand-800 rounded-xl p-6 space-y-4 shadow-sm">
+          <div className="flex items-center justify-between border-b border-brand-100 dark:border-brand-800 pb-3">
+            <h3 className="text-base font-bold text-brand-950 dark:text-brand-200 flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-brand-600" />
               Ownership Claims Submitted ({report.claims.length})
             </h3>
-            <span className="text-xs text-purple-600 font-semibold">Verification Required</span>
+            <span className="text-xs text-brand-600 font-semibold">Verification Required</span>
           </div>
 
           <div className="space-y-3">
             {report.claims.map((claim) => (
               <div
                 key={claim.id}
-                className="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs"
+                className="p-4 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
@@ -370,8 +364,8 @@ export const ItemDetail = () => {
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                         claim.status === 'approved'
-                          ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-                          : 'bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
+                          ? 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300'
+                          : 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300'
                       }`}
                     >
                       {claim.status}
@@ -388,7 +382,7 @@ export const ItemDetail = () => {
                     onClick={() => approveClaim(report.id, claim.id)}
                     variant="primary"
                     size="sm"
-                    className="bg-purple-600 hover:bg-purple-700"
+                    className="bg-brand-600 hover:bg-brand-700"
                     icon={ShieldCheck}
                   >
                     Approve Claim
@@ -402,13 +396,13 @@ export const ItemDetail = () => {
 
       {/* SMART MATCHES SIMULATION SECTION */}
       {matches && matches.length > 0 && (
-        <div className="bg-purple-50/60 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800/60 rounded-3xl p-6 space-y-4">
+        <div className="bg-brand-50/60 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800/60 rounded-xl p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-extrabold text-purple-950 dark:text-purple-200 flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-purple-600 animate-pulse" />
+            <h3 className="text-base font-extrabold text-brand-950 dark:text-brand-200 flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-brand-600 animate-pulse" />
               Smart Match Detector ({matches.length} Potential Match{matches.length > 1 ? 'es' : ''})
             </h3>
-            <span className="text-xs font-bold text-purple-700 dark:text-purple-300">
+            <span className="text-xs font-bold text-brand-700 dark:text-brand-300">
               Frontend Algorithm Simulation
             </span>
           </div>
@@ -417,11 +411,11 @@ export const ItemDetail = () => {
             {matches.map((m) => (
               <div
                 key={m.candidateId}
-                className="bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3"
+                className="bg-white dark:bg-slate-900 border border-brand-200 dark:border-brand-800 rounded-lg p-4 shadow-sm flex flex-col justify-between gap-3"
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="bg-purple-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    <span className="bg-brand-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
                       {m.overallConfidence}% Match Confidence
                     </span>
                     <span className="text-[10px] font-mono text-slate-400">{m.candidateItem.id}</span>
@@ -461,7 +455,7 @@ export const ItemDetail = () => {
                 <div className="pt-2 flex gap-2">
                   <Link
                     to={`/item/${m.candidateId}`}
-                    className="flex-1 py-1.5 text-center rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold"
+                    className="flex-1 py-1.5 text-center rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold"
                   >
                     View Match Report
                   </Link>

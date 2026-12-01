@@ -38,7 +38,7 @@ export const HowItWorks = () => {
       num: '06',
       title: 'Returned Home',
       icon: CheckCheck,
-      desc: 'The item status updates to Returned / Reunited and seals the Missing Trail.'
+      desc: 'The item status updates to Returned and seals the Missing Trail.'
     }
   ];
 
@@ -62,9 +62,9 @@ export const HowItWorks = () => {
           return (
             <div
               key={st.num}
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm flex items-start gap-5 hover:border-brand-500/40 transition-all"
+              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm flex items-start gap-5 hover:border-brand-500/40 transition-all"
             >
-              <div className="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 font-black text-lg flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 font-black text-lg flex items-center justify-center shrink-0">
                 {st.num}
               </div>
               <div className="space-y-1 flex-1">
@@ -84,7 +84,7 @@ export const HowItWorks = () => {
       <div className="text-center pt-4">
         <Link
           to="/report-lost"
-          className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-brand-600 text-white font-bold text-sm shadow-xl shadow-brand-500/25 hover:bg-brand-700 transition-colors"
+          className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-brand-600 text-white font-bold text-sm shadow-md hover:bg-brand-700 transition-colors"
         >
           Start a Missing Trail Now
         </Link>

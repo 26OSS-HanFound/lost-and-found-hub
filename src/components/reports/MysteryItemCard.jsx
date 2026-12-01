@@ -15,9 +15,9 @@ export const MysteryItemCard = ({ item, onAddGuess, onVoteGuess }) => {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all p-6 space-y-4">
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all p-6 space-y-4">
       <div className="flex flex-col md:flex-row gap-6">
-        <div className="w-full md:w-48 h-48 rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0">
+        <div className="w-full md:w-48 h-48 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0">
           <img
             src={item.image}
             alt={item.title}
@@ -27,7 +27,7 @@ export const MysteryItemCard = ({ item, onAddGuess, onVoteGuess }) => {
 
         <div className="flex-1 space-y-3">
           <div className="flex items-center gap-2">
-            <span className="bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 text-xs font-bold px-2.5 py-1 rounded-full border border-purple-200 dark:border-purple-800/60 flex items-center gap-1">
+            <span className="bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 text-xs font-bold px-2.5 py-1 rounded-full border border-brand-200 dark:border-brand-800/60 flex items-center gap-1">
               <HelpCircle className="w-3.5 h-3.5" /> Mystery Item
             </span>
             <span className="text-xs text-slate-400">Found near {item.location}</span>
@@ -47,7 +47,7 @@ export const MysteryItemCard = ({ item, onAddGuess, onVoteGuess }) => {
       {/* Community Guesses Section */}
       <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
         <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 uppercase tracking-wider">
-          <MessageSquare className="w-4 h-4 text-purple-500" />
+          <MessageSquare className="w-4 h-4 text-brand-500" />
           Community Identification Guesses ({item.communityGuesses?.length || 0})
         </h4>
 
@@ -63,9 +63,9 @@ export const MysteryItemCard = ({ item, onAddGuess, onVoteGuess }) => {
               </div>
               <button
                 onClick={() => onVoteGuess(item.id, g.id)}
-                className="flex items-center gap-1 text-slate-600 dark:text-slate-300 hover:text-purple-600 font-bold bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm"
+                className="flex items-center gap-1 text-slate-600 dark:text-slate-300 hover:text-brand-600 font-bold bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm"
               >
-                <ThumbsUp className="w-3.5 h-3.5 text-purple-500" />
+                <ThumbsUp className="w-3.5 h-3.5 text-brand-500" />
                 {g.votes}
               </button>
             </div>
@@ -79,11 +79,11 @@ export const MysteryItemCard = ({ item, onAddGuess, onVoteGuess }) => {
             value={guessInput}
             onChange={(e) => setGuessInput(e.target.value)}
             placeholder="Do you know what this item is? Submit identification..."
-            className="flex-1 px-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+            className="flex-1 px-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
           />
           <button
             type="submit"
-            className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl text-xs flex items-center gap-1 shadow-md shadow-purple-500/20"
+            className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-xs flex items-center gap-1 shadow-md"
           >
             <Send className="w-3.5 h-3.5" /> Guess
           </button>

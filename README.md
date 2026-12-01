@@ -63,21 +63,6 @@ flowchart LR
     style G fill:#ccfbf1,stroke:#14b8a6,stroke-width:2px,color:#115e59
 ```
 
-### Pet Recovery Lifecycle:
-```mermaid
-flowchart LR
-    A[🔴 LOST] --> B[👀 SPOTTED]
-    B --> C[🟢 FOUND]
-    C --> D[🔐 VERIFIED]
-    D --> E[🐾 REUNITED]
-    
-    style A fill:#fee2e2,stroke:#ef4444,stroke-width:2px,color:#991b1b
-    style B fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#92400e
-    style C fill:#dcfce7,stroke:#22c55e,stroke-width:2px,color:#166534
-    style D fill:#dbeafe,stroke:#3b82f6,stroke-width:2px,color:#1e40af
-    style E fill:#ecfdf5,stroke:#10b981,stroke-width:2px,color:#065f46
-```
-
 ---
 
 ## 🎯 Key Features
@@ -88,7 +73,7 @@ flowchart LR
 - Live status tracker with pulse indicators and progress bars.
 
 ### 2. 📝 Guided 7-Step Multi-Stage Reporting Wizards
-- **Step 1: Category Selection** (Phones, Documents, Bags, Pets, Electronics, Keys, Wallets, Accessories, Other).
+- **Step 1: Category Selection** (Phones, Documents, Bags, Electronics, Keys, Wallets, Accessories, Other).
 - **Step 2: Item Details** (Name, Brand, Model, Color, Description, Image Upload with local instant preview).
 - **Step 3: Location Mapping** (Area, City, landmark selector, and visual coordinates picker).
 - **Step 4: Date & Time** (Exact timestamp selector).
@@ -117,23 +102,18 @@ flowchart LR
 ### 6. 🤝 Safe Public Handover Coordination
 - Built-in safe meetup messenger for verified claimants and finders.
 - Pre-populated public safety guidelines (meet in daylight, police stations, public transit hubs).
-- Dual-party completion handshake: marks the item officially **RETURNED** / **REUNITED**.
+- Dual-party completion handshake: marks the item officially **RETURNED**.
 
-### 7. 🐾 Dedicated Pet Recovery Hub (`/pets`)
-- Tailored fields: Breed, Species, Age, Gender, Collar/Tag info, Microchip status.
-- Urgent emergency badge toggles for quick community mobilization.
-- Concludes with the celebratory 🐾 **REUNITED** status.
-
-### 8. 🔎 Mystery Items Crowd-Sourcing (`/mystery-items`)
+### 7. 🔎 Mystery Items Crowd-Sourcing (`/mystery-items`)
 - Dedicated portal for unidentified, rare, or cryptic discovered objects.
 - Community guessing, discussions, and upvoting to help finders identify mystery belongings.
 
-### 9. 🛡️ Comprehensive Admin & Moderation Console (`/admin`)
+### 8. 🛡️ Comprehensive Admin & Moderation Console (`/admin`)
 - Platform-wide statistics and activity monitoring.
 - Report moderation queue (Approve, Flag, Suspend, Edit).
 - User management and community safety enforcement.
 
-### 10. 🎨 UI/UX Excellence & Accessibility
+### 9. 🎨 UI/UX Excellence & Accessibility
 - **Full Dark & Light Mode** with persistent preference detection.
 - **Responsive design** optimized for smartphones, tablets, and wide desktop displays.
 - **Glassmorphism cards**, subtle transitions, accessible contrast ratios, and complete empty states.
@@ -207,7 +187,7 @@ lost-and-found-hub/
 │   │   ├── ReportFound.jsx       # 7-step Found Item wizard
 │   │   ├── ItemDetail.jsx        # Detail view with embedded trail, verification, and chat
 │   │   ├── MissingTrailPage.jsx  # Dedicated trail view wrapper
-│   │   ├── Pets.jsx              # Dedicated Pet recovery hub
+│   │   ├── CampusMap.jsx         # Campus map with building report pins
 │   │   ├── MysteryItems.jsx      # Crowd-sourced mystery items portal
 │   │   ├── Dashboard.jsx         # User overview, reputation scores, active trails
 │   │   ├── MyReports.jsx         # User report management console
@@ -244,7 +224,7 @@ lost-and-found-hub/
 | **`/trail/:id`** | ❌ | Dedicated Missing Trail view tracking the item's journey |
 | **`/report-lost`** | ❌ | 7-Step guided wizard for reporting a lost item with private verification |
 | **`/report-found`** | ❌ | 7-Step guided wizard for reporting a discovered item |
-| **`/pets`** | ❌ | Specialized Pet Recovery hub with emergency filters & animal profiles |
+| **`/map`** | ❌ | Campus map showing reports by building |
 | **`/mystery-items`** | ❌ | Mystery items portal with community guessing and upvoting |
 | **`/how-it-works`** | ❌ | Interactive walkthrough of the 7 recovery phases |
 | **`/about`** | ❌ | Mission statement, community safety rules, and platform philosophy |

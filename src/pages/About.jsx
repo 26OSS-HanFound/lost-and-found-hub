@@ -18,7 +18,7 @@ export const About = () => {
       </div>
 
       <div className="prose dark:prose-invert max-w-none space-y-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8 shadow-sm space-y-4">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-brand-500" /> Our Mission & Vision
           </h2>
@@ -31,7 +31,7 @@ export const About = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-2">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm space-y-2">
             <GitCommit className="w-8 h-8 text-brand-500 mb-2" />
             <h3 className="text-base font-bold text-slate-900 dark:text-white">1. Missing Trail Journey</h3>
             <p className="text-xs text-slate-500">
@@ -39,8 +39,8 @@ export const About = () => {
             </p>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-2">
-            <Lock className="w-8 h-8 text-blue-500 mb-2" />
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm space-y-2">
+            <Lock className="w-8 h-8 text-brand-500 mb-2" />
             <h3 className="text-base font-bold text-slate-900 dark:text-white">2. Private Ownership Verification</h3>
             <p className="text-xs text-slate-500">
               Protects item owners from fraudulent claims by enforcing secret identifying detail checks before safe handovers can be arranged.
@@ -52,7 +52,7 @@ export const About = () => {
       <div className="text-center pt-4">
         <Link
           to="/explore"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-brand-600 text-white font-bold text-xs shadow-lg shadow-brand-500/20 hover:bg-brand-700 transition-colors"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-brand-600 text-white font-bold text-xs shadow-sm hover:bg-brand-700 transition-colors"
         >
           <Compass className="w-4 h-4" /> Explore Recovery Network
         </Link>

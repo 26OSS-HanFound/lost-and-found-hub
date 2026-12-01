@@ -10,7 +10,6 @@ import {
   Smartphone,
   FileText,
   ShoppingBag,
-  Dog,
   Laptop,
   Key,
   CreditCard,
@@ -66,7 +65,6 @@ export const ReportLostWizard = () => {
     phone: Smartphone,
     document: FileText,
     bag: ShoppingBag,
-    pet: Dog,
     electronics: Laptop,
     keys: Key,
     wallet: CreditCard,
@@ -179,23 +177,23 @@ export const ReportLostWizard = () => {
       <div className="mb-8">
         <div className="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
           <span>Step {currentStep} of 7</span>
-          <span className="text-red-600 dark:text-red-400 font-extrabold uppercase tracking-wider">
-            🔴 Create Lost Item Report
+          <span className="text-brand-600 dark:text-brand-400 font-extrabold uppercase tracking-wider">
+            Create Lost Item Report
           </span>
         </div>
 
         <div className="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-red-500 to-amber-500 transition-all duration-300 rounded-full"
+            className="h-full bg-brand-700 dark:bg-brand-300 transition-all duration-300 rounded-full"
             style={{ width: `${(currentStep / 7) * 100}%` }}
           />
         </div>
       </div>
 
       {/* Main Wizard Form Card */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8 shadow-md">
         {validationError && (
-          <div className="mb-6 p-4 rounded-2xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs font-semibold flex items-center gap-2">
+          <div className="mb-6 p-4 rounded-lg bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs font-semibold flex items-center gap-2">
             <ShieldAlert className="w-5 h-5 shrink-0" />
             <span>{validationError}</span>
           </div>
@@ -223,15 +221,15 @@ export const ReportLostWizard = () => {
                     key={cat.id}
                     type="button"
                     onClick={() => setCategory(cat.id)}
-                    className={`p-4 rounded-2xl border text-left transition-all flex flex-col justify-between space-y-3 ${
+                    className={`p-4 rounded-lg border text-left transition-all flex flex-col justify-between space-y-3 ${
                       isSelected
-                        ? 'bg-red-50 dark:bg-red-950/60 border-red-500 text-red-700 dark:text-red-300 ring-2 ring-red-500/20 shadow-md'
+                        ? 'bg-brand-50 dark:bg-brand-950/60 border-brand-500 text-brand-700 dark:text-brand-300 ring-2 ring-brand-500/20 shadow-md'
                         : 'bg-slate-50/50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
                   >
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center ${
-                        isSelected ? 'bg-red-500 text-white' : 'bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                        isSelected ? 'bg-brand-500 text-white' : 'bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                       }`}
                     >
                       <IconComp className="w-5 h-5" />
@@ -263,7 +261,7 @@ export const ReportLostWizard = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. iPhone 15 Pro, Milo Golden Retriever, Leather Wallet"
-                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
@@ -322,22 +320,22 @@ export const ReportLostWizard = () => {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe visible features, cover/case type, stickers, or condition..."
-                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1">
-                <Camera className="w-4 h-4 text-red-500" /> Item Photo (Upload or Preview)
+                <Camera className="w-4 h-4 text-brand-500" /> Item Photo (Upload or Preview)
               </label>
               <input
                 type="file"
                 accept="image/*"
                 onChange={handleImageChange}
-                className="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-red-50 file:text-red-700 dark:file:bg-red-950 dark:file:text-red-300 hover:file:bg-red-100"
+                className="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 dark:file:bg-brand-950 dark:file:text-brand-300 hover:file:bg-brand-100"
               />
               {image && (
-                <div className="mt-3 h-32 w-32 rounded-2xl overflow-hidden border-2 border-red-400">
+                <div className="mt-3 h-32 w-32 rounded-lg overflow-hidden border-2 border-brand-400">
                   <img src={image} alt="Preview" className="w-full h-full object-cover" />
                 </div>
               )}
@@ -363,7 +361,7 @@ export const ReportLostWizard = () => {
                 <select
                   value={building}
                   onChange={(e) => setBuilding(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
                 >
                   <option value="">Select a building</option>
                   {BUILDINGS.map((b) => (
@@ -383,15 +381,15 @@ export const ReportLostWizard = () => {
                   value={area}
                   onChange={(e) => setArea(e.target.value)}
                   placeholder="e.g. 3F Lounge, Room 305"
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
                 />
               </div>
             </div>
 
             {/* Map Location Selector Mock */}
-            <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-2">
+            <div className="p-4 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-2">
               <div className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300">
-                <MapPin className="w-4 h-4 text-red-500" /> Map Location Visualizer Pin
+                <MapPin className="w-4 h-4 text-brand-500" /> Map Location Visualizer Pin
               </div>
               <p className="text-[11px] text-slate-500">
                 Coordinates auto-calibrated to {city || 'campus'} ({area || 'Central Area'}).
@@ -410,7 +408,7 @@ export const ReportLostWizard = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1">
-                  <Calendar className="w-4 h-4 text-red-500" /> Date Lost *
+                  <Calendar className="w-4 h-4 text-brand-500" /> Date Lost *
                 </label>
                 <input
                   type="date"
@@ -422,7 +420,7 @@ export const ReportLostWizard = () => {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1">
-                  <Clock className="w-4 h-4 text-red-500" /> Approx Time *
+                  <Clock className="w-4 h-4 text-brand-500" /> Approx Time *
                 </label>
                 <input
                   type="text"
@@ -439,9 +437,9 @@ export const ReportLostWizard = () => {
         {/* STEP 5: PRIVATE VERIFICATION DETAIL */}
         {currentStep === 5 && (
           <div className="space-y-4 animate-fade-in">
-            <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 space-y-1">
+            <div className="p-4 rounded-lg bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800/60 text-brand-900 dark:text-brand-200 space-y-1">
               <h4 className="text-xs font-bold flex items-center gap-1.5">
-                <Lock className="w-4 h-4 text-amber-600" /> Signature Feature: Private Ownership Detail
+                <Lock className="w-4 h-4 text-brand-600" /> Signature Feature: Private Ownership Detail
               </h4>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 Add one secret detail that only you as the legitimate owner would know. This value is <strong>NEVER displayed publicly</strong> and will be required during ownership claim verification.
@@ -457,7 +455,7 @@ export const ReportLostWizard = () => {
                 value={privateDetail}
                 onChange={(e) => setPrivateDetail(e.target.value)}
                 placeholder="e.g. Tiny crack near back camera lens, specific lock screen wallpaper..."
-                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-red-500"
+                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
               />
             </div>
           </div>
@@ -483,7 +481,7 @@ export const ReportLostWizard = () => {
                 type="checkbox"
                 checked={anonymous}
                 onChange={(e) => setAnonymous(e.target.checked)}
-                className="w-4 h-4 text-red-600 rounded focus:ring-red-500"
+                className="w-4 h-4 text-brand-600 rounded focus:ring-brand-500"
               />
             </div>
 
@@ -546,10 +544,10 @@ export const ReportLostWizard = () => {
               </p>
             </div>
 
-            <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 space-y-3">
+            <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-lg p-5 space-y-3">
               <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
-                <span className="text-xs font-bold text-red-600 dark:text-red-400 uppercase tracking-wider">
-                  🔴 Lost Report Summary
+                <span className="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
+                  Lost Report Summary
                 </span>
                 <span className="text-xs font-mono text-slate-400">Category: {category}</span>
               </div>
@@ -569,7 +567,7 @@ export const ReportLostWizard = () => {
                 </div>
                 <div>
                   <span className="text-slate-400 block">Private Secret Set:</span>
-                  <strong className="text-emerald-600 dark:text-emerald-400 font-bold">Encrypted / Saved</strong>
+                  <strong className="text-brand-600 dark:text-brand-400 font-bold">Encrypted / Saved</strong>
                 </div>
               </div>
 
@@ -585,7 +583,7 @@ export const ReportLostWizard = () => {
               onClick={handleSubmit}
               variant="primary"
               size="lg"
-              className="w-full bg-red-600 hover:bg-red-700 text-white shadow-xl shadow-red-500/25"
+              className="w-full bg-brand-600 hover:bg-brand-700 text-white shadow-md"
             >
               Publish Lost Report & Launch Missing Trail
             </Button>
@@ -605,7 +603,7 @@ export const ReportLostWizard = () => {
           </Button>
 
           {currentStep < 7 && (
-            <Button type="button" variant="primary" onClick={handleNext} className="bg-red-600 hover:bg-red-700">
+            <Button type="button" variant="primary" onClick={handleNext} className="bg-brand-600 hover:bg-brand-700">
               Next Step
             </Button>
           )}

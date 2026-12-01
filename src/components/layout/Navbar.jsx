@@ -38,7 +38,7 @@ export const Navbar = () => {
           
           {/* Logo & Tagline */}
           <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-brand-500/25 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-lg bg-brand-700 flex items-center justify-center text-white">
               <Search className="w-5 h-5" />
             </div>
             <div>
@@ -73,7 +73,7 @@ export const Navbar = () => {
                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
-              <MapIcon className="w-4 h-4 text-emerald-500" />
+              <MapIcon className="w-4 h-4 text-brand-500" />
               Map
             </Link>
 
@@ -85,7 +85,7 @@ export const Navbar = () => {
                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
-              <HelpCircle className="w-4 h-4 text-purple-500" />
+              <HelpCircle className="w-4 h-4 text-brand-500" />
               Mystery Items
             </Link>
 
@@ -97,7 +97,7 @@ export const Navbar = () => {
                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
-              <Sparkles className="w-4 h-4 text-indigo-500" />
+              <Sparkles className="w-4 h-4 text-brand-500" />
               How It Works
             </Link>
 
@@ -106,7 +106,7 @@ export const Navbar = () => {
             {/* Quick Action CTAs */}
             <Link
               to="/report-lost"
-              className="px-3.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 dark:bg-red-950/60 dark:hover:bg-red-900/60 text-red-600 dark:text-red-300 border border-red-200 dark:border-red-800/60 font-semibold flex items-center gap-1.5 transition-all text-xs shadow-sm active:scale-95"
+              className="px-3.5 py-1.5 rounded-lg bg-brand-700 hover:bg-brand-800 dark:bg-brand-200 dark:hover:bg-brand-100 text-white dark:text-brand-950 text-xs font-semibold flex items-center gap-1.5 transition-colors"
             >
               <PlusCircle className="w-4 h-4" />
               Report Lost
@@ -114,7 +114,7 @@ export const Navbar = () => {
 
             <Link
               to="/report-found"
-              className="px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 text-emerald-600 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 font-semibold flex items-center gap-1.5 transition-all text-xs shadow-sm active:scale-95"
+              className="px-3.5 py-1.5 rounded-lg bg-white hover:bg-brand-50 dark:bg-transparent dark:hover:bg-brand-950/60 text-brand-700 dark:text-brand-200 border border-brand-200 dark:border-brand-700 text-xs font-semibold flex items-center gap-1.5 transition-colors"
             >
               <CheckCircle className="w-4 h-4" />
               Report Found
@@ -158,7 +158,7 @@ export const Navbar = () => {
 
                 {profileDropdownOpen && (
                   <div
-                    className="absolute right-0 mt-2 w-56 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 py-2 z-50 animate-slide-up"
+                    className="absolute right-0 mt-2 w-56 bg-white dark:bg-slate-900 rounded-lg shadow-md border border-slate-200 dark:border-slate-800 py-2 z-50 animate-slide-up"
                     onClick={() => setProfileDropdownOpen(false)}
                   >
                     <div className="px-4 py-2 border-b border-slate-100 dark:border-slate-800">
@@ -185,14 +185,14 @@ export const Navbar = () => {
                       to="/my-reports"
                       className="px-4 py-2.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 flex items-center gap-2"
                     >
-                      <Search className="w-4 h-4 text-indigo-500" />
+                      <Search className="w-4 h-4 text-brand-500" />
                       My Reports
                     </Link>
 
                     {isAdmin && (
                       <Link
                         to="/admin"
-                        className="px-4 py-2.5 text-xs font-medium text-purple-600 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-950/50 flex items-center gap-2"
+                        className="px-4 py-2.5 text-xs font-medium text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-950/50 flex items-center gap-2"
                       >
                         <Shield className="w-4 h-4" />
                         Admin Panel
@@ -206,7 +206,7 @@ export const Navbar = () => {
                         logout();
                         navigate('/');
                       }}
-                      className="w-full text-left px-4 py-2.5 text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 flex items-center gap-2"
+                      className="w-full text-left px-4 py-2.5 text-xs font-medium text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-950/50 flex items-center gap-2"
                     >
                       <LogOut className="w-4 h-4" />
                       Sign Out
@@ -224,7 +224,7 @@ export const Navbar = () => {
                 </Link>
                 <Link
                   to="/register"
-                  className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-500/20 transition-all"
+                  className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-md transition-all"
                 >
                   Sign Up
                 </Link>
@@ -249,16 +249,16 @@ export const Navbar = () => {
             <Link
               to="/report-lost"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-4 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-300 font-bold text-center text-xs border border-red-200 dark:border-red-800/60"
+              className="px-4 py-2.5 rounded-lg bg-brand-700 dark:bg-brand-200 text-white dark:text-brand-950 font-bold text-center text-xs"
             >
-              🔴 Report Lost
+              Report Lost
             </Link>
             <Link
               to="/report-found"
               onClick={() => setMobileMenuOpen(false)}
-              className="px-4 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-300 font-bold text-center text-xs border border-emerald-200 dark:border-emerald-800/60"
+              className="px-4 py-2.5 rounded-lg bg-white dark:bg-transparent text-brand-700 dark:text-brand-200 font-bold text-center text-xs border border-brand-200 dark:border-brand-700"
             >
-              🟢 Report Found
+              Report Found
             </Link>
           </div>
 
@@ -277,7 +277,7 @@ export const Navbar = () => {
               onClick={() => setMobileMenuOpen(false)}
               className="px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2"
             >
-              <MapIcon className="w-4 h-4 text-emerald-500" />
+              <MapIcon className="w-4 h-4 text-brand-500" />
               Campus Map
             </Link>
 
@@ -286,7 +286,7 @@ export const Navbar = () => {
               onClick={() => setMobileMenuOpen(false)}
               className="px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2"
             >
-              <HelpCircle className="w-4 h-4 text-purple-500" />
+              <HelpCircle className="w-4 h-4 text-brand-500" />
               Mystery Items
             </Link>
 
@@ -295,7 +295,7 @@ export const Navbar = () => {
               onClick={() => setMobileMenuOpen(false)}
               className="px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2"
             >
-              <Sparkles className="w-4 h-4 text-indigo-500" />
+              <Sparkles className="w-4 h-4 text-brand-500" />
               How It Works
             </Link>
 
@@ -315,14 +315,14 @@ export const Navbar = () => {
                   onClick={() => setMobileMenuOpen(false)}
                   className="px-3 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2"
                 >
-                  <Search className="w-4 h-4 text-indigo-500" />
+                  <Search className="w-4 h-4 text-brand-500" />
                   My Reports
                 </Link>
                 {isAdmin && (
                   <Link
                     to="/admin"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="px-3 py-2 rounded-xl text-purple-600 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-950/50 flex items-center gap-2"
+                    className="px-3 py-2 rounded-xl text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-950/50 flex items-center gap-2"
                   >
                     <Shield className="w-4 h-4" />
                     Admin Panel
@@ -334,7 +334,7 @@ export const Navbar = () => {
                     setMobileMenuOpen(false);
                     navigate('/');
                   }}
-                  className="w-full text-left px-3 py-2 rounded-xl text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 flex items-center gap-2"
+                  className="w-full text-left px-3 py-2 rounded-xl text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-950/50 flex items-center gap-2"
                 >
                   <LogOut className="w-4 h-4" />
                   Sign Out

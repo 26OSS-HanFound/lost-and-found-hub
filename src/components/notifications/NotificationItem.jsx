@@ -9,19 +9,19 @@ export const NotificationItem = ({ notification, onMarkRead, onClear }) => {
   const getIcon = (type) => {
     switch (type) {
       case 'sighting':
-        return <Eye className="w-4 h-4 text-amber-500" />;
+        return <Eye className="w-4 h-4 text-brand-500" />;
       case 'match':
-        return <Sparkles className="w-4 h-4 text-purple-500" />;
+        return <Sparkles className="w-4 h-4 text-brand-500" />;
       case 'returned':
-        return <CheckCheck className="w-4 h-4 text-emerald-500" />;
+        return <CheckCheck className="w-4 h-4 text-brand-500" />;
       default:
-        return <Info className="w-4 h-4 text-blue-500" />;
+        return <Info className="w-4 h-4 text-brand-500" />;
     }
   };
 
   return (
     <div
-      className={`p-4 rounded-2xl border transition-all flex items-start justify-between gap-3 ${
+      className={`p-4 rounded-lg border transition-all flex items-start justify-between gap-3 ${
         notification.read
           ? 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 opacity-80'
           : 'bg-brand-50/60 dark:bg-brand-950/40 border-brand-200 dark:border-brand-800 shadow-sm'

@@ -43,7 +43,7 @@ export const AdminDashboard = () => {
   const lostCount = reports.filter((r) => r.type === 'lost').length;
   const foundCount = reports.filter((r) => r.type === 'found').length;
   const spottedCount = reports.filter((r) => r.status === 'spotted').length;
-  const returnedCount = reports.filter((r) => r.status === 'returned' || r.status === 'reunited').length;
+  const returnedCount = reports.filter((r) => r.status === 'returned').length;
   const pendingCount = reports.filter((r) => r.status === 'found' || r.flagged).length;
 
   const filteredReports = reports.filter((r) => {
@@ -79,46 +79,46 @@ export const AdminDashboard = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       
       {/* Admin Header */}
-      <div className="bg-gradient-to-r from-purple-900 via-indigo-950 to-slate-900 border border-purple-800 rounded-3xl p-8 text-white space-y-3 shadow-xl">
-        <div className="flex items-center gap-2 text-purple-300 font-bold text-xs uppercase tracking-wider">
-          <Shield className="w-5 h-5 text-purple-400" /> Administrative Moderation Portal
+      <div className="bg-brand-900 border border-brand-800 rounded-xl p-8 text-white space-y-3">
+        <div className="flex items-center gap-2 text-brand-300 font-bold text-xs uppercase tracking-wider">
+          <Shield className="w-5 h-5 text-brand-400" /> Administrative Moderation Portal
         </div>
         <h1 className="text-3xl font-extrabold tracking-tight">Platform Admin & Content Governance</h1>
-        <p className="text-xs text-purple-200 max-w-2xl leading-relaxed">
+        <p className="text-xs text-brand-200 max-w-2xl leading-relaxed">
           Review community reports, verify ownership integrity, moderate flagged submissions, and manage platform contributors.
         </p>
       </div>
 
       {/* 6 Required Admin Stats: Total, Lost, Found, Spotted, Returned, Pending */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-lg">
           <span className="text-[11px] text-slate-500 font-semibold block">Total Reports</span>
           <div className="text-2xl font-black text-slate-900 dark:text-white mt-1">{totalCount}</div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl">
-          <span className="text-[11px] text-red-500 font-semibold block">Lost Listings</span>
-          <div className="text-2xl font-black text-red-600 mt-1">{lostCount}</div>
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-lg">
+          <span className="text-[11px] text-brand-500 font-semibold block">Lost Listings</span>
+          <div className="text-2xl font-black text-brand-600 mt-1">{lostCount}</div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl">
-          <span className="text-[11px] text-emerald-500 font-semibold block">Found Items</span>
-          <div className="text-2xl font-black text-emerald-600 mt-1">{foundCount}</div>
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-lg">
+          <span className="text-[11px] text-brand-500 font-semibold block">Found Items</span>
+          <div className="text-2xl font-black text-brand-600 mt-1">{foundCount}</div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl">
-          <span className="text-[11px] text-amber-500 font-semibold block">Spotted</span>
-          <div className="text-2xl font-black text-amber-600 mt-1">{spottedCount}</div>
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-lg">
+          <span className="text-[11px] text-brand-500 font-semibold block">Spotted</span>
+          <div className="text-2xl font-black text-brand-600 mt-1">{spottedCount}</div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl">
-          <span className="text-[11px] text-blue-500 font-semibold block">Returned</span>
-          <div className="text-2xl font-black text-blue-600 mt-1">{returnedCount}</div>
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-lg">
+          <span className="text-[11px] text-brand-500 font-semibold block">Returned</span>
+          <div className="text-2xl font-black text-brand-600 mt-1">{returnedCount}</div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl">
-          <span className="text-[11px] text-purple-500 font-semibold block">Pending / Under Review</span>
-          <div className="text-2xl font-black text-purple-600 mt-1">{pendingCount}</div>
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-lg">
+          <span className="text-[11px] text-brand-500 font-semibold block">Pending / Under Review</span>
+          <div className="text-2xl font-black text-brand-600 mt-1">{pendingCount}</div>
         </div>
       </div>
 
@@ -128,7 +128,7 @@ export const AdminDashboard = () => {
           onClick={() => setActiveTab('moderation')}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
             activeTab === 'moderation'
-              ? 'bg-purple-600 text-white shadow-sm'
+              ? 'bg-brand-600 text-white shadow-sm'
               : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
           }`}
         >
@@ -139,31 +139,31 @@ export const AdminDashboard = () => {
           onClick={() => setActiveTab('flagged')}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
             activeTab === 'flagged'
-              ? 'bg-purple-600 text-white shadow-sm'
+              ? 'bg-brand-600 text-white shadow-sm'
               : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
           }`}
         >
-          <ShieldAlert className="w-4 h-4 text-amber-500" /> Review Suspicious Content ({flaggedReports.length})
+          <ShieldAlert className="w-4 h-4 text-brand-500" /> Review Suspicious Content ({flaggedReports.length})
         </button>
 
         <button
           onClick={() => setActiveTab('users')}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
             activeTab === 'users'
-              ? 'bg-purple-600 text-white shadow-sm'
+              ? 'bg-brand-600 text-white shadow-sm'
               : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
           }`}
         >
-          <Users className="w-4 h-4 text-blue-500" /> Manage Community Users ({usersList.length})
+          <Users className="w-4 h-4 text-brand-500" /> Manage Community Users ({usersList.length})
         </button>
       </div>
 
       {/* TAB 1: REPORTS MODERATION */}
       {activeTab === 'moderation' && (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm space-y-4">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <FileText className="w-5 h-5 text-purple-500" />
+              <FileText className="w-5 h-5 text-brand-500" />
               Report Moderation Queue ({filteredReports.length})
             </h3>
 
@@ -204,7 +204,7 @@ export const AdminDashboard = () => {
                 {filteredReports.map((report) => (
                   <tr key={report.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50">
                     <td className="py-3 px-3 font-mono font-bold text-slate-900 dark:text-white">
-                      <Link to={`/item/${report.id}`} className="hover:text-purple-500 underline flex items-center gap-1">
+                      <Link to={`/item/${report.id}`} className="hover:text-brand-500 underline flex items-center gap-1">
                         {report.id}
                         <ExternalLink className="w-3 h-3 text-slate-400" />
                       </Link>
@@ -214,7 +214,7 @@ export const AdminDashboard = () => {
                       <span className="text-[10px] text-slate-400 capitalize">{report.category}</span>
                     </td>
                     <td className="py-3 px-3 capitalize font-semibold">
-                      {report.type === 'lost' ? '🔴 Lost' : '🟢 Found'}
+                      {report.type === 'lost' ? 'Lost' : 'Found'}
                     </td>
                     <td className="py-3 px-3">
                       <StatusBadge status={report.status} />
@@ -229,7 +229,7 @@ export const AdminDashboard = () => {
                     <td className="py-3 px-3 text-right space-x-1">
                       <button
                         onClick={() => approveReport(report.id)}
-                        className="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-300 hover:bg-emerald-100 font-bold text-xs"
+                        className="p-1.5 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-300 hover:bg-brand-100 font-bold text-xs"
                         title="Approve Report"
                       >
                         <CheckCircle className="w-4 h-4 inline" />
@@ -237,7 +237,7 @@ export const AdminDashboard = () => {
 
                       <button
                         onClick={() => flagReport(report.id, 'Flagged by Admin for Review')}
-                        className="p-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 hover:bg-amber-100 font-bold text-xs"
+                        className="p-1.5 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-300 hover:bg-brand-100 font-bold text-xs"
                         title="Flag Suspicious"
                       >
                         <Flag className="w-4 h-4 inline" />
@@ -261,11 +261,11 @@ export const AdminDashboard = () => {
 
       {/* TAB 2: REVIEW SUSPICIOUS & FLAGGED CONTENT */}
       {activeTab === 'flagged' && (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
             <div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-amber-500" />
+                <AlertTriangle className="w-5 h-5 text-brand-500" />
                 Review Suspicious & Community Flagged Reports
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -278,11 +278,11 @@ export const AdminDashboard = () => {
             {flaggedReports.map((report) => (
               <div
                 key={report.id}
-                className="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                className="p-4 rounded-lg bg-brand-50/50 dark:bg-brand-950/20 border border-brand-200 dark:border-brand-800/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-xs text-amber-800 dark:text-amber-200">{report.id}</span>
+                    <span className="font-mono font-bold text-xs text-brand-800 dark:text-brand-200">{report.id}</span>
                     <StatusBadge status={report.status} />
                   </div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">{report.item.name}</h4>
@@ -304,7 +304,7 @@ export const AdminDashboard = () => {
 
                   <button
                     onClick={() => approveReport(report.id)}
-                    className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1"
+                    className="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center gap-1"
                   >
                     <CheckCircle className="w-3.5 h-3.5" /> Approve
                   </button>
@@ -324,11 +324,11 @@ export const AdminDashboard = () => {
 
       {/* TAB 3: USER MANAGEMENT */}
       {activeTab === 'users' && (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
             <div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Users className="w-5 h-5 text-blue-500" />
+                <Users className="w-5 h-5 text-brand-500" />
                 Community User Management
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -361,22 +361,22 @@ export const AdminDashboard = () => {
                       {user.role}
                     </td>
                     <td className="py-3 px-3">
-                      <span className="px-2 py-0.5 rounded-full bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-300 text-[10px] font-bold border border-purple-200 dark:border-purple-800">
+                      <span className="px-2 py-0.5 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-300 text-[10px] font-bold border border-brand-200 dark:border-brand-800">
                         {user.reputation}
                       </span>
                     </td>
-                    <td className="py-3 px-3 font-bold text-amber-600 dark:text-amber-400">
-                      👀 {user.sightings}
+                    <td className="py-3 px-3 font-bold text-brand-600 dark:text-brand-400">
+                      {user.sightings}
                     </td>
-                    <td className="py-3 px-3 font-bold text-emerald-600 dark:text-emerald-400">
-                      🤝 {user.returns}
+                    <td className="py-3 px-3 font-bold text-brand-600 dark:text-brand-400">
+                      {user.returns}
                     </td>
                     <td className="py-3 px-3">
                       <span
                         className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                           user.status === 'active'
-                            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200'
-                            : 'bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300 border border-red-200'
+                            ? 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300 border border-brand-200'
+                            : 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300 border border-brand-200'
                         }`}
                       >
                         {user.status}
@@ -387,8 +387,8 @@ export const AdminDashboard = () => {
                         onClick={() => toggleUserStatus(user.id)}
                         className={`px-2.5 py-1 rounded-xl font-bold text-[11px] transition-colors ${
                           user.status === 'active'
-                            ? 'bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-950 dark:text-red-300'
-                            : 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100 dark:bg-emerald-950 dark:text-emerald-300'
+                            ? 'bg-brand-50 text-brand-600 hover:bg-brand-100 dark:bg-brand-950 dark:text-brand-300'
+                            : 'bg-brand-50 text-brand-600 hover:bg-brand-100 dark:bg-brand-950 dark:text-brand-300'
                         }`}
                       >
                         {user.status === 'active' ? 'Suspend' : 'Activate'}

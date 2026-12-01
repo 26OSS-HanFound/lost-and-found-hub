@@ -5,7 +5,7 @@ import { GitCommit, Sparkles } from 'lucide-react';
 export const TrailTimeline = ({ trail = [] }) => {
   if (!trail || trail.length === 0) {
     return (
-      <div className="p-8 text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl">
+      <div className="p-8 text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
         <GitCommit className="w-8 h-8 text-slate-400 mx-auto mb-2" />
         <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
           No events recorded on this Missing Trail yet.
