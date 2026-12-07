@@ -52,9 +52,9 @@ export const Home = () => {
 
             {/* Main Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-none">
-              Lost something? <br />
+              Have you lost something? at Handong?<br />
               <span className="text-brand-700 dark:text-brand-300">
-                Help it find its way home.
+                or have you found something?
               </span>
             </h1>
 
