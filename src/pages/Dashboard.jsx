@@ -152,7 +152,7 @@ export const Dashboard = () => {
                     습득물: {m.candidateItem.item?.name} ({m.candidateItem.id})
                   </h4>
                   <p className="text-[11px] text-slate-400">
-                    Location: {m.candidateItem.location?.area}, {m.candidateItem.location?.city}
+                    Location: {[m.candidateItem.location?.area, m.candidateItem.location?.city].filter(Boolean).join(', ')}
                   </p>
                 </div>
 

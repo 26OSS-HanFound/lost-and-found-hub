@@ -224,7 +224,7 @@ export const AdminDashboard = () => {
                       <span className="text-[10px] text-slate-400">{report.reporter?.email}</span>
                     </td>
                     <td className="py-3 px-3 text-slate-500">
-                      {report.location?.area}, {report.location?.city}
+                      {[report.location?.area, report.location?.city].filter(Boolean).join(', ')}
                     </td>
                     <td className="py-3 px-3 text-right space-x-1">
                       <button
@@ -290,7 +290,7 @@ export const AdminDashboard = () => {
                     검토 이유: <strong>{report.flagReason || '소유권 요청 승인 전 확인 필요'}</strong>
                   </p>
                   <p className="text-[11px] text-slate-500">
-                    Reporter: {report.reporter?.name} • Location: {report.location?.area}, {report.location?.city}
+                    Reporter: {report.reporter?.name} • Location: {[report.location?.area, report.location?.city].filter(Boolean).join(', ')}
                   </p>
                 </div>
 

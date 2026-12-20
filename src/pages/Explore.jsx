@@ -8,6 +8,7 @@ import { MapVisualizer } from '../components/reports/MapVisualizer';
 import { SightingModal } from '../components/forms/SightingModal';
 import { EmptyState } from '../components/common/EmptyState';
 import { matchesStatusGroup } from '../constants/statuses';
+import { campusDate } from '../utils/dateFormatter';
 import { matchesColor } from '../constants/colors';
 import { LayoutGrid, List, MapPin } from 'lucide-react';
 
@@ -33,6 +34,9 @@ export const Explore = () => {
 
   // Filter & Search Logic
   const filteredReports = useMemo(() => {
+    const days = { today: 1, '3days': 3, '7days': 7, '30days': 30 }[selectedDateFilter];
+    const today = days && campusDate();
+    const firstDay = days && campusDate(days - 1);
     return reports
       .filter((report) => {
         // Type filter
@@ -50,17 +54,10 @@ export const Explore = () => {
         // Color filter
         if (!matchesColor(report.item?.color, selectedColor)) return false;
 
-        // Date Filter — 분실/습득한 날짜(report.date) 기준, 없으면 등록일
-        if (selectedDateFilter !== 'all') {
-          const reportTime = new Date(report.date || report.createdAt).getTime();
-          const now = Date.now();
-          const dayMs = 24 * 60 * 60 * 1000;
-          const diffDays = (now - reportTime) / dayMs;
-
-          if (selectedDateFilter === 'today' && diffDays > 1) return false;
-          if (selectedDateFilter === '3days' && diffDays > 3) return false;
-          if (selectedDateFilter === '7days' && diffDays > 7) return false;
-          if (selectedDateFilter === '30days' && diffDays > 30) return false;
+        // 한국 날짜 기준으로 오늘을 포함해 계산한다. 습득일 미상은 전체 기간에만 표시한다.
+        if (days) {
+          const date = report.date || (report.type === 'lost' && report.createdAt?.slice(0, 10));
+          if (!date || date < firstDay || date > today) return false;
         }
 
         // Text Search Filter

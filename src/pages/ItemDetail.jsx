@@ -178,7 +178,7 @@ const handleShare = async () => {
             </h1>
 
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal pt-1">
-              {report.item.description}
+              {report.item.description || '등록된 설명이 없습니다.'}
             </p>
           </div>
 
@@ -187,14 +187,15 @@ const handleShare = async () => {
             <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-100 dark:border-slate-800">
               <span className="text-[10px] text-slate-400 block font-semibold">장소</span>
               <strong className="text-xs text-slate-900 dark:text-white font-bold truncate block">
-                {report.location.area}, {report.location.city}
+                {[report.location.area, report.location.city].filter(Boolean).join(', ')}
               </strong>
             </div>
 
             <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-100 dark:border-slate-800">
               <span className="text-[10px] text-slate-400 block font-semibold">날짜</span>
               <strong className="text-xs text-slate-900 dark:text-white font-bold block">
-                {formatWhen(report.date)}
+                {report.type === 'found' && !report.date ? '습득일 미상' : formatWhen(report.date)}
+                {!isLost && report.time && ' · ' + report.time}
               </strong>
             </div>
 
@@ -235,7 +236,7 @@ const handleShare = async () => {
                 </Button>
               )}
 
-              {report.status !== 'verified' && !isFinished && (
+              {report.privateVerificationDetail && report.status !== 'verified' && !isFinished && (
                 <Button
                   onClick={() => setVerifyOpen(true)}
                   variant="secondary"
@@ -433,7 +434,7 @@ const handleShare = async () => {
                   </h4>
 
                   <p className="text-[11px] text-slate-500 line-clamp-1">
-                    {m.candidateItem.location?.area}, {m.candidateItem.location?.city}
+                    {[m.candidateItem.location?.area, m.candidateItem.location?.city].filter(Boolean).join(', ')}
                   </p>
 
                   {/* Score Breakdown Bars */}

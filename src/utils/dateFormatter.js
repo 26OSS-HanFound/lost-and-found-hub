@@ -1,3 +1,8 @@
+export function campusDate(daysAgo = 0) {
+  const date = new Date(Date.now() - daysAgo * 86400000);
+  return date.toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+}
+
 // 날짜 표시 유틸
 // 분실물은 "얼마나 됐는지"가 중요하므로 상대 시간 + 한국식 날짜를 함께 보여줍니다.
 // 예) "3일 전 · 12월 17일", "어제 · 12월 19일", "1년 전 · 2025년 8월 7일"

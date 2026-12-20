@@ -53,9 +53,10 @@ export const calculateMatchScore = (targetItem, candidateItem) => {
 
   // 4. Time Proximity (Weight: 15%)
   let timeScore = 0.5;
-  try {
-    const t1 = new Date(targetItem.date).getTime();
-    const t2 = new Date(candidateItem.date).getTime();
+  // 날짜 미상은 등록일이나 1970년으로 비교하지 않고 중립 점수를 유지한다.
+  const t1 = Date.parse(targetItem.date);
+  const t2 = Date.parse(candidateItem.date);
+  if (Number.isFinite(t1) && Number.isFinite(t2)) {
     const diffDays = Math.abs(t1 - t2) / (1000 * 3600 * 24);
     
     if (diffDays <= 1) timeScore = 1.0;
@@ -63,8 +64,6 @@ export const calculateMatchScore = (targetItem, candidateItem) => {
     else if (diffDays <= 7) timeScore = 0.65;
     else if (diffDays <= 14) timeScore = 0.40;
     else timeScore = 0.20;
-  } catch (e) {
-    timeScore = 0.5;
   }
   breakdown.time = Math.round(timeScore * 100);
   totalScore += timeScore * 0.15;
