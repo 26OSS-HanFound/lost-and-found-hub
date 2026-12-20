@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { HelpCircle, ThumbsUp, MessageSquare, Send } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { formatWhen } from '../../utils/dateFormatter';
 
 export const MysteryItemCard = ({ item, onAddGuess, onVoteGuess }) => {
   const [guessInput, setGuessInput] = useState('');
@@ -39,7 +40,7 @@ export const MysteryItemCard = ({ item, onAddGuess, onVoteGuess }) => {
           </p>
 
           <div className="text-[11px] text-slate-400 font-medium">
-            {item.dateFound} · {item.finderName} 님이 발견
+            {formatWhen(item.dateFound)} · {item.finderName} 님이 발견
           </div>
         </div>
       </div>

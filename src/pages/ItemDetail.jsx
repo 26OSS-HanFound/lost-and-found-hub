@@ -12,7 +12,7 @@ import { HandoverModal } from '../components/forms/HandoverModal';
 import { ShareTrailModal } from '../components/trail/ShareTrailModal';
 import { Button } from '../components/common/Button';
 import { getCategoryById } from '../constants/categories';
-import { formatDate, formatTimeAgo } from '../utils/dateFormatter';
+import { formatWhen, formatTimeAgo } from '../utils/dateFormatter';
 import { maskContactInfo } from '../utils/validators';
 import {
   MapPin,
@@ -194,7 +194,7 @@ const handleShare = async () => {
             <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-lg border border-slate-100 dark:border-slate-800">
               <span className="text-[10px] text-slate-400 block font-semibold">날짜</span>
               <strong className="text-xs text-slate-900 dark:text-white font-bold block">
-                {report.type === 'found' && !report.date ? '습득일 미상' : formatDate(report.date)}
+                {report.type === 'found' && !report.date ? '습득일 미상' : formatWhen(report.date)}
                 {!isLost && report.time && ' · ' + report.time}
               </strong>
             </div>
