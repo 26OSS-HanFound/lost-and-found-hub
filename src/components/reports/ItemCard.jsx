@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { StatusBadge } from '../common/Badge';
-import { formatDate, formatTimeAgo } from '../../utils/dateFormatter';
+import { formatWhen } from '../../utils/dateFormatter';
 import { getCategoryById } from '../../constants/categories';
 import { MapPin, Calendar, Eye, GitCommit, Sparkles } from 'lucide-react';
 
@@ -61,12 +61,9 @@ export const ItemCard = ({ report, onOpenSighting, matchScore }) => {
             <span className="truncate">{report.location.area}, {report.location.city}</span>
           </div>
 
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-              <span>{formatDate(report.date)}</span>
-            </div>
-            <span className="text-[11px] text-slate-400">{formatTimeAgo(report.createdAt)}</span>
+          <div className="flex items-center gap-1.5">
+            <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <span>{formatWhen(report.date || report.createdAt)}</span>
           </div>
         </div>
 

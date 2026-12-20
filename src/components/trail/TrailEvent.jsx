@@ -1,6 +1,6 @@
 import React from 'react';
 import { StatusBadge } from '../common/Badge';
-import { formatDate, formatTimeAgo } from '../../utils/dateFormatter';
+import { formatWhen } from '../../utils/dateFormatter';
 import {
   AlertCircle,
   Eye,
@@ -60,7 +60,7 @@ export const TrailEvent = ({ event, isLast = false }) => {
 
           <span className="text-[11px] text-slate-400 font-medium flex items-center gap-1">
             <Clock className="w-3.5 h-3.5" />
-            {formatTimeAgo(event.timestamp)} ({formatDate(event.timestamp)})
+            {formatWhen(event.timestamp)}
           </span>
         </div>
 
