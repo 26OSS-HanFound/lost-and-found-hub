@@ -70,7 +70,7 @@ export const MyReports = () => {
 
   const handleSaveEdit = (e) => {
     e.preventDefault();
-    if (!editName.trim() || !editDescription.trim() || !editBuilding) return;
+    if (!editName.trim() || (editingReport.type !== 'found' && !editDescription.trim()) || !editBuilding) return;
 
     const buildingLabel = getBuildingById(editBuilding).label;
 
@@ -87,7 +87,7 @@ export const MyReports = () => {
         building: editBuilding,
         city: buildingLabel
       },
-      editSummary: `물건 정보와 위치를 수정했습니다: ${editArea}, ${buildingLabel}`
+      editSummary: `물건 정보와 위치를 수정했습니다: ${[editArea.trim(), buildingLabel].filter(Boolean).join(', ')}`
     });
 
     setEditingReport(null);
@@ -308,11 +308,11 @@ export const MyReports = () => {
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  상세 위치 / 강의실 *
+                  상세 위치 / 강의실 {editingReport?.type === 'found' ? '(선택)' : '*'}
                 </label>
                 <input
                   type="text"
-                  required
+                  required={editingReport?.type !== 'found'}
                   value={editArea}
                   onChange={(e) => setEditArea(e.target.value)}
                   className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
@@ -322,11 +322,11 @@ export const MyReports = () => {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                물건 설명 *
+                물건 설명 {editingReport?.type === 'found' ? '(선택)' : '*'}
               </label>
               <textarea
                 rows={3}
-                required
+                required={editingReport?.type !== 'found'}
                 value={editDescription}
                 onChange={(e) => setEditDescription(e.target.value)}
                 className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"

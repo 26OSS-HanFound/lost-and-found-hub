@@ -51,20 +51,20 @@ export const ItemCard = ({ report, onOpenSighting, matchScore }) => {
       <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
         
         <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
-          {report.item.description}
+          {report.item.description || '등록된 설명이 없습니다.'}
         </p>
 
         {/* Location & Date */}
         <div className="space-y-1.5 pt-1 text-xs text-slate-500 dark:text-slate-400">
           <div className="flex items-center gap-1.5 truncate">
             <MapPin className="w-3.5 h-3.5 text-brand-500 shrink-0" />
-            <span className="truncate">{report.location.area}, {report.location.city}</span>
+            <span className="truncate">{[report.location.area, report.location.city].filter(Boolean).join(', ')}</span>
           </div>
 
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-              <span>{formatDate(report.date)}</span>
+              <span>{report.type === 'found' && !report.date ? '습득일 미상' : formatDate(report.date)}</span>
             </div>
             <span className="text-[11px] text-slate-400">{formatTimeAgo(report.createdAt)}</span>
           </div>

@@ -106,7 +106,7 @@ export const MapVisualizer = ({ reports = [], onOpenSighting }) => {
                 className={`absolute transform -translate-x-1/2 -translate-y-1/2 p-2 rounded-full shadow-sm ring-4 transition-all duration-300 hover:scale-125 z-20 group ${getPinColor(
                   report.status
                 )}`}
-                title={`${report.item.name} (${report.location.area})`}
+                title={`${report.item.name} (${report.location.area || report.location.city})`}
               >
                 <MapPin className="w-5 h-5 animate-bounce-slow" />
                 {/* Tooltip on hover */}
@@ -134,7 +134,7 @@ export const MapVisualizer = ({ reports = [], onOpenSighting }) => {
                     <span className="text-[10px] text-slate-400 font-mono">{selectedReport.id}</span>
                   </div>
                   <h4 className="text-sm font-bold text-white">{selectedReport.item.name}</h4>
-                  <p className="text-xs text-slate-300 line-clamp-1">{selectedReport.location.area}, {selectedReport.location.city}</p>
+                  <p className="text-xs text-slate-300 line-clamp-1">{[selectedReport.location.area, selectedReport.location.city].filter(Boolean).join(', ')}</p>
                 </div>
               </div>
 

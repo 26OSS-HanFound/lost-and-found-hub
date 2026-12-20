@@ -1,3 +1,8 @@
+export function campusDate(daysAgo = 0) {
+  const date = new Date(Date.now() - daysAgo * 86400000);
+  return date.toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+}
+
 export const formatDate = (dateString) => {
   if (!dateString) return 'N/A';
   try {

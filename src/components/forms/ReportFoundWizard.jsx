@@ -5,28 +5,36 @@ import { useAuth } from '../../context/AuthContext';
 import { CATEGORIES } from '../../constants/categories';
 import { BUILDINGS, getBuildingById } from '../../constants/locations';
 import { COLORS } from '../../constants/colors';
+import { campusDate } from '../../utils/dateFormatter';
 import { Button } from '../common/Button';
-import {
-  Smartphone,
-  FileText,
-  ShoppingBag,
-  Laptop,
-  Key,
-  CreditCard,
-  Watch,
-  HelpCircle,
-  Box,
-  MapPin,
-  Calendar,
-  Clock,
-  User,
-  CheckCircle,
-  ArrowRight,
-  ArrowLeft,
-  Camera,
-  ShieldCheck,
-  CheckCircle2
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
+
+const inputStyle = 'mt-1.5 block w-full min-w-0 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2.5 text-base font-normal focus:ring-2 focus:ring-brand-500';
+const summaryStyle = 'cursor-pointer py-2 text-sm font-semibold text-brand-700 dark:text-brand-200';
+const steps = ['물건 정보', '장소와 시간', '확인 및 등록'];
+
+function Choices({ title, options, value, onChange }) {
+  return (
+    <fieldset>
+      <legend className="mb-2 font-semibold">{title}</legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map(option => (
+          <button
+            key={option}
+            type="button"
+            aria-pressed={value === option}
+            onClick={() => onChange(option)}
+            className={value === option
+              ? 'rounded-xl border border-brand-700 bg-brand-700 px-3 py-2.5 font-semibold text-white'
+              : 'rounded-xl border border-slate-300 px-3 py-2.5 hover:border-brand-500 dark:border-slate-600'}
+          >
+            {option}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
 
 const placeSearchCache = new Map();
 
@@ -38,7 +46,7 @@ export const ReportFoundWizard = () => {
   const [currentStep, setCurrentStep] = useState(1);
 
   // Form State
-  const [category, setCategory] = useState('wallet');
+  const [category, setCategory] = useState('');
   const [name, setName] = useState('');
   const [brand, setBrand] = useState('');
   const [model, setModel] = useState('');
@@ -56,29 +64,22 @@ export const ReportFoundWizard = () => {
   const [placeSearchError, setPlaceSearchError] = useState('');
   const [selectedPlace, setSelectedPlace] = useState(null);
   const lastPlaceRequestAt = useRef(0);
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
-  const [time, setTime] = useState('11:00 AM');
-
+  const [dateChoice, setDateChoice] = useState('오늘');
+  const [customDate, setCustomDate] = useState('');
+  const [timeChoice, setTimeChoice] = useState('');
+  const [customTime, setCustomTime] = useState('');
+  const today = campusDate();
+  const date = { '오늘': today, '어제': campusDate(1), '직접 선택': customDate, '기억 안 남': null }[dateChoice];
+  const time = timeChoice === '직접 입력' ? customTime : (timeChoice === '기억 안 남' ? null : timeChoice || null);
+  const heading = useRef(null);
   const [privateDetail, setPrivateDetail] = useState('');
 
-  const [reporterName, setReporterName] = useState(currentUser ? currentUser.name : '');
-  const [reporterEmail, setReporterEmail] = useState(currentUser ? currentUser.email : '');
-  const [reporterPhone, setReporterPhone] = useState(currentUser ? currentUser.phone : '');
+  const [reporterName, setReporterName] = useState(currentUser?.name || '');
+  const [reporterEmail, setReporterEmail] = useState(currentUser?.email || '');
+  const [reporterPhone, setReporterPhone] = useState(currentUser?.phone || '');
   const [anonymous, setAnonymous] = useState(false);
 
   const [validationError, setValidationError] = useState('');
-
-  const categoryIcons = {
-    phone: Smartphone,
-    document: FileText,
-    bag: ShoppingBag,
-    electronics: Laptop,
-    keys: Key,
-    wallet: CreditCard,
-    accessories: Watch,
-    mystery: HelpCircle,
-    other: Box
-  };
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
@@ -164,46 +165,26 @@ export const ReportFoundWizard = () => {
     setPlaceSearchError('');
   };
 
-  const validateCurrentStep = () => {
+  const move = (step) => {
     setValidationError('');
-
-    if (currentStep === 1) {
-      if (!category) {
-        setValidationError('카테고리를 선택해 주세요.');
-        return false;
-      }
-    } else if (currentStep === 2) {
-      if (!name.trim()) {
-        setValidationError('물건 이름을 입력해 주세요.');
-        return false;
-      }
-      if (!description.trim()) {
-        setValidationError('물건 설명을 입력해 주세요.');
-        return false;
-      }
-    } else if (currentStep === 3) {
-      if (!building || !area.trim()) {
-        setValidationError('건물과 상세 위치를 입력해 주세요.');
-        return false;
-      }
-    } else if (currentStep === 4) {
-      if (!date) {
-        setValidationError('주운 날짜를 입력해 주세요.');
-        return false;
-      }
-    }
-    return true;
+    setCurrentStep(step);
+    requestAnimationFrame(() => heading.current?.focus());
   };
 
   const handleNext = () => {
-    if (validateCurrentStep()) {
-      setCurrentStep((prev) => Math.min(prev + 1, 7));
+    if (currentStep === 1) {
+      if (!name.trim()) return setValidationError('물건 이름을 입력해 주세요.');
+      if (!category) return setValidationError('카테고리를 선택해 주세요.');
+    } else {
+      if (!building) return setValidationError('건물을 선택해 주세요.');
+      if (dateChoice === '직접 선택' && (!date || date > today)) {
+        return setValidationError('오늘까지의 날짜를 선택하거나 기억 안 남을 눌러 주세요.');
+      }
+      if (timeChoice === '직접 입력' && !time) {
+        return setValidationError('시간을 입력하거나 기억 안 남을 눌러 주세요.');
+      }
     }
-  };
-
-  const handlePrev = () => {
-    setValidationError('');
-    setCurrentStep((prev) => Math.max(prev - 1, 1));
+    move(currentStep + 1);
   };
 
   const handleSubmit = (e) => {
@@ -213,15 +194,15 @@ export const ReportFoundWizard = () => {
       type: 'found',
       category,
       item: {
-        name,
+        name: name.trim(),
         brand,
         model,
         color,
         description,
-        image: image || 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80'
+        image: image || '/no-item-photo.svg'
       },
       location: {
-        area,
+        area: area.trim(),
         building,
         city,
         latitude: selectedPlace?.latitude ?? null,
@@ -234,9 +215,9 @@ export const ReportFoundWizard = () => {
       },
       date,
       time,
-      privateVerificationDetail: privateDetail || '습득자가 입력한 확인 정보',
+      privateVerificationDetail: privateDetail.trim(),
       reporter: {
-        name: anonymous ? '익명 습득자' : reporterName,
+        name: anonymous ? '익명 습득자' : reporterName.trim() || '습득자',
         email: anonymous ? 'protected@lafhub.org' : reporterEmail,
         phone: anonymous ? '' : reporterPhone,
         anonymous
@@ -248,488 +229,204 @@ export const ReportFoundWizard = () => {
   };
 
   return (
-    <div className="max-w-3xl mx-auto my-8 px-4">
-      
-      {/* Wizard Progress Bar */}
-      <div className="mb-8">
-        <div className="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
-          <span>{currentStep} / 7단계</span>
-          <span className="text-brand-600 dark:text-brand-400 font-extrabold uppercase tracking-wider">
-            습득물 등록
+    <div className="mx-auto max-w-2xl px-4 py-3 text-sm text-slate-800 dark:text-slate-100">
+      <div className="mb-5 flex justify-between text-xs font-semibold">
+        {steps.map((step, i) => (
+          <span key={step} aria-current={currentStep === i + 1 ? 'step' : undefined}
+            className={i < currentStep ? 'text-brand-700 dark:text-brand-200' : 'text-slate-500 dark:text-slate-400'}>
+            {i + 1}. {step}
           </span>
-        </div>
-
-        <div className="h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-          <div
-            className="h-full bg-brand-700 dark:bg-brand-300 transition-all duration-300 rounded-full"
-            style={{ width: `${(currentStep / 7) * 100}%` }}
-          />
-        </div>
+        ))}
       </div>
-
-      {/* Main Wizard Form Card */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8 shadow-md">
-        {validationError && (
-          <div className="mb-6 p-4 rounded-lg bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs font-semibold">
-            {validationError}
-          </div>
-        )}
-
-        {/* STEP 1: CATEGORY */}
-        {currentStep === 1 && (
-          <div className="space-y-6 animate-fade-in">
-            <div>
-              <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-                카테고리 선택
-              </h2>
-              <p className="text-xs text-slate-500 mt-1">
-                주운 물건의 종류를 골라 주세요.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {CATEGORIES.map((cat) => {
-                const IconComp = categoryIcons[cat.id] || Box;
-                const isSelected = category === cat.id;
-
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setCategory(cat.id)}
-                    className={`p-4 rounded-lg border text-left transition-all flex flex-col justify-between space-y-3 ${
-                      isSelected
-                        ? 'bg-brand-50 dark:bg-brand-950/60 border-brand-500 text-brand-700 dark:text-brand-300 ring-2 ring-brand-500/20 shadow-md'
-                        : 'bg-slate-50/50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                    }`}
-                  >
-                    <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center ${
-                        isSelected ? 'bg-brand-500 text-white' : 'bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300'
-                      }`}
-                    >
-                      <IconComp className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h4 className="text-xs font-bold">{cat.label}</h4>
-                      <p className="text-[10px] text-slate-400 line-clamp-1">{cat.description}</p>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* STEP 2: DETAILS */}
-        {currentStep === 2 && (
-          <div className="space-y-4 animate-fade-in">
-            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-              물건 정보
-            </h2>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                물건 이름 *
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8 dark:border-slate-700 dark:bg-slate-900">
+        <h1 ref={heading} tabIndex={-1} className="scroll-mt-24 text-xl font-extrabold outline-none">
+          습득물 등록 <span className="text-sm text-brand-700 dark:text-brand-200">{currentStep} / 3단계</span>
+        </h1>
+        <div key={currentStep} className="mt-5 space-y-5" onChange={() => setValidationError('')}>
+          {currentStep === 1 && (
+            <>
+              <p>물건 이름과 카테고리만 입력해도 다음으로 넘어갈 수 있어요.</p>
+              <label className="block font-semibold">물건 이름 *
+                <input aria-required="true" className={inputStyle} value={name} onChange={e => setName(e.target.value)} placeholder="예: 검은색 무선 이어폰" />
               </label>
-              <input
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="예: 검정 가죽 지갑, 갤럭시 휴대폰, 열쇠고리"
-                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  브랜드
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="font-semibold">카테고리 *
+                  <select aria-required="true" className={inputStyle} value={category} onChange={e => setCategory(e.target.value)}>
+                    <option value="">카테고리 선택</option>
+                    {CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
+                  </select>
                 </label>
-                <input
-                  type="text"
-                  value={brand}
-                  onChange={(e) => setBrand(e.target.value)}
-                  placeholder="예: 무인양품"
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  모델
+                <label className="font-semibold">색상 (선택)
+                  <select className={inputStyle} value={color} onChange={e => setColor(e.target.value)}>
+                    <option value="">색상 선택</option>
+                    {COLORS.map(c => <option key={c.id} value={c.label}>{c.label}</option>)}
+                  </select>
                 </label>
-                <input
-                  type="text"
-                  value={model}
-                  onChange={(e) => setModel(e.target.value)}
-                  placeholder="예: 반지갑"
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
-                />
               </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  색상
-                </label>
-                <select
-                  value={color}
-                  onChange={(e) => setColor(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
-                >
-                  <option value="">색상 선택</option>
-                  {COLORS.map((c) => (
-                    <option key={c.id} value={c.label}>
-                      {c.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                물건 설명 *
+              <label className="block font-semibold">사진 첨부 (선택)
+                <input className="mt-2 block w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-4 file:py-3 file:text-brand-700" type="file" accept="image/*" onChange={handleImageChange} />
               </label>
-              <textarea
-                rows={4}
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder="어디에 보관 중인지, 겉으로 보이는 특징을 적어 주세요..."
-                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1">
-                <Camera className="w-4 h-4 text-brand-500" /> 물건 사진
-              </label>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handleImageChange}
-                className="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 dark:file:bg-brand-950 dark:file:text-brand-300 hover:file:bg-brand-100"
-              />
-              {image && (
-                <div className="mt-3 h-32 w-32 rounded-lg overflow-hidden border-2 border-brand-400">
-                  <img src={image} alt="미리보기" className="w-full h-full object-cover" />
+              {image && <img src={image} alt="첨부 사진 미리보기" className="h-28 rounded-xl" />}
+              <details>
+                <summary className={summaryStyle}>브랜드, 모델, 설명 추가 (선택)</summary>
+                <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                  <label>브랜드<input className={inputStyle} value={brand} onChange={e => setBrand(e.target.value)} /></label>
+                  <label>모델<input className={inputStyle} value={model} onChange={e => setModel(e.target.value)} /></label>
+                  <label className="sm:col-span-2">물건 설명<textarea className={inputStyle} rows={2} value={description} onChange={e => setDescription(e.target.value)} placeholder="겉모습이나 보관 장소를 적어 주세요." /></label>
                 </div>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* STEP 3: LOCATION */}
-        {currentStep === 3 && (
-          <div className="space-y-4 animate-fade-in">
-            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-              어디서 주웠나요?
-            </h2>
-
-            <div className="space-y-2">
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                OpenStreetMap으로 장소 검색
-              </label>
-              <div className="flex flex-col sm:flex-row gap-2">
-                <input
-                  type="search"
-                  value={placeQuery}
-                  onChange={(e) => {
-                    setPlaceQuery(e.target.value);
-                    setPlaceResults([]);
-                    setSelectedPlace(null);
-                    setPlaceSearchError('');
-                  }}
-                  placeholder="e.g. 한동대학교, 포항, 대한민국"
-                  className="flex-1 px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
-                />
-                <button
-                  type="button"
-                  onClick={handlePlaceSearch}
-                  disabled={isSearchingPlaces || !placeQuery.trim()}
-                  className="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold hover:bg-brand-500 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {isSearchingPlaces ? '검색 중…' : '장소 검색'}
-                </button>
-              </div>
-              <p className="text-[11px] text-slate-500">
-                검색 결과에서 장소를 고른 뒤, 아래에서 정확한 건물과 위치를 선택하세요.
-              </p>
-              <p className="text-[11px] text-slate-500">
-                장소 데이터 ©{' '}
-                <a
-                  href="https://www.openstreetmap.org/copyright"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline hover:text-brand-600"
-                >
-                  OpenStreetMap contributors
-                </a>
-              </p>
-
-              {placeSearchError && (
-                <p role="status" className="text-xs text-brand-700 dark:text-brand-300">
-                  {placeSearchError}
-                </p>
-              )}
-
-              {placeResults.length > 0 && (
-                <div className="space-y-2 rounded-xl border border-slate-200 dark:border-slate-700 p-2" aria-label="장소 검색 결과">
-                  {placeResults.map((place) => {
-                    const resultName = place.name || place.display_name?.split(',')[0] || '검색 결과';
-                    return (
-                      <button
-                        key={`${place.osm_type || 'place'}-${place.osm_id || place.place_id}`}
-                        type="button"
-                        onClick={() => handleSelectPlace(place)}
-                        className="w-full rounded-lg p-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800"
-                      >
-                        <span className="block text-xs font-semibold text-slate-800 dark:text-slate-100">{resultName}</span>
-                        <span className="block mt-1 text-[11px] text-slate-500 dark:text-slate-400">{place.display_name}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              {selectedPlace && (
-                <p className="rounded-lg bg-brand-50 dark:bg-brand-950/40 p-2 text-[11px] text-brand-800 dark:text-brand-200">
-                  선택한 장소: {selectedPlace.displayName} ({selectedPlace.latitude}, {selectedPlace.longitude})
-                </p>
-              )}
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  건물 *
-                </label>
-                <select
-                  value={building}
-                  onChange={(e) => setBuilding(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
-                >
-                  <option value="">건물 선택</option>
-                  {BUILDINGS.map((b) => (
-                    <option key={b.id} value={b.id}>
-                      {b.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  상세 위치 / 강의실 *
-                </label>
-                <input
-                  type="text"
-                  value={area}
-                  onChange={(e) => setArea(e.target.value)}
-                  placeholder="예: 1층 입구, 210호"
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
-                />
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* STEP 4: DATE */}
-        {currentStep === 4 && (
-          <div className="space-y-4 animate-fade-in">
-            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-              주운 날짜와 시간
-            </h2>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1">
-                  <Calendar className="w-4 h-4 text-brand-500" /> 주운 날짜 *
-                </label>
-                <input
-                  type="date"
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1">
-                  <Clock className="w-4 h-4 text-brand-500" /> 주운 시간 *
-                </label>
-                <input
-                  type="text"
-                  value={time}
-                  onChange={(e) => setTime(e.target.value)}
-                  placeholder="예: 오전 9:10"
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white"
-                />
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* STEP 5: VERIFICATION DETAIL (OPTIONAL) */}
-        {currentStep === 5 && (
-          <div className="space-y-4 animate-fade-in">
-            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-              확인용 비공개 정보 (선택)
-            </h2>
-            <p className="text-xs text-slate-500">
-              겉에서 안 보이는 특징(예: 지갑 안 카드 이름, 붙어 있는 스티커)이 있다면 적어 주세요. 주인인지 확인할 때 사용해요.
-            </p>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                비공개 정보
-              </label>
-              <input
-                type="text"
-                value={privateDetail}
-                onChange={(e) => setPrivateDetail(e.target.value)}
-                placeholder="예: 안쪽 칸에 홍길동 이름의 학생증"
-                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white"
-              />
-            </div>
-          </div>
-        )}
-
-        {/* STEP 6: CONTACT */}
-        {currentStep === 6 && (
-          <div className="space-y-4 animate-fade-in">
-            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-              습득자 연락처
-            </h2>
-
-            <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-between">
-              <div>
-                <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                  내 정보 숨기기
-                </span>
-                <p className="text-[11px] text-slate-400">
-                  주인 확인이 끝날 때까지 연락처를 공개하지 않아요.
-                </p>
-              </div>
-              <input
-                type="checkbox"
-                checked={anonymous}
-                onChange={(e) => setAnonymous(e.target.checked)}
-                className="w-4 h-4 text-brand-600 rounded focus:ring-brand-500"
-              />
-            </div>
-
-            {!anonymous && (
-              <div className="space-y-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    이름 *
-                  </label>
-                  <input
-                    type="text"
-                    value={reporterName}
-                    onChange={(e) => setReporterName(e.target.value)}
-                    placeholder="예: 홍길동"
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                      이메일 *
-                    </label>
-                    <input
-                      type="email"
-                      value={reporterEmail}
-                      onChange={(e) => setReporterEmail(e.target.value)}
-                      placeholder="sneha@example.com"
-                      className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                      전화번호
-                    </label>
-                    <input
-                      type="tel"
-                      value={reporterPhone}
-                      onChange={(e) => setReporterPhone(e.target.value)}
-                      placeholder="+91 94455 66778"
-                      className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white"
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* STEP 7: REVIEW */}
-        {currentStep === 7 && (
-          <div className="space-y-6 animate-fade-in">
-            <div>
-              <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-                확인 후 등록
-              </h2>
-              <p className="text-xs text-slate-500">
-                입력한 내용을 확인하고 등록해 주세요.
-              </p>
-            </div>
-
-            <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-lg p-5 space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
-                <span className="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
-                  습득물 요약
-                </span>
-                <span className="text-xs font-mono text-slate-400">Category: {category}</span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                <div>
-                  <span className="text-slate-400 block">물건 이름:</span>
-                  <strong className="text-slate-900 dark:text-white font-bold">{name}</strong>
-                </div>
-                <div>
-                  <span className="text-slate-400 block">주운 장소:</span>
-                  <strong className="text-slate-900 dark:text-white font-bold">{area}, {city}</strong>
-                </div>
-                <div>
-                  <span className="text-slate-400 block">주운 날짜:</span>
-                  <strong className="text-slate-900 dark:text-white font-bold">{date} ({time})</strong>
-                </div>
-              </div>
-            </div>
-
-            <Button
-              onClick={handleSubmit}
-              variant="primary"
-              size="lg"
-              className="w-full bg-brand-600 hover:bg-brand-700 text-white shadow-md"
-            >
-              습득물 등록하기
-            </Button>
-          </div>
-        )}
-
-        {/* Controls */}
-        <div className="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-          <Button
-            type="button"
-            variant="ghost"
-            onClick={handlePrev}
-            disabled={currentStep === 1}
-            icon={ArrowLeft}
-          >
-            이전
-          </Button>
-
-          {currentStep < 7 && (
-            <Button type="button" variant="primary" onClick={handleNext} className="bg-brand-600 hover:bg-brand-700">
-              다음
-            </Button>
+              </details>
+            </>
           )}
+
+          {currentStep === 2 && (
+            <>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="min-w-0 font-semibold">건물 *
+                  <select aria-required="true" className={inputStyle} value={building} onChange={e => setBuilding(e.target.value)}>
+                    <option value="">건물 선택</option>
+                    {BUILDINGS.map(b => <option key={b.id} value={b.id}>{b.label}</option>)}
+                  </select>
+                </label>
+                <label className="font-semibold">상세 위치 (선택)
+                  <input className={inputStyle} value={area} onChange={e => setArea(e.target.value)} placeholder="예: 1층 입구" />
+                </label>
+              </div>
+              <details>
+                <summary className={summaryStyle}>지도에서 장소 검색 (선택){selectedPlace && ' · ' + selectedPlace.name}</summary>
+                <div className="space-y-2">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    OpenStreetMap으로 장소 검색
+                  </label>
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <input
+                      type="search"
+                      value={placeQuery}
+                      onChange={(e) => {
+                        setPlaceQuery(e.target.value);
+                        setPlaceResults([]);
+                        setSelectedPlace(null);
+                        setPlaceSearchError('');
+                      }}
+                      placeholder="e.g. 한동대학교, 포항, 대한민국"
+                      className="flex-1 px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
+                    />
+                    <button
+                      type="button"
+                      onClick={handlePlaceSearch}
+                      disabled={isSearchingPlaces || !placeQuery.trim()}
+                      className="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold hover:bg-brand-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {isSearchingPlaces ? '검색 중…' : '장소 검색'}
+                    </button>
+                  </div>
+                  <p className="text-[11px] text-slate-500">
+                    장소를 선택하면 좌표도 함께 저장돼요. 캠퍼스 지도 핀은 위에서 선택한 건물에 표시돼요.
+                  </p>
+                  <p className="text-[11px] text-slate-500">
+                    장소 데이터 ©{' '}
+                    <a
+                      href="https://www.openstreetmap.org/copyright"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline hover:text-brand-600"
+                    >
+                      OpenStreetMap contributors
+                    </a>
+                  </p>
+
+                  {placeSearchError && (
+                    <p role="status" className="text-xs text-brand-700 dark:text-brand-300">
+                      {placeSearchError}
+                    </p>
+                  )}
+
+                  {placeResults.length > 0 && (
+                    <div className="space-y-2 rounded-xl border border-slate-200 dark:border-slate-700 p-2" aria-label="장소 검색 결과">
+                      {placeResults.map((place) => {
+                        const resultName = place.name || place.display_name?.split(',')[0] || '검색 결과';
+                        return (
+                          <button
+                            key={`${place.osm_type || 'place'}-${place.osm_id || place.place_id}`}
+                            type="button"
+                            onClick={() => handleSelectPlace(place)}
+                            className="w-full rounded-lg p-2 text-left hover:bg-slate-100 dark:hover:bg-slate-800"
+                          >
+                            <span className="block text-xs font-semibold text-slate-800 dark:text-slate-100">{resultName}</span>
+                            <span className="block mt-1 text-[11px] text-slate-500 dark:text-slate-400">{place.display_name}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {selectedPlace && (
+                    <p className="rounded-lg bg-brand-50 dark:bg-brand-950/40 p-2 text-[11px] text-brand-800 dark:text-brand-200">
+                      선택한 장소: {selectedPlace.displayName} ({selectedPlace.latitude}, {selectedPlace.longitude})
+                    </p>
+                  )}
+                </div>
+              </details>
+              <Choices title="습득 날짜" options={['오늘', '어제', '직접 선택', '기억 안 남']} value={dateChoice}
+                onChange={value => { setDateChoice(value); setValidationError(''); }} />
+              {dateChoice === '직접 선택' && (
+                <input aria-label="습득 날짜 직접 선택" type="date" max={today} className={inputStyle} value={customDate} onChange={e => setCustomDate(e.target.value)} />
+              )}
+              <Choices title="습득 시간 (선택)" options={['오전', '오후', '저녁', '직접 입력', '기억 안 남']} value={timeChoice}
+                onChange={value => { setTimeChoice(value); setValidationError(''); }} />
+              {timeChoice === '직접 입력' && (
+                <input aria-label="습득 시간 직접 입력" type="time" className={inputStyle} value={customTime} onChange={e => setCustomTime(e.target.value)} />
+              )}
+            </>
+          )}
+
+          {currentStep === 3 && (
+            <>
+              <dl className="space-y-3 rounded-xl bg-slate-50 p-4 dark:bg-slate-800">
+                {[
+                  ['물건', name.trim()],
+                  ['분류', [CATEGORIES.find(c => c.id === category)?.label, color].filter(Boolean).join(' · ')],
+                  ['브랜드·모델', [brand, model].filter(Boolean).join(' ')],
+                  ['설명', description],
+                  ['습득 장소', [city, area.trim()].filter(Boolean).join(' · ')],
+                  ['검색 장소', selectedPlace?.displayName],
+                  ['습득 날짜', date || '습득일 미상'],
+                  ['습득 시간', time || '시간 미상'],
+                ].filter(([, value]) => value).map(([label, value]) => (
+                  <div className="flex gap-3" key={label}>
+                    <dt className="w-20 shrink-0 text-slate-500 dark:text-slate-400">{label}</dt>
+                    <dd className="min-w-0 break-words font-semibold">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              {image && <img src={image} alt="등록할 물건" className="h-28 rounded-xl" />}
+              <details>
+                <summary className={summaryStyle}>소유권 확인 정보 추가 (선택)</summary>
+                <label>주인만 알 수 있는 특징
+                  <input className={inputStyle} value={privateDetail} onChange={e => setPrivateDetail(e.target.value)} placeholder="예: 케이스 안쪽 스티커 모양" />
+                </label>
+              </details>
+              <details>
+                <summary className={summaryStyle}>연락처 설정 · {anonymous ? '익명' : reporterName || '미입력'}</summary>
+                <label className="flex items-center gap-2 py-2">
+                  <input type="checkbox" checked={anonymous} onChange={e => setAnonymous(e.target.checked)} />내 정보 숨기기
+                </label>
+                {!anonymous && (
+                  <div className="grid gap-3">
+                    <label>이름<input className={inputStyle} value={reporterName} onChange={e => setReporterName(e.target.value)} /></label>
+                    <label>이메일<input className={inputStyle} type="email" value={reporterEmail} onChange={e => setReporterEmail(e.target.value)} /></label>
+                    <label>전화번호<input className={inputStyle} type="tel" value={reporterPhone} onChange={e => setReporterPhone(e.target.value)} /></label>
+                  </div>
+                )}
+              </details>
+            </>
+          )}
+        </div>
+        {validationError && <p role="alert" className="mt-4 font-semibold text-red-600 dark:text-red-300">{validationError}</p>}
+        <div className="mt-6 flex justify-between gap-3 border-t border-slate-200 pt-5 dark:border-slate-700">
+          <Button variant="ghost" onClick={() => move(currentStep - 1)} disabled={currentStep === 1} icon={ArrowLeft}>이전</Button>
+          {currentStep === 3
+            ? <Button key="submit" onClick={handleSubmit} icon={CheckCircle2}>습득물 등록하기</Button>
+            : <Button key="next" onClick={handleNext}>다음 <ArrowRight size={16} /></Button>}
         </div>
       </div>
     </div>
